@@ -32,20 +32,6 @@
   
     
       <url>
-        <loc>https://ize-studio.github.io/writing/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/shop/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
         <loc>https://ize-studio.github.io/fiction/</loc>
         
       </url>
@@ -53,42 +39,7 @@
   
     
       <url>
-        <loc>https://ize-studio.github.io/korean/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/ko/categories/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/ko/writing/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/ko/shop/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
         <loc>https://ize-studio.github.io/ko/fiction/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/ko/about/</loc>
         
       </url>
     
@@ -109,6 +60,41 @@
   
     
       <url>
+        <loc>https://ize-studio.github.io/ko/writing/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/ko/about/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/ko/categories/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/ko/shop/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/korean/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
         <loc>https://ize-studio.github.io/research/</loc>
         
       </url>
@@ -117,6 +103,20 @@
     
       <url>
         <loc>https://ize-studio.github.io/projects/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/writing/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/shop/</loc>
         
       </url>
     
@@ -162,6 +162,16 @@
   
     
   
+  
+    <url>
+      <loc>https://ize-studio.github.io/posts/fiction/a-tower-he-will-not-return-to.html</loc>
+      <lastmod>2026-10-29T10:00:11+09:00</lastmod>
+    </url>
+  
+    <url>
+      <loc>https://ize-studio.github.io/posts/fiction/where-the-road-disappears.html</loc>
+      <lastmod>2026-10-27T01:11:15+09:00</lastmod>
+    </url>
   
     <url>
       <loc>https://ize-studio.github.io/posts/essays/the-fire-of-fire.html</loc>
@@ -782,6 +792,16 @@
     <url>
       <loc>https://ize-studio.github.io/ko/posts/brunch-394.html</loc>
       <lastmod>2026-10-09T00:49:41+09:00</lastmod>
+    </url>
+  
+    <url>
+      <loc>https://ize-studio.github.io/ko/posts/brunch-440.html</loc>
+      <lastmod>2026-10-27T01:11:15+09:00</lastmod>
+    </url>
+  
+    <url>
+      <loc>https://ize-studio.github.io/ko/posts/brunch-441.html</loc>
+      <lastmod>2026-10-29T10:00:11+09:00</lastmod>
     </url>
   
   
