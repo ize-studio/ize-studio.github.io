@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    
+    
+    
+    
+    
+    
+    <title>EXOLIFE | BOUNDARY</title>
+    <meta name="description" content="Observe five developing EXOLIFE organisms in their live laboratory.">
+    <link rel="canonical" href="https://ize-studio.github.io/exolife/">
+    <link rel="alternate" hreflang="en" href="https://ize-studio.github.io/exolife/">
+    
+      <link rel="alternate" hreflang="ko" href="https://ize-studio.github.io/ko/exolife/">
+    
+    <link rel="alternate" hreflang="x-default" href="https://ize-studio.github.io/">
+    <meta property="og:site_name" content="BOUNDARY">
+    <meta property="og:title" content="EXOLIFE | BOUNDARY">
+    <meta property="og:description" content="Observe five developing EXOLIFE organisms in their live laboratory.">
+    <meta property="og:url" content="https://ize-studio.github.io/exolife/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://ize-studio.github.io/assets/images/initial.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="EXOLIFE | BOUNDARY">
+    <meta name="twitter:description" content="Observe five developing EXOLIFE organisms in their live laboratory.">
+    <meta name="twitter:image" content="https://ize-studio.github.io/assets/images/initial.png">
+    
+    <link rel="stylesheet" href="/assets/css/style.css">
+    
+    <link rel="stylesheet" href="/assets/css/exolife.css">
+    
+    <link rel="alternate" type="application/atom+xml" title="BOUNDARY" href="/feed.xml">
+  </head>
+  <body class="layout-default lang-en">
+    
+
+
+
+
+
+
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header">
+  <a class="site-title" href="/" aria-label="BOUNDARY by RUP L.">
+    <span class="site-title__name">BOUNDARY</span>
+    <span class="site-title__byline">by RUP L.</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    
+      <a href="/">Index</a>
+    
+      <a href="/writing/">Writing</a>
+    
+      <a href="/korean/">Korean</a>
+    
+      <a href="/fiction/">Fiction</a>
+    
+      <a href="/research/">Research</a>
+    
+      <a href="/projects/">Projects</a>
+    
+      <a href="/exolife/">EXOLIFE</a>
+    
+      <a href="/shop/">Shop</a>
+    
+      <a href="/about/">About</a>
+    
+    <a class="language-switch" href="/ko/exolife/" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+  <details class="mobile-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Mobile navigation">
+      
+        <a href="/">Index</a>
+      
+        <a href="/writing/">Writing</a>
+      
+        <a href="/korean/">Korean</a>
+      
+        <a href="/fiction/">Fiction</a>
+      
+        <a href="/research/">Research</a>
+      
+        <a href="/projects/">Projects</a>
+      
+        <a href="/exolife/">EXOLIFE</a>
+      
+        <a href="/shop/">Shop</a>
+      
+        <a href="/about/">About</a>
+      
+      <a class="language-switch" href="/ko/exolife/" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+  </details>
+</header>
+
+    <main class="site-main" id="content">
+      <section class="exolife" aria-labelledby="exolife-title">
+  <header class="exolife-intro">
+    <p class="exolife-eyebrow">Live laboratory</p>
+    <h1 id="exolife-title">EXOLIFE</h1>
+    <p>Five organisms, one laboratory. Observe their development as it happens.</p>
+    <p class="exolife-note">Cultivation continues while this page is closed.</p>
+  </header>
+  <div id="observer-state" class="observer-state" role="status" aria-live="polite">Password required</div>
+  <form id="observer-login" class="observer-login">
+    <label for="observer-password">Observation password</label>
+    <div class="observer-login-row">
+      <input id="observer-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+      <button type="submit">Observe</button>
+    </div>
+    <p id="observer-error" class="observer-error" role="alert"></p>
+  </form>
+  <div id="observer-session" hidden>
+    <div class="observer-tools" aria-label="Observation controls">
+      <div class="observer-cameras" role="group" aria-label="Camera view">
+        <button type="button" data-camera="0" aria-pressed="true">Laboratory</button>
+        <button type="button" data-camera="1" aria-pressed="false">Culture tubes</button>
+        <button type="button" data-camera="2" aria-pressed="false">Recovery station</button>
+        <button type="button" data-camera="3" aria-pressed="false">Organism</button>
+      </div>
+      <label class="observer-member">Organism
+        <select id="observer-member" aria-label="Observed organism">
+          <option value="0">01</option><option value="1">02</option><option value="2">03</option><option value="3">04</option><option value="4">05</option>
+        </select>
+      </label>
+      <button type="button" id="observer-fullscreen">Fullscreen</button>
+      <button type="button" id="observer-leave">Close observation</button>
+    </div>
+    <div id="live-screen" class="observer-screen" aria-label="Live 3D laboratory"></div>
+    <p id="observer-summary" class="observer-summary" aria-live="polite"></p>
+    <ol id="observer-members" class="observer-members" aria-label="Organism development"></ol>
+  </div>
+  <button type="button" id="observer-retry" hidden>Reconnect</button>
+  <noscript><p>Enable JavaScript to connect to the live laboratory.</p></noscript>
+</section>
+<script type="module" src="/assets/js/exolife.js"></script>
+
+    </main>
+    
+
+<footer class="site-footer">
+  <div>
+    <a class="site-footer__mark" href="/" aria-label="BOUNDARY by RUP L.">
+      <span class="site-footer__name">BOUNDARY</span>
+      <span class="site-footer__byline">by RUP L.</span>
+    </a>
+    <p>Writing / Projects / Objects</p>
+  </div>
+  <nav class="site-footer__links" aria-label="External links">
+    <a href="https://github.com/ize-studio/ize-compose" target="_blank" rel="noopener noreferrer">Ize Compose ↗</a>
+    <a href="https://github.com/ize-studio/ize-compose/tree/emulator" target="_blank" rel="noopener noreferrer">Emulator ↗</a>
+    <a href="https://brunch.co.kr/@rup-l" target="_blank" rel="noopener noreferrer">Brunch ↗</a>
+    <a href="https://www.youtube.com/@ize-studio" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+    <a href="https://ko-fi.com/dievesa" target="_blank" rel="noopener noreferrer">Ko-fi ↗</a>
+  </nav>
+  <p class="site-notice">All writing on this site is original work by RUP L. © 2026 RUP L.</p>
+</footer>
+
+  </body>
+</html>
+
