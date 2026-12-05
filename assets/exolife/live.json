@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "channel_id": "UCQK24dkduYeRA8e4Z-bfY2g",
+  "broadcast_id": null,
+  "watch_url": null,
+  "slot_start_kst": null,
+  "slot_end_kst": null,
+  "scheduled_boundary_kst": null,
+  "actual_start_utc": null,
+  "actual_end_utc": null,
+  "updated_at_utc": null,
+  "status": "not_configured"
+}

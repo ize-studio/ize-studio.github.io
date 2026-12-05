@@ -10,3 +10,14 @@
 .broadcast-link { display: inline-block; padding: .7rem 1rem; border: 1px solid var(--rule-dark); font: 500 1rem/1.4 system-ui,sans-serif; }
 .broadcast-link:hover { color: var(--paper-light); background: var(--ink); }
 .broadcast-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.observation-records { max-width:1120px; margin:3rem auto; border-top:1px solid var(--rule-dark); padding-top:2rem; }
+.observation-records dl { display:grid; grid-template-columns:minmax(9rem,1fr) 2fr; gap:.5rem 1rem; }
+.observation-records dd { margin:0; overflow-wrap:anywhere; }
+.observation-records img { max-width:100%; height:auto; }
+.record-members { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:1rem; }
+.record-member { border:1px solid var(--rule-dark); padding:1rem; min-width:0; }
+.record-table { overflow:auto; max-width:100%; }
+.record-table table { border-collapse:collapse; font-size:.9rem; width:100%; }
+.record-table th,.record-table td { text-align:left; padding:.5rem; border-bottom:1px solid var(--rule-dark); white-space:nowrap; }
+.observation-records a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }

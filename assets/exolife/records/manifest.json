@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-05T07:56:37+00:00",
+  "files": {
+    "latest.png": {
+      "sha256": "9ace6192e9781ed33cc95bf46b5c7e9d64855389ff587e01c6fa8af1b4ee946b",
+      "bytes": 232527
+    },
+    "latest.json": {
+      "sha256": "6b39b56f8e3f2c3f31552c040fd8349370f03b582d6ae2c81c1a646e020c44cf",
+      "bytes": 5655
+    },
+    "videos.json": {
+      "sha256": "8898e838517207ceb667e8647b4b28fd35d3eb544609ee6b0a439326b8f60547",
+      "bytes": 395
+    },
+    "daily-summary.csv": {
+      "sha256": "41e908e8219f80a32addfdb53f3d810b38a3a7e17af17a53cf8efad77f58db75",
+      "bytes": 1898
+    }
+  },
+  "update_mode": "manual_snapshot",
+  "contains_private_runtime_files": false
+}

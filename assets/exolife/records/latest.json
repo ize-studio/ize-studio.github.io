@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-05T07:56:37+00:00",
+  "observed_at_utc": "2026-12-05T07:56:37+00:00",
+  "update_mode": "manual_snapshot",
+  "stale_after_s": 86400,
+  "simulation": true,
+  "observation_series": "f12815c63458427b90efac96de0cc6ee",
+  "recording_started_at_utc": "2026-12-05T06:18:47.393+00:00",
+  "recording_day": 0,
+  "verified_wall_s": 5651.3425248116255,
+  "verified_wall_basis": "CONSERVATIVE_OBSERVED_ACTIVE_WALL_TIME_SINCE_RECORDING_STARTED",
+  "historical_runtime_backfilled": false,
+  "recording_day_zero_is_birth": false,
+  "runtime_at_observation": {
+    "state": "RUNNING",
+    "member_count": 5,
+    "speed_x": 1.36763789966306,
+    "proportional_memory_bytes": 1351727104
+  },
+  "members": [
+    {
+      "id": "organism-001",
+      "phase": "CULTURE",
+      "simulated_age_s": 138933.383322526,
+      "sequence": 641231,
+      "temperature_c": 26.0,
+      "brightness": 0.602243154627085,
+      "hearing_valid": true,
+      "tactile_contacts": 0,
+      "tactile_sites": 125,
+      "joint_angles_deg": [
+        29.9999983303479,
+        29.9999983303479,
+        29.9999983303479,
+        29.9999983303479,
+        90.0
+      ],
+      "last_tick_joint_motion_deg": null,
+      "vocal_pulses": 16779,
+      "last_recorded_window": {
+        "recorded_at_utc": "2026-12-05T07:56:18.347+00:00",
+        "wall_interval_s": 60.02467756718397,
+        "simulated_interval_s": 83.41666664800141,
+        "distance_m": 0.0,
+        "joint_motion_deg": 0.0,
+        "moving_sim_s": 0.0,
+        "contact_starts": 0.0,
+        "decisions": 385.0,
+        "accepted": 385.0,
+        "feedback": 385.0
+      }
+    },
+    {
+      "id": "organism-002",
+      "phase": "CULTURE",
+      "simulated_age_s": 138933.383322526,
+      "sequence": 641231,
+      "temperature_c": 26.0,
+      "brightness": 0.626076094383001,
+      "hearing_valid": true,
+      "tactile_contacts": 0,
+      "tactile_sites": 125,
+      "joint_angles_deg": [
+        29.9999983303479,
+        130.384500920603,
+        29.9999983303479,
+        29.9999983303479,
+        90.0
+      ],
+      "last_tick_joint_motion_deg": null,
+      "vocal_pulses": 11233,
+      "last_recorded_window": {
+        "recorded_at_utc": "2026-12-05T07:56:18.347+00:00",
+        "wall_interval_s": 60.02467756718397,
+        "simulated_interval_s": 83.41666664800141,
+        "distance_m": 0.0,
+        "joint_motion_deg": 16.46651716428005,
+        "moving_sim_s": 6.649999999993952,
+        "contact_starts": 0.0,
+        "decisions": 385.0,
+        "accepted": 385.0,
+        "feedback": 385.0
+      }
+    },
+    {
+      "id": "organism-003",
+      "phase": "CULTURE",
+      "simulated_age_s": 138933.383322526,
+      "sequence": 641231,
+      "temperature_c": 26.0,
+      "brightness": 0.661956876558065,
+      "hearing_valid": true,
+      "tactile_contacts": 0,
+      "tactile_sites": 125,
+      "joint_angles_deg": [
+        29.9999983303479,
+        29.9999983303479,
+        29.9999983303479,
+        29.9999983303479,
+        90.0
+      ],
+      "last_tick_joint_motion_deg": null,
+      "vocal_pulses": 24632,
+      "last_recorded_window": {
+        "recorded_at_utc": "2026-12-05T07:56:18.347+00:00",
+        "wall_interval_s": 60.02467756718397,
+        "simulated_interval_s": 83.41666664800141,
+        "distance_m": 0.0,
+        "joint_motion_deg": 0.0,
+        "moving_sim_s": 0.0,
+        "contact_starts": 0.0,
+        "decisions": 385.0,
+        "accepted": 385.0,
+        "feedback": 385.0
+      }
+    },
+    {
+      "id": "organism-004",
+      "phase": "CULTURE",
+      "simulated_age_s": 138933.383322526,
+      "sequence": 641231,
+      "temperature_c": 26.0,
+      "brightness": 0.712103540235758,
+      "hearing_valid": true,
+      "tactile_contacts": 0,
+      "tactile_sites": 125,
+      "joint_angles_deg": [
+        29.9999983303479,
+        29.9999983303479,
+        29.9999983303479,
+        29.9999983303479,
+        90.0
+      ],
+      "last_tick_joint_motion_deg": null,
+      "vocal_pulses": 27600,
+      "last_recorded_window": {
+        "recorded_at_utc": "2026-12-05T07:56:18.347+00:00",
+        "wall_interval_s": 60.02467756718397,
+        "simulated_interval_s": 83.41666664800141,
+        "distance_m": 0.0,
+        "joint_motion_deg": 0.0,
+        "moving_sim_s": 0.0,
+        "contact_starts": 0.0,
+        "decisions": 385.0,
+        "accepted": 385.0,
+        "feedback": 385.0
+      }
+    },
+    {
+      "id": "organism-005",
+      "phase": "CULTURE",
+      "simulated_age_s": 138933.383322526,
+      "sequence": 641231,
+      "temperature_c": 26.0,
+      "brightness": 0.72723922560811,
+      "hearing_valid": true,
+      "tactile_contacts": 0,
+      "tactile_sites": 125,
+      "joint_angles_deg": [
+        29.9999983303479,
+        29.9999983303479,
+        29.9999983303479,
+        29.9999983303479,
+        90.0
+      ],
+      "last_tick_joint_motion_deg": null,
+      "vocal_pulses": 18618,
+      "last_recorded_window": {
+        "recorded_at_utc": "2026-12-05T07:56:18.347+00:00",
+        "wall_interval_s": 60.02467756718397,
+        "simulated_interval_s": 83.41666664800141,
+        "distance_m": 0.0,
+        "joint_motion_deg": 0.0,
+        "moving_sim_s": 0.0,
+        "contact_starts": 0.0,
+        "decisions": 385.0,
+        "accepted": 385.0,
+        "feedback": 385.0
+      }
+    }
+  ],
+  "latest_image": {
+    "path": "/assets/exolife/records/latest.png",
+    "captured_at_utc": "2026-12-05T07:19:59.004+00:00",
+    "camera_index": 0,
+    "same_camera": true
+  },
+  "records": {
+    "daily_summary": "/assets/exolife/records/daily-summary.csv",
+    "videos": "/assets/exolife/records/videos.json"
+  }
+}
