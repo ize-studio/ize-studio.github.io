@@ -11,7 +11,7 @@
     
     
     <title>EXOLIFE | BOUNDARY</title>
-    <meta name="description" content="Observe five developing EXOLIFE organisms in their live laboratory.">
+    <meta name="description" content="Observe five developing EXOLIFE organisms through YouTube Live.">
     <link rel="canonical" href="https://ize-studio.github.io/exolife/">
     <link rel="alternate" hreflang="en" href="https://ize-studio.github.io/exolife/">
     
@@ -20,13 +20,13 @@
     <link rel="alternate" hreflang="x-default" href="https://ize-studio.github.io/">
     <meta property="og:site_name" content="BOUNDARY">
     <meta property="og:title" content="EXOLIFE | BOUNDARY">
-    <meta property="og:description" content="Observe five developing EXOLIFE organisms in their live laboratory.">
+    <meta property="og:description" content="Observe five developing EXOLIFE organisms through YouTube Live.">
     <meta property="og:url" content="https://ize-studio.github.io/exolife/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://ize-studio.github.io/assets/images/initial.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="EXOLIFE | BOUNDARY">
-    <meta name="twitter:description" content="Observe five developing EXOLIFE organisms in their live laboratory.">
+    <meta name="twitter:description" content="Observe five developing EXOLIFE organisms through YouTube Live.">
     <meta name="twitter:image" content="https://ize-studio.github.io/assets/images/initial.png">
     
     <link rel="stylesheet" href="/assets/css/style.css">
@@ -99,46 +99,25 @@
 </header>
 
     <main class="site-main" id="content">
-      <section class="exolife" aria-labelledby="exolife-title">
+      
+<section class="exolife" aria-labelledby="exolife-title">
   <header class="exolife-intro">
     <p class="exolife-eyebrow">Live laboratory</p>
     <h1 id="exolife-title">EXOLIFE</h1>
     <p>Five organisms, one laboratory. Observe their development as it happens.</p>
-    <p class="exolife-note">Cultivation continues while this page is closed.</p>
+    <p class="exolife-note">Cultivation and broadcasting continue while this page is closed.</p>
   </header>
-  <div id="observer-state" class="observer-state" role="status" aria-live="polite">Password required</div>
-  <form id="observer-login" class="observer-login">
-    <label for="observer-password">Observation password</label>
-    <div class="observer-login-row">
-      <input id="observer-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
-      <button type="submit">Observe</button>
-    </div>
-    <p id="observer-error" class="observer-error" role="alert"></p>
-  </form>
-  <div id="observer-session" hidden>
-    <div class="observer-tools" aria-label="Observation controls">
-      <div class="observer-cameras" role="group" aria-label="Camera view">
-        <button type="button" data-camera="0" aria-pressed="true">Laboratory</button>
-        <button type="button" data-camera="1" aria-pressed="false">Culture tubes</button>
-        <button type="button" data-camera="2" aria-pressed="false">Recovery station</button>
-        <button type="button" data-camera="3" aria-pressed="false">Organism</button>
-      </div>
-      <label class="observer-member">Organism
-        <select id="observer-member" aria-label="Observed organism">
-          <option value="0">01</option><option value="1">02</option><option value="2">03</option><option value="3">04</option><option value="4">05</option>
-        </select>
-      </label>
-      <button type="button" id="observer-fullscreen">Fullscreen</button>
-      <button type="button" id="observer-leave">Close observation</button>
-    </div>
-    <div id="live-screen" class="observer-screen" aria-label="Live 3D laboratory"></div>
-    <p id="observer-summary" class="observer-summary" aria-live="polite"></p>
-    <ol id="observer-members" class="observer-members" aria-label="Organism development"></ol>
+  <div class="broadcast-player">
+    <iframe id="youtube-live" title="EXOLIFE laboratory live stream"
+      
+      src="https://www.youtube.com/embed/live_stream?channel=UCQK24dkduYeRA8e4Z-bfY2g&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;origin=https%3A%2F%2Fize-studio.github.io"
+      
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
-  <button type="button" id="observer-retry" hidden>Reconnect</button>
-  <noscript><p>Enable JavaScript to connect to the live laboratory.</p></noscript>
+  <p class="broadcast-note">If the broadcast has not started or playback is unavailable, check its status on YouTube.</p>
+  <a class="broadcast-link" href="https://www.youtube.com/@ize-studio/live" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
 </section>
-<script type="module" src="/assets/js/exolife.js?v=20261204.2"></script>
 
     </main>
     

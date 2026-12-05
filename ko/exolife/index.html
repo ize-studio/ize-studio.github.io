@@ -11,7 +11,7 @@
     
     
     <title>EXOLIFE 관찰 | BOUNDARY</title>
-    <meta name="description" content="다섯 EXOLIFE 개체가 자라는 실험실을 실시간으로 관찰합니다.">
+    <meta name="description" content="다섯 EXOLIFE 개체가 자라는 실험실을 유튜브 라이브로 관찰합니다.">
     <link rel="canonical" href="https://ize-studio.github.io/ko/exolife/">
     <link rel="alternate" hreflang="ko" href="https://ize-studio.github.io/ko/exolife/">
     
@@ -20,13 +20,13 @@
     <link rel="alternate" hreflang="x-default" href="https://ize-studio.github.io/">
     <meta property="og:site_name" content="BOUNDARY">
     <meta property="og:title" content="EXOLIFE 관찰 | BOUNDARY">
-    <meta property="og:description" content="다섯 EXOLIFE 개체가 자라는 실험실을 실시간으로 관찰합니다.">
+    <meta property="og:description" content="다섯 EXOLIFE 개체가 자라는 실험실을 유튜브 라이브로 관찰합니다.">
     <meta property="og:url" content="https://ize-studio.github.io/ko/exolife/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://ize-studio.github.io/assets/images/initial.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="EXOLIFE 관찰 | BOUNDARY">
-    <meta name="twitter:description" content="다섯 EXOLIFE 개체가 자라는 실험실을 실시간으로 관찰합니다.">
+    <meta name="twitter:description" content="다섯 EXOLIFE 개체가 자라는 실험실을 유튜브 라이브로 관찰합니다.">
     <meta name="twitter:image" content="https://ize-studio.github.io/assets/images/initial.png">
     
     <link rel="stylesheet" href="/assets/css/style.css">
@@ -95,46 +95,25 @@
 </header>
 
     <main class="site-main" id="content">
-      <section class="exolife" aria-labelledby="exolife-title">
+      
+<section class="exolife" aria-labelledby="exolife-title">
   <header class="exolife-intro">
     <p class="exolife-eyebrow">실시간 실험실</p>
     <h1 id="exolife-title">EXOLIFE</h1>
     <p>하나의 실험실에서 자라는 다섯 개체를 관찰합니다.</p>
-    <p class="exolife-note">이 페이지를 닫아도 배양은 계속됩니다.</p>
+    <p class="exolife-note">이 페이지를 닫아도 배양과 방송은 계속됩니다.</p>
   </header>
-  <div id="observer-state" class="observer-state" role="status" aria-live="polite">관찰 비밀번호를 입력해 주세요.</div>
-  <form id="observer-login" class="observer-login">
-    <label for="observer-password">관찰 비밀번호</label>
-    <div class="observer-login-row">
-      <input id="observer-password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
-      <button type="submit">관찰하기</button>
-    </div>
-    <p id="observer-error" class="observer-error" role="alert"></p>
-  </form>
-  <div id="observer-session" hidden>
-    <div class="observer-tools" aria-label="관찰 화면 제어">
-      <div class="observer-cameras" role="group" aria-label="카메라 시점">
-        <button type="button" data-camera="0" aria-pressed="true">실험실</button>
-        <button type="button" data-camera="1" aria-pressed="false">시험관</button>
-        <button type="button" data-camera="2" aria-pressed="false">회수·세척대</button>
-        <button type="button" data-camera="3" aria-pressed="false">개체 확대</button>
-      </div>
-      <label class="observer-member">관찰 개체
-        <select id="observer-member" aria-label="관찰할 개체">
-          <option value="0">01</option><option value="1">02</option><option value="2">03</option><option value="3">04</option><option value="4">05</option>
-        </select>
-      </label>
-      <button type="button" id="observer-fullscreen">전체 화면</button>
-      <button type="button" id="observer-leave">관찰 닫기</button>
-    </div>
-    <div id="live-screen" class="observer-screen" aria-label="실시간 3D 실험실"></div>
-    <p id="observer-summary" class="observer-summary" aria-live="polite"></p>
-    <ol id="observer-members" class="observer-members" aria-label="개체별 성장 상태"></ol>
+  <div class="broadcast-player">
+    <iframe id="youtube-live" title="EXOLIFE 실험실 실시간 방송"
+      
+      src="https://www.youtube.com/embed/live_stream?channel=UCQK24dkduYeRA8e4Z-bfY2g&amp;autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;origin=https%3A%2F%2Fize-studio.github.io"
+      
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
-  <button type="button" id="observer-retry" hidden>다시 연결</button>
-  <noscript><p>실시간 실험실에 연결하려면 자바스크립트를 켜 주세요.</p></noscript>
+  <p class="broadcast-note">방송이 시작되지 않았거나 재생되지 않으면 YouTube에서 방송 상태를 확인해 주세요.</p>
+  <a class="broadcast-link" href="https://www.youtube.com/@ize-studio/live" target="_blank" rel="noopener noreferrer">YouTube에서 방송 보기 ↗</a>
 </section>
-<script type="module" src="/assets/js/exolife.js?v=20261204.2"></script>
 
     </main>
     
