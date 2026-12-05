@@ -1,15 +1,1 @@
-{
-  "schema_version": 1,
-  "generated_at_utc": "2026-12-05T07:56:37+00:00",
-  "live_watch_url": "https://www.youtube.com/@ize-studio/live",
-  "items": [
-    {
-      "id": "day00_20261205T061958Z",
-      "recorded_at_utc": "2026-12-05T06:19:58.597+00:00",
-      "duration_s": 60.0,
-      "status": "not_published",
-      "url": null,
-      "simulated_age_s_at_start": 131025.049991034
-    }
-  ]
-}
+{"generated_at_utc": "2026-12-05T12:41:28.318731+00:00", "items": [{"duration_s": 60.0, "id": "day00_20261205T061958Z", "recorded_at_utc": "2026-12-05T06:19:58.597+00:00", "simulated_age_s_at_start": null, "status": "not_published", "url": null}], "live_watch_url": "https://www.youtube.com/@ize-studio/live", "schema_version": 1}
