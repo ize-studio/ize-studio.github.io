@@ -32,42 +32,7 @@
   
     
       <url>
-        <loc>https://ize-studio.github.io/fiction/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/exolife/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/shop/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/projects/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
         <loc>https://ize-studio.github.io/korean/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/writing/</loc>
         
       </url>
     
@@ -81,14 +46,7 @@
   
     
       <url>
-        <loc>https://ize-studio.github.io/ko/about/</loc>
-        
-      </url>
-    
-  
-    
-      <url>
-        <loc>https://ize-studio.github.io/ko/fiction/</loc>
+        <loc>https://ize-studio.github.io/shop/</loc>
         
       </url>
     
@@ -102,7 +60,7 @@
   
     
       <url>
-        <loc>https://ize-studio.github.io/ko/exolife/</loc>
+        <loc>https://ize-studio.github.io/ko/research/</loc>
         
       </url>
     
@@ -116,7 +74,7 @@
   
     
       <url>
-        <loc>https://ize-studio.github.io/ko/projects/</loc>
+        <loc>https://ize-studio.github.io/ko/exolife/</loc>
         
       </url>
     
@@ -130,7 +88,49 @@
   
     
       <url>
-        <loc>https://ize-studio.github.io/ko/research/</loc>
+        <loc>https://ize-studio.github.io/ko/fiction/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/ko/about/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/ko/projects/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/exolife/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/writing/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/fiction/</loc>
+        
+      </url>
+    
+  
+    
+      <url>
+        <loc>https://ize-studio.github.io/projects/</loc>
         
       </url>
     
@@ -176,6 +176,11 @@
   
     
   
+  
+    <url>
+      <loc>https://ize-studio.github.io/posts/fiction/a-little-shelter-before-daybreak.html</loc>
+      <lastmod>2026-12-21T10:00:16+09:00</lastmod>
+    </url>
   
     <url>
       <loc>https://ize-studio.github.io/posts/fiction/a-night-in-the-house-of-mothers.html</loc>
@@ -1006,6 +1011,16 @@
     <url>
       <loc>https://ize-studio.github.io/ko/posts/brunch-465.html</loc>
       <lastmod>2026-12-14T10:00:09+09:00</lastmod>
+    </url>
+  
+    <url>
+      <loc>https://ize-studio.github.io/ko/posts/brunch-466.html</loc>
+      <lastmod>2026-12-18T10:00:27+09:00</lastmod>
+    </url>
+  
+    <url>
+      <loc>https://ize-studio.github.io/ko/posts/brunch-467.html</loc>
+      <lastmod>2026-12-21T10:00:16+09:00</lastmod>
     </url>
   
   
