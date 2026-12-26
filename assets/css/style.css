@@ -900,6 +900,46 @@ h3 {
   margin: 0.3rem 0 0;
 }
 
+.site-footer__support {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 1rem;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+
+.site-footer__support p {
+  margin: 0;
+}
+
+.coffee-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper-light);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.coffee-button:hover,
+.coffee-button:focus-visible {
+  background: var(--accent-dark);
+  color: var(--paper-light);
+}
+
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
