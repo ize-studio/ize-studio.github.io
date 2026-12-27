@@ -19,7 +19,7 @@
   const num = (v, suffix = '') => typeof v === 'number' && Number.isFinite(v)
     ? `${v.toLocaleString(ko ? 'ko-KR' : 'en-US', {maximumFractionDigits: 3})}${suffix}` : missing;
   const date = v => typeof v === 'string' && Number.isFinite(Date.parse(v))
-    ? new Date(v).toISOString() : missing;
+    ? (ko ? new Date(v).toISOString().replace('T', ' ').replace('Z','') : new Date(v).toISOString()) : missing;
   function pairs(parent, rows) {
     const dl = el('dl', undefined, parent);
     for (const [k, v] of rows) { el('dt', k, dl); el('dd', v ?? missing, dl); }
