@@ -21,3 +21,20 @@
 .record-table table { border-collapse:collapse; font-size:.9rem; width:100%; }
 .record-table th,.record-table td { text-align:left; padding:.5rem; border-bottom:1px solid var(--rule-dark); white-space:nowrap; }
 .observation-records a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+/* EXOLIFE development journal */
+.lab-journal-link { display:inline-block; margin:.5rem 0; color:var(--accent); text-underline-offset:.28em; }
+.lab-journal { max-width:1120px; margin:3rem auto; border-top:1px solid var(--rule-dark); padding-top:2rem; scroll-margin-top:5rem; }
+.lab-journal h2 { line-height:1.35; margin:.4rem 0; }
+.lab-journal-lead,.lab-journal-body { max-width:48rem; line-height:1.85; overflow-wrap:anywhere; word-break:keep-all; }
+.lab-journal-lead { margin:1.5rem 0 2rem; }
+.lab-journal details { border-top:1px solid var(--rule); }
+.lab-journal summary { cursor:pointer; padding:1rem .3rem; line-height:1.6; font-weight:600; }
+.lab-journal summary::marker,.lab-journal summary:hover,.lab-journal details[open] summary { color:var(--accent); }
+.lab-journal summary:focus-visible,.lab-journal-link:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.lab-journal-body { margin:0 0 2rem; }
+.lab-journal-body h3 { margin-top:2rem; line-height:1.5; }
+.lab-journal-body table { display:block; max-width:100%; overflow-x:auto; border-collapse:collapse; font-size:.94rem; line-height:1.6; margin:1.4rem 0; }
+.lab-journal-body th,.lab-journal-body td { vertical-align:top; min-width:6em; padding:.6rem .75rem; border-bottom:1px solid var(--rule-dark); }
+.lab-journal-body blockquote { border-left:2px solid var(--accent); margin:1.5rem 0; padding-left:1rem; }
+.lab-journal-body li { margin-bottom:.6rem; }
