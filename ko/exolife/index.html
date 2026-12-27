@@ -591,6 +591,31 @@
   </nav>
   <p class="site-notice">이 사이트의 모든 글은 알유피 엘의 창작물입니다. © 2026 알유피 엘</p>
 </footer>
+<dialog class="coffee-dialog" id="coffee-dialog" aria-labelledby="coffee-heading">
+  <form method="dialog">
+    <strong id="coffee-heading">커피 한 잔 후원하기</strong>
+    <button autofocus>닫기 ×</button>
+  </form>
+  <iframe title="후원 결제" allow="payment https://ko-fi.com"></iframe>
+  <a href="https://ko-fi.com/dievesa" target="_blank" rel="noopener noreferrer">결제창이 안 보이면 새 창에서 열기 ↗</a>
+</dialog>
+<script>
+  (() => {
+    const dialog = document.getElementById('coffee-dialog');
+    if (typeof dialog.showModal !== 'function') return;
+    const trigger = document.querySelector('.site-footer .coffee-button');
+    const frame = dialog.querySelector('iframe');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', dialog.id);
+    trigger.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      frame.src = trigger.href + '?hidefeed=true&widget=true&embed=true&preview=true';
+    });
+    dialog.addEventListener('close', () => frame.removeAttribute('src'));
+  })();
+</script>
 
   </body>
 </html>

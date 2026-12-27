@@ -940,6 +940,65 @@ h3 {
   color: var(--paper-light);
 }
 
+html:has(.coffee-dialog[open]) {
+  overflow: hidden;
+}
+
+.coffee-dialog {
+  width: min(460px, 96vw);
+  height: min(780px, 94vh);
+  height: min(780px, 94dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+.coffee-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.coffee-dialog::backdrop {
+  background: rgb(27 26 24 / 60%);
+}
+
+.coffee-dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 6px 18px;
+}
+
+.coffee-dialog button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.coffee-dialog iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: none;
+  background: white;
+}
+
+.coffee-dialog > a {
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;

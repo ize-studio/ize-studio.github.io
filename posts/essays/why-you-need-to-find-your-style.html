@@ -579,6 +579,31 @@
   </nav>
   <p class="site-notice">All writing on this site is original work by RUP L. © 2026 RUP L.</p>
 </footer>
+<dialog class="coffee-dialog" id="coffee-dialog" aria-labelledby="coffee-heading">
+  <form method="dialog">
+    <strong id="coffee-heading">Buy me a coffee</strong>
+    <button autofocus>Close ×</button>
+  </form>
+  <iframe title="Donation payment" allow="payment https://ko-fi.com"></iframe>
+  <a href="https://ko-fi.com/dievesa" target="_blank" rel="noopener noreferrer">Having trouble? Open in a new tab ↗</a>
+</dialog>
+<script>
+  (() => {
+    const dialog = document.getElementById('coffee-dialog');
+    if (typeof dialog.showModal !== 'function') return;
+    const trigger = document.querySelector('.site-footer .coffee-button');
+    const frame = dialog.querySelector('iframe');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', dialog.id);
+    trigger.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      frame.src = trigger.href + '?hidefeed=true&widget=true&embed=true&preview=true';
+    });
+    dialog.addEventListener('close', () => frame.removeAttribute('src'));
+  })();
+</script>
 
   </body>
 </html>
