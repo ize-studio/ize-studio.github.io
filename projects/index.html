@@ -49,23 +49,105 @@
   </a>
   <nav class="site-nav" aria-label="Main navigation">
     
-      <a href="/">Index</a>
+      
+
+
+
+<a href="/">Index</a>
+
+
     
-      <a href="/writing/">Writing</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/writing/">Writing</a>
+
+  <details name="series-menu">
+    <summary aria-label="Writing series"></summary>
+    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
     
-      <a href="/korean/">Korean</a>
+  
+
+  
+  
     
-      <a href="/fiction/">Fiction</a>
     
-      <a href="/research/">Research</a>
     
-      <a href="/projects/">Projects</a>
+      
+      <a href="/writing/train-journey/"><span>Train Journey and the Nomads</span><small>2 parts</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/exolife/">EXOLIFE</a>
+      
+
+
+
+<a href="/korean/">Korean</a>
+
+
     
-      <a href="/shop/">Shop</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/fiction/">Fiction</a>
+
+  <details name="series-menu">
+    <summary aria-label="Fiction series"></summary>
+    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/about/">About</a>
+      
+
+
+
+<a href="/research/">Research</a>
+
+
+    
+      
+
+
+<div class="shelf-menu">
+<a href="/projects/">Projects</a>
+
+  <details name="series-menu">
+    <summary aria-label="Projects series"></summary>
+    <div class="shelf-links"><a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a></div>
+  </details>
+</div>
+
+
+    
+      
+
+
+
+<a href="/exolife/">EXOLIFE</a>
+
+
+    
+      
+
+
+
+<a href="/shop/">Shop</a>
+
+
+    
+      
+
+
+
+<a href="/about/">About</a>
+
+
     
     <a class="language-switch" href="/ko/projects/" lang="ko" hreflang="ko">한국어</a>
   </nav>
@@ -73,34 +155,173 @@
     <summary>Menu</summary>
     <nav aria-label="Mobile navigation">
       
-        <a href="/">Index</a>
+        
+
+
+
+<a href="/">Index</a>
+
+
       
-        <a href="/writing/">Writing</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/writing/">Writing</a>
+
+  <details name="series-menu">
+    <summary aria-label="Writing series"></summary>
+    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
+    
+  
+
+  
+  
+    
+    
+    
       
-        <a href="/korean/">Korean</a>
+      <a href="/writing/train-journey/"><span>Train Journey and the Nomads</span><small>2 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/fiction/">Fiction</a>
+        
+
+
+
+<a href="/korean/">Korean</a>
+
+
       
-        <a href="/research/">Research</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/fiction/">Fiction</a>
+
+  <details name="series-menu">
+    <summary aria-label="Fiction series"></summary>
+    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/projects/">Projects</a>
+        
+
+
+
+<a href="/research/">Research</a>
+
+
       
-        <a href="/exolife/">EXOLIFE</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/projects/">Projects</a>
+
+  <details name="series-menu">
+    <summary aria-label="Projects series"></summary>
+    <div class="shelf-links"><a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/shop/">Shop</a>
+        
+
+
+
+<a href="/exolife/">EXOLIFE</a>
+
+
       
-        <a href="/about/">About</a>
+        
+
+
+
+<a href="/shop/">Shop</a>
+
+
+      
+        
+
+
+
+<a href="/about/">About</a>
+
+
       
       <a class="language-switch" href="/ko/projects/" lang="ko" hreflang="ko">한국어</a>
     </nav>
   </details>
 </header>
 
+<script>
+  (() => {
+    const header = document.querySelector('.site-header');
+    function closeMenus(event) {
+      header.querySelectorAll('details[open]').forEach(menu => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+    }
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('focusin', closeMenus);
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const menu = event.target.closest('details[open]');
+      if (menu) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
+
     <main class="site-main" id="content">
       <header class="page-hero">
   <p class="eyebrow">Projects</p>
   <h1>Tools, experiments, and records from the workbench.</h1>
 </header>
+
+
+
+  <section class="series-shelf">
+    <h2 class="eyebrow">Series</h2>
+    <div class="shelf-links">
+
+
+
+
+
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a>
+    
+  
+
+  
+  
+
+  
+  
+
+</div>
+  </section>
+
+
+
 
 
 
@@ -111,13 +332,9 @@
     
     
     
-  
-    
     
     
     
-    
-  
     
     
     
@@ -129,109 +346,77 @@
     
     
     
-  
     
     
     
     
     
   
-    
     
     
     
     
-  
     
     
     
     
-    
   
-    
     
     
     
     
-  
-    
     
     
     
-    
   
-    
     
     
     
     
-  
-    
     
     
-    
-    
   
-    
     
     
     
     
-  
-    
     
     
     
-    
   
-    
     
     
     
     
-  
-    
     
     
     
-    
   
-    
-    
     
     
     
-  
-    
     
     
     
-    
   
-    
     
     
     
     
-  
-    
     
     
-    
-    
   
     
     
     
     
     
-  
     
     
+  
     
     
     
-  
     
     
     
@@ -243,13 +428,11 @@
     
     
     
-  
     
     
     
     
     
-  
     
     
     
@@ -261,36 +444,20 @@
     
     
     
-  
-    
     
     
-    
-    
   
-    
     
     
     
     
-  
     
     
     
     
+  
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">01</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/wrapping-up.html">Three Ways of Wanting to Write</a></h2>
-          <p>Wanting to write, wanting to express something in writing, and having something one wants to express in writing are three different things.</p>
-          <p class="project-links"><a href="/posts/projects/wrapping-up.html">Read →</a></p>
-        </div>
-      </article>
     
-  
     
     
     
@@ -302,16 +469,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">02</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/actual-use-is-the-best-review.html">What Only Actual Use Reveals</a></h2>
-          <p>People walking down the street take on different roles depending on my level of interest and my own situation. Even when they are simply going to work or leisurely heading to a department store, they can become enviable people with clear...</p>
-          <p class="project-links"><a href="/posts/projects/actual-use-is-the-best-review.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -319,16 +476,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">03</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/trying-firmware-without-a-device.html">Firmware Without the Machine</a></h2>
-          <p>After all the detours, I finally finished uploading even the code to GitHub. There were two more updates after that, I think, but those were only for incidental things like the design of the internal web page. They were not because there...</p>
-          <p class="project-links"><a href="/posts/projects/trying-firmware-without-a-device.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -336,16 +483,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">04</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/even-you-gemini.html">How to Supervise AI Instead of Trusting It</a></h2>
-          <p>After working on the firmware project for a while, I came to understand quite a few things, even if not to the level of people who get paid to lecture about AI or use it all day. I also came to understand what people on the internet mean...</p>
-          <p class="project-links"><a href="/posts/projects/even-you-gemini.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -353,16 +490,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">05</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/it-became-a-usable-machine.html">A Machine That Does Not Lose the Writing</a></h2>
-          <p>I wrote this episode twice. I had missed something very simple. After finishing the piece, another topic came to mind, so I pressed Control and N to create a new document. A new file opened. After I finished that piece too and opened the...</p>
-          <p class="project-links"><a href="/posts/projects/it-became-a-usable-machine.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -370,16 +497,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">06</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/i-want-to-make-it-feel-like-a-product.html">Taking the Firmware to the Threshold of a Product</a></h2>
-          <p>In truth, even by this point, I still did not have a concrete image of this firmware in my head. I had only been thinking, vaguely, “Let’s make this firmware turn the ZeroWriter into a machine that other people could actually use too.” I...</p>
-          <p class="project-links"><a href="/posts/projects/i-want-to-make-it-feel-like-a-product.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -387,16 +504,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">07</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/liberation.html">The Freedom Found by Dividing the Work</a></h2>
-          <p>When I vaguely imagined coding with the help of AI, what I had in mind was something like an all-purpose tool. I would say,</p>
-          <p class="project-links"><a href="/posts/projects/liberation.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -404,16 +511,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">08</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/the-end-of-the-long-keyboard-layout-work.html">Where the Keyboard Layout Work Ended</a></h2>
-          <p>I actually do not think that what separates “intelligence” is knowledge or communication. I had thought that if something has intelligence, then communication would be possible and it would also be able to possess some degree of knowledg...</p>
-          <p class="project-links"><a href="/posts/projects/the-end-of-the-long-keyboard-layout-work.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -421,16 +518,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">09</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/silver-and-iron.html">The Price of a Tool and the Value of Its Work</a></h2>
-          <p>Every product has something called a “user manual”, a tool meant to guide you along the way the maker originally intended the product to be used. But once I learn the basics, I tend to learn the rest by bumping into things myself, so man...</p>
-          <p class="project-links"><a href="/posts/projects/silver-and-iron.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -438,18 +525,9 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">10</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/a-new-beginning-the-beginning-of-collaboration.html">Collaboration After Gemini</a></h2>
-          <p>Gemini was actually already a presence I had naturally grown used to on mobile. This project itself began when I asked, “Hahaha, Gemini, should I try doing this once? Can you help me?” and Gemini replied, “Of course. I will do my best!” ...</p>
-          <p class="project-links"><a href="/posts/projects/a-new-beginning-the-beginning-of-collaboration.html">Read →</a></p>
-        </div>
-      </article>
     
   
+    
     
     
     
@@ -461,16 +539,6 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">11</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/the-last-assignment-with-gemini.html">Six Languages and Gemini's Final Code</a></h2>
-          <p>Gemini had, in its own way, built the program quite meticulously. In a single C-language file, it had made the skeleton of a program that could write Korean, English, German, French, Turkish, and Montenegrin. As header files, there was l...</p>
-          <p class="project-links"><a href="/posts/projects/the-last-assignment-with-gemini.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -478,22 +546,13 @@
     
     
     
+    
   
     
     
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">12</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/making-hangul-type.html">Teaching a Machine to Form a Hangul Character</a></h2>
-          <p>Before talking about the thought that I should make multilingual input a reality, it seems right to first tell the story of implementing Korean. That is because realizing that what had first looked impossible for me was only one gateway ...</p>
-          <p class="project-links"><a href="/posts/projects/making-hangul-type.html">Read →</a></p>
-        </div>
-      </article>
     
   
     
@@ -501,18 +560,9 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">13</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/first-tool-first-debugging.html">The First Error in an Unfamiliar Tool</a></h2>
-          <p>The first debugging was closer to practicing how to use the software than to debugging. Since I had never used Arduino itself before, everything was unfamiliar to me, starting with the software menus. I even had to set which hardware the...</p>
-          <p class="project-links"><a href="/posts/projects/first-tool-first-debugging.html">Read →</a></p>
-        </div>
-      </article>
     
   
+    
     
     
     
@@ -524,84 +574,44 @@
     
     
     
-      
-      <article class="project-entry">
-        <span class="project-entry__number">14</span>
-        <div>
-          <p class="eyebrow">2026 / Project record</p>
-          <h2><a href="/posts/projects/it-was-not-the-world-of-light-but-the-baptism-of-light.html">When One Word in Translation Changes the Light</a></h2>
-          <p>Subtitle: Before I Could Write Korean on the ZeroWriter Ink</p>
-          <p class="project-links"><a href="/posts/projects/it-was-not-the-world-of-light-but-the-baptism-of-light.html">Read →</a></p>
-        </div>
-      </article>
     
   
-    
-    
-    
     
     
-  
-    
     
     
     
     
   
-    
-    
     
     
     
-  
-    
     
     
     
-    
   
-    
-    
     
     
     
-  
-    
     
     
     
-    
   
-    
     
     
     
     
-  
-    
     
     
-    
-    
   
-    
     
     
     
     
-  
-    
-    
-    
     
     
   
     
-    
-    
-    
-    
-  
     
     
     
@@ -613,43 +623,25 @@
     
     
     
-  
-    
     
     
     
-    
   
-    
     
     
     
     
-  
-    
     
     
-    
-    
   
-    
     
     
     
     
-  
-    
-    
-    
     
     
   
     
-    
-    
-    
-    
-  
     
     
     
@@ -661,109 +653,65 @@
     
     
     
-  
-    
-    
-    
     
-    
   
-    
-    
-    
-    
     
-  
     
     
     
     
     
   
-    
-    
-    
     
     
-  
-    
     
     
     
     
   
-    
-    
-    
     
     
-  
-    
     
     
     
     
   
-    
-    
     
     
     
-  
-    
     
     
     
-    
   
-    
-    
     
     
     
-  
-    
     
     
     
-    
   
-    
     
     
     
     
-  
-    
     
     
-    
-    
   
-    
     
     
     
     
-  
-    
     
     
-    
-    
   
-    
     
     
     
     
-  
-    
     
     
-    
-    
   
+    
     
     
     

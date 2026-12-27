@@ -49,21 +49,97 @@
   </a>
   <nav class="site-nav" aria-label="주요 메뉴">
     
-      <a href="/ko/">처음</a>
+      
+
+
+
+<a href="/ko/">처음</a>
+
+
     
-      <a href="/ko/writing/">글</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/ko/writing/">글</a>
+
+  <details name="series-menu">
+    <summary aria-label="글 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
     
-      <a href="/ko/fiction/">소설</a>
+  
+
+  
+  
     
-      <a href="/ko/research/">연구</a>
     
-      <a href="/ko/projects/">프로젝트</a>
     
-      <a href="/ko/exolife/">EXOLIFE 관찰</a>
+      
+      <a href="/ko/writing/train-journey/"><span>기차 여행과 유목민</span><small>2편</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/ko/shop/">상점</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/ko/fiction/">소설</a>
+
+  <details name="series-menu">
+    <summary aria-label="소설 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/fiction/ulysses/"><span>율리시스</span><small>17편</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/ko/about/">소개</a>
+      
+
+
+
+<a href="/ko/research/">연구</a>
+
+
+    
+      
+
+
+<div class="shelf-menu">
+<a href="/ko/projects/">프로젝트</a>
+
+  <details name="series-menu">
+    <summary aria-label="프로젝트 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/projects/zerowriter/"><span>제로라이터</span><small>14편</small></a></div>
+  </details>
+</div>
+
+
+    
+      
+
+
+
+<a href="/ko/exolife/">EXOLIFE 관찰</a>
+
+
+    
+      
+
+
+
+<a href="/ko/shop/">상점</a>
+
+
+    
+      
+
+
+
+<a href="/ko/about/">소개</a>
+
+
     
     <a class="language-switch" href="/writing/" lang="en" hreflang="en">English</a>
   </nav>
@@ -71,32 +147,172 @@
     <summary>메뉴</summary>
     <nav aria-label="모바일 메뉴">
       
-        <a href="/ko/">처음</a>
+        
+
+
+
+<a href="/ko/">처음</a>
+
+
       
-        <a href="/ko/writing/">글</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/ko/writing/">글</a>
+
+  <details name="series-menu">
+    <summary aria-label="글 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
+    
+  
+
+  
+  
+    
+    
+    
       
-        <a href="/ko/fiction/">소설</a>
+      <a href="/ko/writing/train-journey/"><span>기차 여행과 유목민</span><small>2편</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/ko/research/">연구</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/ko/fiction/">소설</a>
+
+  <details name="series-menu">
+    <summary aria-label="소설 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/fiction/ulysses/"><span>율리시스</span><small>17편</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/ko/projects/">프로젝트</a>
+        
+
+
+
+<a href="/ko/research/">연구</a>
+
+
       
-        <a href="/ko/exolife/">EXOLIFE 관찰</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/ko/projects/">프로젝트</a>
+
+  <details name="series-menu">
+    <summary aria-label="프로젝트 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/projects/zerowriter/"><span>제로라이터</span><small>14편</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/ko/shop/">상점</a>
+        
+
+
+
+<a href="/ko/exolife/">EXOLIFE 관찰</a>
+
+
       
-        <a href="/ko/about/">소개</a>
+        
+
+
+
+<a href="/ko/shop/">상점</a>
+
+
+      
+        
+
+
+
+<a href="/ko/about/">소개</a>
+
+
       
       <a class="language-switch" href="/writing/" lang="en" hreflang="en">English</a>
     </nav>
   </details>
 </header>
 
+<script>
+  (() => {
+    const header = document.querySelector('.site-header');
+    function closeMenus(event) {
+      header.querySelectorAll('details[open]').forEach(menu => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+    }
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('focusin', closeMenus);
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const menu = event.target.closest('details[open]');
+      if (menu) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
+
     <main class="site-main" id="content">
       <header class="page-hero">
   <p class="eyebrow">글</p>
   <h1>에세이와 독서 기록, 글쓰기 도구에 관한 글.</h1>
 </header>
+
+
+
+  <section class="series-shelf">
+    <h2 class="eyebrow">연재</h2>
+    <div class="shelf-links">
+
+
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
+    
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/writing/train-journey/"><span>기차 여행과 유목민</span><small>2편</small></a>
+    
+  
+
+</div>
+  </section>
+
+
+
 
 
 
@@ -109,74 +325,20 @@
     
     
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
       
       
         
         <section class="archive-year" aria-label="2026"><h2 class="archive-year__label">2026</h2><div class="post-index">
         
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/ko/posts/brunch-469.html">
-  <time class="post-index__date" datetime="2026-12-24T10:00:12+09:00">2026.12.24</time>
-  <span class="post-index__title">이타카 (Ithaca)</span>
-  <span class="post-index__category">한국어 작품</span>
-</a>
-
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-      
       
       
       
@@ -197,25 +359,6 @@
     
     
     
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
     
     
     
@@ -242,25 +385,12 @@
     
     
     
-  
-    
-    
-    
-    
-    
-  
-    
-    
     
     
     
   
     
     
-    
-    
-    
-  
     
     
     
@@ -287,19 +417,10 @@
     
     
     
-  
-    
-    
-    
-    
     
   
     
     
-    
-    
-    
-  
     
     
     
@@ -311,7 +432,10 @@
     
     
     
+    
+    
   
+    
     
     
     
@@ -338,28 +462,10 @@
     
     
     
-  
-    
-    
-    
-    
-    
-      
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/ko/posts/brunch-436.html">
-  <time class="post-index__date" datetime="2026-09-29T01:16:55+09:00">2026.09.29</time>
-  <span class="post-index__title">여섯 줄의 암호를 논문으로</span>
-  <span class="post-index__category">에세이</span>
-</a>
-
     
   
+    
+    
     
     
     
@@ -386,24 +492,6 @@
     
     
     
-      
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/ko/posts/brunch-434.html">
-  <time class="post-index__date" datetime="2026-09-11T06:24:21+09:00">2026.09.11</time>
-  <span class="post-index__title">여섯 줄의 암호와 이틀의 대화</span>
-  <span class="post-index__category">에세이</span>
-</a>
-
-    
-  
-    
-    
     
     
     
@@ -413,61 +501,11 @@
     
     
     
-  
     
     
     
     
     
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
     
     
     
@@ -494,10 +532,6 @@
     
     
     
-  
-    
-    
-    
     
     
       
@@ -521,15 +555,6 @@
     
     
     
-  
-    
-    
-    
-    
-    
-  
-    
-    
     
     
     
@@ -551,10 +576,6 @@
   
     
     
-    
-    
-    
-  
     
     
     
@@ -585,6 +606,7 @@
     
     
     
+    
       
       
       
@@ -601,6 +623,7 @@
 
     
   
+    
     
     
     
@@ -627,6 +650,7 @@
     
     
     
+    
       
       
       
@@ -643,6 +667,7 @@
 
     
   
+    
     
     
     
@@ -669,7 +694,9 @@
     
     
     
+    
   
+    
     
     
     
@@ -696,6 +723,7 @@
     
     
     
+    
       
       
       
@@ -712,6 +740,7 @@
 
     
   
+    
     
     
     
@@ -738,7 +767,9 @@
     
     
     
+    
   
+    
     
     
     
@@ -765,6 +796,7 @@
     
     
     
+    
       
       
       
@@ -781,6 +813,7 @@
 
     
   
+    
     
     
     
@@ -807,6 +840,7 @@
     
     
     
+    
       
       
       
@@ -823,6 +857,7 @@
 
     
   
+    
     
     
     
@@ -849,6 +884,7 @@
     
     
     
+    
       
       
       
@@ -865,6 +901,7 @@
 
     
   
+    
     
     
     
@@ -891,6 +928,7 @@
     
     
     
+    
       
       
       
@@ -907,6 +945,7 @@
 
     
   
+    
     
     
     
@@ -933,6 +972,7 @@
     
     
     
+    
       
       
       
@@ -949,6 +989,7 @@
 
     
   
+    
     
     
     
@@ -975,6 +1016,7 @@
     
     
     
+    
       
       
       
@@ -991,6 +1033,7 @@
 
     
   
+    
     
     
     
@@ -1017,6 +1060,7 @@
     
     
     
+    
       
       
       
@@ -1033,6 +1077,7 @@
 
     
   
+    
     
     
     
@@ -1059,49 +1104,11 @@
     
     
     
-  
-    
-    
-    
-    
-    
-      
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/ko/posts/brunch-13.html">
-  <time class="post-index__date" datetime="2024-04-28T12:27:20+09:00">2024.04.28</time>
-  <span class="post-index__title">천막 안에서 이어진 꿈</span>
-  <span class="post-index__category">에세이</span>
-</a>
-
     
   
     
     
     
-    
-    
-      
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/ko/posts/brunch-12.html">
-  <time class="post-index__date" datetime="2024-04-28T12:26:20+09:00">2024.04.28</time>
-  <span class="post-index__title">창밖으로 유목민이 지나갔다</span>
-  <span class="post-index__category">에세이</span>
-</a>
-
-    
-  
     
     
     
@@ -1128,6 +1135,7 @@
     
     
     
+    
       
       
       
@@ -1144,6 +1152,7 @@
 
     
   
+    
     
     
     
@@ -1170,6 +1179,7 @@
     
     
     
+    
       
       
       
@@ -1186,6 +1196,7 @@
 
     
   
+    
     
     
     
@@ -1212,6 +1223,7 @@
     
     
     
+    
       
       
       
@@ -1228,6 +1240,7 @@
 
     
   
+    
     
     
     
@@ -1254,7 +1267,9 @@
     
     
     
+    
   
+    
     
     
     
@@ -1281,7 +1296,9 @@
     
     
     
+    
   
+    
     
     
     

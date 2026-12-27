@@ -49,23 +49,105 @@
   </a>
   <nav class="site-nav" aria-label="Main navigation">
     
-      <a href="/">Index</a>
+      
+
+
+
+<a href="/">Index</a>
+
+
     
-      <a href="/writing/">Writing</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/writing/">Writing</a>
+
+  <details name="series-menu">
+    <summary aria-label="Writing series"></summary>
+    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
     
-      <a href="/korean/">Korean</a>
+  
+
+  
+  
     
-      <a href="/fiction/">Fiction</a>
     
-      <a href="/research/">Research</a>
     
-      <a href="/projects/">Projects</a>
+      
+      <a href="/writing/train-journey/"><span>Train Journey and the Nomads</span><small>2 parts</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/exolife/">EXOLIFE</a>
+      
+
+
+
+<a href="/korean/">Korean</a>
+
+
     
-      <a href="/shop/">Shop</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/fiction/">Fiction</a>
+
+  <details name="series-menu">
+    <summary aria-label="Fiction series"></summary>
+    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/about/">About</a>
+      
+
+
+
+<a href="/research/">Research</a>
+
+
+    
+      
+
+
+<div class="shelf-menu">
+<a href="/projects/">Projects</a>
+
+  <details name="series-menu">
+    <summary aria-label="Projects series"></summary>
+    <div class="shelf-links"><a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a></div>
+  </details>
+</div>
+
+
+    
+      
+
+
+
+<a href="/exolife/">EXOLIFE</a>
+
+
+    
+      
+
+
+
+<a href="/shop/">Shop</a>
+
+
+    
+      
+
+
+
+<a href="/about/">About</a>
+
+
     
     <a class="language-switch" href="/ko/writing/" lang="ko" hreflang="ko">한국어</a>
   </nav>
@@ -73,34 +155,180 @@
     <summary>Menu</summary>
     <nav aria-label="Mobile navigation">
       
-        <a href="/">Index</a>
+        
+
+
+
+<a href="/">Index</a>
+
+
       
-        <a href="/writing/">Writing</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/writing/">Writing</a>
+
+  <details name="series-menu">
+    <summary aria-label="Writing series"></summary>
+    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
+    
+  
+
+  
+  
+    
+    
+    
       
-        <a href="/korean/">Korean</a>
+      <a href="/writing/train-journey/"><span>Train Journey and the Nomads</span><small>2 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/fiction/">Fiction</a>
+        
+
+
+
+<a href="/korean/">Korean</a>
+
+
       
-        <a href="/research/">Research</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/fiction/">Fiction</a>
+
+  <details name="series-menu">
+    <summary aria-label="Fiction series"></summary>
+    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/projects/">Projects</a>
+        
+
+
+
+<a href="/research/">Research</a>
+
+
       
-        <a href="/exolife/">EXOLIFE</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/projects/">Projects</a>
+
+  <details name="series-menu">
+    <summary aria-label="Projects series"></summary>
+    <div class="shelf-links"><a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/shop/">Shop</a>
+        
+
+
+
+<a href="/exolife/">EXOLIFE</a>
+
+
       
-        <a href="/about/">About</a>
+        
+
+
+
+<a href="/shop/">Shop</a>
+
+
+      
+        
+
+
+
+<a href="/about/">About</a>
+
+
       
       <a class="language-switch" href="/ko/writing/" lang="ko" hreflang="ko">한국어</a>
     </nav>
   </details>
 </header>
 
+<script>
+  (() => {
+    const header = document.querySelector('.site-header');
+    function closeMenus(event) {
+      header.querySelectorAll('details[open]').forEach(menu => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+    }
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('focusin', closeMenus);
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const menu = event.target.closest('details[open]');
+      if (menu) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
+
     <main class="site-main" id="content">
       <header class="page-hero">
   <p class="eyebrow">Writing</p>
   <h1>Essays, reading notes, writing tools, and Korean texts.</h1>
 </header>
+
+
+
+  <section class="series-shelf">
+    <h2 class="eyebrow">Series</h2>
+    <div class="shelf-links">
+
+
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
+    
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/writing/train-journey/"><span>Train Journey and the Nomads</span><small>2 parts</small></a>
+    
+  
+
+</div>
+  </section>
+
+
+
 
 
 
@@ -112,43 +340,9 @@
     
     
     
-  
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
     
     
     
@@ -181,25 +375,6 @@
     
     
     
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
     
     
     
@@ -226,25 +401,12 @@
     
     
     
-  
-    
-    
-    
-    
-    
-  
-    
-    
     
     
     
   
     
     
-    
-    
-    
-  
     
     
     
@@ -271,19 +433,10 @@
     
     
     
-  
-    
-    
-    
-    
     
   
     
     
-    
-    
-    
-  
     
     
     
@@ -295,7 +448,10 @@
     
     
     
+    
+    
   
+    
     
     
     
@@ -322,28 +478,10 @@
     
     
     
-  
-    
-    
-    
-    
-    
-      
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/posts/essays/submitted-manuscript-on-the-arno-schmidt-cipher.html">
-  <time class="post-index__date" datetime="2026-09-29T00:00:00+09:00">Sep 29, 2026</time>
-  <span class="post-index__title">Turning Six Lines of Cipher Into a Paper</span>
-  <span class="post-index__category">Essays</span>
-</a>
-
     
   
+    
+    
     
     
     
@@ -370,24 +508,6 @@
     
     
     
-      
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/posts/essays/solving-a-cipher-with-chatgpt-fixed.html">
-  <time class="post-index__date" datetime="2026-09-11T00:00:00+09:00">Sep 11, 2026</time>
-  <span class="post-index__title">Six Lines of Cipher and Two Days of Dialogue</span>
-  <span class="post-index__category">Essays</span>
-</a>
-
-    
-  
-    
-    
     
     
     
@@ -397,61 +517,11 @@
     
     
     
-  
     
     
     
     
     
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-  
     
     
     
@@ -478,10 +548,6 @@
     
     
     
-  
-    
-    
-    
     
     
       
@@ -505,15 +571,6 @@
     
     
     
-  
-    
-    
-    
-    
-    
-  
-    
-    
     
     
     
@@ -535,10 +592,6 @@
   
     
     
-    
-    
-    
-  
     
     
     
@@ -574,6 +627,7 @@
     
     
     
+    
       
       
       
@@ -590,6 +644,7 @@
 
     
   
+    
     
     
     
@@ -616,6 +671,7 @@
     
     
     
+    
       
       
       
@@ -632,6 +688,7 @@
 
     
   
+    
     
     
     
@@ -658,7 +715,9 @@
     
     
     
+    
   
+    
     
     
     
@@ -685,6 +744,7 @@
     
     
     
+    
       
       
       
@@ -706,7 +766,9 @@
     
     
     
+    
   
+    
     
     
     
@@ -733,6 +795,7 @@
     
     
     
+    
       
       
       
@@ -749,6 +812,7 @@
 
     
   
+    
     
     
     
@@ -775,6 +839,7 @@
     
     
     
+    
       
       
       
@@ -791,6 +856,7 @@
 
     
   
+    
     
     
     
@@ -817,6 +883,7 @@
     
     
     
+    
       
       
       
@@ -833,6 +900,7 @@
 
     
   
+    
     
     
     
@@ -859,6 +927,7 @@
     
     
     
+    
       
       
       
@@ -875,6 +944,7 @@
 
     
   
+    
     
     
     
@@ -901,6 +971,7 @@
     
     
     
+    
       
       
       
@@ -917,6 +988,7 @@
 
     
   
+    
     
     
     
@@ -943,6 +1015,7 @@
     
     
     
+    
       
       
       
@@ -959,6 +1032,7 @@
 
     
   
+    
     
     
     
@@ -985,6 +1059,7 @@
     
     
     
+    
       
       
       
@@ -1004,45 +1079,6 @@
     
     
     
-    
-    
-      
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/posts/essays/train-journey-and-the-nomadic-people-2.html">
-  <time class="post-index__date" datetime="2024-04-28T00:00:00+09:00">Apr 28, 2024</time>
-  <span class="post-index__title">The Dream That Continued Inside the Tent</span>
-  <span class="post-index__category">Essays</span>
-</a>
-
-    
-  
-    
-    
-    
-    
-    
-      
-      
-      
-      
-
-
-
-
-<a class="post-index__row" href="/posts/essays/train-journey-and-the-nomadic-people-1.html">
-  <time class="post-index__date" datetime="2024-04-28T00:00:00+09:00">Apr 28, 2024</time>
-  <span class="post-index__title">Nomads Passed Beyond the Train Window</span>
-  <span class="post-index__category">Essays</span>
-</a>
-
-    
-  
     
     
     
@@ -1069,6 +1105,7 @@
     
     
     
+    
       
       
       
@@ -1090,7 +1127,9 @@
     
     
     
+    
   
+    
     
     
     
@@ -1117,6 +1156,7 @@
     
     
     
+    
       
       
       
@@ -1133,6 +1173,7 @@
 
     
   
+    
     
     
     
@@ -1159,6 +1200,7 @@
     
     
     
+    
       
       
       
@@ -1175,6 +1217,7 @@
 
     
   
+    
     
     
     
@@ -1201,6 +1244,7 @@
     
     
     
+    
       
       
       
@@ -1217,6 +1261,7 @@
 
     
   
+    
     
     
     
@@ -1243,7 +1288,9 @@
     
     
     
+    
   
+    
     
     
     
@@ -1270,6 +1317,7 @@
     
     
     
+    
       
       
       
@@ -1286,6 +1334,7 @@
 
     
   
+    
     
     
     

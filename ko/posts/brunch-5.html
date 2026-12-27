@@ -51,21 +51,97 @@
   </a>
   <nav class="site-nav" aria-label="주요 메뉴">
     
-      <a href="/ko/">처음</a>
+      
+
+
+
+<a href="/ko/">처음</a>
+
+
     
-      <a href="/ko/writing/">글</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/ko/writing/">글</a>
+
+  <details name="series-menu">
+    <summary aria-label="글 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
     
-      <a href="/ko/fiction/">소설</a>
+  
+
+  
+  
     
-      <a href="/ko/research/">연구</a>
     
-      <a href="/ko/projects/">프로젝트</a>
     
-      <a href="/ko/exolife/">EXOLIFE 관찰</a>
+      
+      <a href="/ko/writing/train-journey/"><span>기차 여행과 유목민</span><small>2편</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/ko/shop/">상점</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/ko/fiction/">소설</a>
+
+  <details name="series-menu">
+    <summary aria-label="소설 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/fiction/ulysses/"><span>율리시스</span><small>17편</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/ko/about/">소개</a>
+      
+
+
+
+<a href="/ko/research/">연구</a>
+
+
+    
+      
+
+
+<div class="shelf-menu">
+<a href="/ko/projects/">프로젝트</a>
+
+  <details name="series-menu">
+    <summary aria-label="프로젝트 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/projects/zerowriter/"><span>제로라이터</span><small>14편</small></a></div>
+  </details>
+</div>
+
+
+    
+      
+
+
+
+<a href="/ko/exolife/">EXOLIFE 관찰</a>
+
+
+    
+      
+
+
+
+<a href="/ko/shop/">상점</a>
+
+
+    
+      
+
+
+
+<a href="/ko/about/">소개</a>
+
+
     
     <a class="language-switch" href="/posts/essays/the-sense-of-reading.html" lang="en" hreflang="en">English</a>
   </nav>
@@ -73,26 +149,123 @@
     <summary>메뉴</summary>
     <nav aria-label="모바일 메뉴">
       
-        <a href="/ko/">처음</a>
+        
+
+
+
+<a href="/ko/">처음</a>
+
+
       
-        <a href="/ko/writing/">글</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/ko/writing/">글</a>
+
+  <details name="series-menu">
+    <summary aria-label="글 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
+    
+  
+
+  
+  
+    
+    
+    
       
-        <a href="/ko/fiction/">소설</a>
+      <a href="/ko/writing/train-journey/"><span>기차 여행과 유목민</span><small>2편</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/ko/research/">연구</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/ko/fiction/">소설</a>
+
+  <details name="series-menu">
+    <summary aria-label="소설 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/fiction/ulysses/"><span>율리시스</span><small>17편</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/ko/projects/">프로젝트</a>
+        
+
+
+
+<a href="/ko/research/">연구</a>
+
+
       
-        <a href="/ko/exolife/">EXOLIFE 관찰</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/ko/projects/">프로젝트</a>
+
+  <details name="series-menu">
+    <summary aria-label="프로젝트 하위 메뉴"></summary>
+    <div class="shelf-links"><a href="/ko/projects/zerowriter/"><span>제로라이터</span><small>14편</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/ko/shop/">상점</a>
+        
+
+
+
+<a href="/ko/exolife/">EXOLIFE 관찰</a>
+
+
       
-        <a href="/ko/about/">소개</a>
+        
+
+
+
+<a href="/ko/shop/">상점</a>
+
+
+      
+        
+
+
+
+<a href="/ko/about/">소개</a>
+
+
       
       <a class="language-switch" href="/posts/essays/the-sense-of-reading.html" lang="en" hreflang="en">English</a>
     </nav>
   </details>
 </header>
+
+<script>
+  (() => {
+    const header = document.querySelector('.site-header');
+    function closeMenus(event) {
+      header.querySelectorAll('details[open]').forEach(menu => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+    }
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('focusin', closeMenus);
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const menu = event.target.closest('details[open]');
+      if (menu) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
 
     <main class="site-main" id="content">
       
@@ -104,6 +277,18 @@
 
 
 
+
+
+
+
+
+  
+
+  
+
+  
+
+  
 
 
 
@@ -144,6 +329,7 @@
 
   </div>
 
+  
   <nav class="post-navigation" aria-label="글 이동">
     
       <a href="/ko/posts/brunch-2.html">← 손으로 쓸 때 남는 것</a>

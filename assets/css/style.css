@@ -1126,3 +1126,77 @@ html:has(.coffee-dialog[open]) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Series navigation and reading order */
+.shelf-menu {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+}
+
+.shelf-menu summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.7rem 0.45rem;
+  margin: -0.7rem -0.45rem -0.7rem 0;
+}
+
+.shelf-menu summary::-webkit-details-marker { display: none; }
+.shelf-menu summary::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-0.2em) rotate(45deg);
+}
+.shelf-menu details[open] summary::before { transform: rotate(225deg); }
+.shelf-links a, .series-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.shelf-links a { justify-content: space-between; }
+.shelf-links small, .series-toc span {
+  color: var(--accent);
+  white-space: nowrap;
+  font: 0.82rem system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.site-nav .shelf-links {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.9rem);
+  left: -1rem;
+  width: 18rem;
+  padding: 0 1rem;
+  background: var(--paper-light);
+  border: 1px solid var(--rule);
+  box-shadow: 0 8px 18px #1b1a1812;
+}
+.site-nav .shelf-links a:last-child { border: 0; }
+.shelf-menu .shelf-links {
+  font-size: 0.9rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.mobile-menu nav { z-index: 5; max-height: 80dvh; overflow-y: auto; }
+.mobile-menu .shelf-menu { display: block; }
+.mobile-menu .shelf-menu summary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: -0.35rem 0;
+  padding: 0.35rem 1rem;
+}
+.mobile-menu .shelf-links { padding-left: 1rem; }
+.mobile-menu nav > a, .mobile-menu .shelf-menu > a { padding: 0.4rem 0; display: block; }
+.series-shelf { margin-bottom: var(--space-lg); }
+.series-shelf .shelf-links { border-top: 1px solid var(--rule); font-size: 1.3rem; }
+.series-toc { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
+.series-toc a { font-size: clamp(1.05rem, 2vw, 1.4rem); }
+.series-return { text-align: center; color: var(--accent); margin-top: 3rem; }

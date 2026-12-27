@@ -51,23 +51,105 @@
   </a>
   <nav class="site-nav" aria-label="Main navigation">
     
-      <a href="/">Index</a>
+      
+
+
+
+<a href="/">Index</a>
+
+
     
-      <a href="/writing/">Writing</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/writing/">Writing</a>
+
+  <details name="series-menu">
+    <summary aria-label="Writing series"></summary>
+    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
     
-      <a href="/korean/">Korean</a>
+  
+
+  
+  
     
-      <a href="/fiction/">Fiction</a>
     
-      <a href="/research/">Research</a>
     
-      <a href="/projects/">Projects</a>
+      
+      <a href="/writing/train-journey/"><span>Train Journey and the Nomads</span><small>2 parts</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/exolife/">EXOLIFE</a>
+      
+
+
+
+<a href="/korean/">Korean</a>
+
+
     
-      <a href="/shop/">Shop</a>
+      
+
+
+<div class="shelf-menu">
+<a href="/fiction/">Fiction</a>
+
+  <details name="series-menu">
+    <summary aria-label="Fiction series"></summary>
+    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+  </details>
+</div>
+
+
     
-      <a href="/about/">About</a>
+      
+
+
+
+<a href="/research/">Research</a>
+
+
+    
+      
+
+
+<div class="shelf-menu">
+<a href="/projects/">Projects</a>
+
+  <details name="series-menu">
+    <summary aria-label="Projects series"></summary>
+    <div class="shelf-links"><a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a></div>
+  </details>
+</div>
+
+
+    
+      
+
+
+
+<a href="/exolife/">EXOLIFE</a>
+
+
+    
+      
+
+
+
+<a href="/shop/">Shop</a>
+
+
+    
+      
+
+
+
+<a href="/about/">About</a>
+
+
     
     <a class="language-switch" href="/ko/posts/brunch-18.html" lang="ko" hreflang="ko">한국어</a>
   </nav>
@@ -75,28 +157,131 @@
     <summary>Menu</summary>
     <nav aria-label="Mobile navigation">
       
-        <a href="/">Index</a>
+        
+
+
+
+<a href="/">Index</a>
+
+
       
-        <a href="/writing/">Writing</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/writing/">Writing</a>
+
+  <details name="series-menu">
+    <summary aria-label="Writing series"></summary>
+    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
+    
+  
+
+  
+  
+    
+    
+    
       
-        <a href="/korean/">Korean</a>
+      <a href="/writing/train-journey/"><span>Train Journey and the Nomads</span><small>2 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/fiction/">Fiction</a>
+        
+
+
+
+<a href="/korean/">Korean</a>
+
+
       
-        <a href="/research/">Research</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/fiction/">Fiction</a>
+
+  <details name="series-menu">
+    <summary aria-label="Fiction series"></summary>
+    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/projects/">Projects</a>
+        
+
+
+
+<a href="/research/">Research</a>
+
+
       
-        <a href="/exolife/">EXOLIFE</a>
+        
+
+
+<div class="shelf-menu">
+<a href="/projects/">Projects</a>
+
+  <details name="series-menu">
+    <summary aria-label="Projects series"></summary>
+    <div class="shelf-links"><a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a></div>
+  </details>
+</div>
+
+
       
-        <a href="/shop/">Shop</a>
+        
+
+
+
+<a href="/exolife/">EXOLIFE</a>
+
+
       
-        <a href="/about/">About</a>
+        
+
+
+
+<a href="/shop/">Shop</a>
+
+
+      
+        
+
+
+
+<a href="/about/">About</a>
+
+
       
       <a class="language-switch" href="/ko/posts/brunch-18.html" lang="ko" hreflang="ko">한국어</a>
     </nav>
   </details>
 </header>
+
+<script>
+  (() => {
+    const header = document.querySelector('.site-header');
+    function closeMenus(event) {
+      header.querySelectorAll('details[open]').forEach(menu => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+    }
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('focusin', closeMenus);
+    header.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const menu = event.target.closest('details[open]');
+      if (menu) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
 
     <main class="site-main" id="content">
       
@@ -108,6 +293,18 @@
 
 
 
+
+
+
+
+
+  
+
+  
+
+  
+
+  
 
 
 
@@ -152,6 +349,7 @@
 
   </div>
 
+  
   <nav class="post-navigation" aria-label="Post navigation">
     
       <a href="/posts/essays/driving-through-seoul-late-at-night.html">← Engine Sounds in Seoul Before Dawn</a>
