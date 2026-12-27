@@ -68,7 +68,7 @@
         || !Number.isFinite(Date.parse(d.observed_at_utc)) || !(d.stale_after_s > 0)
         || !['manual_snapshot', 'weekly_snapshot'].includes(d.update_mode)) throw Error('Snapshot schema');
     const stale = (Date.now() - Date.parse(d.observed_at_utc)) / 1000 > d.stale_after_s;
-    status.textContent = stale ? tr('Awaiting an update — this does not mean cultivation stopped.', '업데이트 대기 — 배양 중단을 뜻하지 않습니다.')
+    status.textContent = stale ? tr('Archived observation from the earlier run.', '이전 배양에서 보관한 기록입니다.')
       : tr('Snapshot at the recorded observation time.', '표시된 기준시각의 스냅샷입니다.');
     pairs(content, [
       [tr('Data as of (UTC)', '데이터 기준시각 (UTC)'), date(d.observed_at_utc)],
