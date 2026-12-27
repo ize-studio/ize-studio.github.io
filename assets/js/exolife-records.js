@@ -12,7 +12,7 @@
   const names = ['latest.json', 'daily-summary.csv', 'latest.png', 'videos.json', 'manifest.json'];
   const el = (tag, text, parent) => {
     const node = document.createElement(tag);
-    if (text !== undefined) node.textContent = String(text);
+    if (text !== undefined) node.textContent = ko ? String(text).replace(/^organism-0*(\d+)$/, '개체 $1').replace(/^CULTURE$/, '배양').replace(/^RECORDED$/, '기록 완료') : String(text);
     if (parent) parent.append(node);
     return node;
   };
@@ -71,20 +71,20 @@
     status.textContent = stale ? tr('Archived observation from the earlier run.', '이전 배양에서 보관한 기록입니다.')
       : tr('Snapshot at the recorded observation time.', '표시된 기준시각의 스냅샷입니다.');
     pairs(content, [
-      [tr('Data as of (UTC)', '데이터 기준시각 (UTC)'), date(d.observed_at_utc)],
-      [tr('Recording started (UTC)', '기록 시작 (UTC)'), date(d.recording_started_at_utc)],
-      [tr('Recording Day', '기록 Day'), num(d.recording_day)],
-      [tr('Verified actual wall time', '확인된 실제 가동시간'), num(d.verified_wall_s, ' s')],
+      [tr('Data as of (UTC)', '데이터 기준시각 (협정 세계시)'), date(d.observed_at_utc)],
+      [tr('Recording started (UTC)', '기록 시작 (협정 세계시)'), date(d.recording_started_at_utc)],
+      [tr('Recording Day', '기록 일차'), num(d.recording_day)],
+      [tr('Verified actual wall time', '확인된 실제 가동시간'), num(d.verified_wall_s, tr(' s','초'))],
       [tr('Update mode', '갱신 방식'), d.update_mode === 'weekly_snapshot' ? tr('Weekly snapshot', '주간 스냅샷') : tr('Manual snapshot', '수동 스냅샷')],
-      [tr('Stale after', '업데이트 대기 기준'), num(d.stale_after_s, ' s')],
+      [tr('Stale after', '업데이트 대기 기준'), num(d.stale_after_s, tr(' s','초'))],
       [tr('State at observation', '관측 당시 상태'), d.runtime_at_observation?.state],
       [tr('Measured speed', '측정 배속'), num(d.runtime_at_observation?.speed_x, '×')],
-      [tr('Memory (PSS)', '메모리 (PSS)'), num(d.runtime_at_observation?.proportional_memory_bytes, ' B')]
+      [tr('Memory (PSS)', '메모리 (비례 상주)'), num(d.runtime_at_observation?.proportional_memory_bytes, tr(' B','바이트'))]
     ]);
     const common = [];
     const shared = ['phase', 'simulated_age_s', 'sequence', 'tactile_sites'];
     const labels = {
-      phase:tr('Phase', '단계'), simulated_age_s:tr('Simulated age (s)', '시뮬레이션 나이 (s)'),
+      phase:tr('Phase', '단계'), simulated_age_s:tr('Simulated age (s)', '시뮬레이션 나이 (초)'),
       sequence:tr('Engine processing count', '엔진 처리 횟수'), tactile_sites:tr('Tactile sensor sites', '촉각 센서 수')
     };
     for (const key of shared) if (d.members.every(m => m[key] === d.members[0][key])) common.push(key);
@@ -100,11 +100,11 @@
         [tr('Joint angles FL / FR / RL / RR / neck (°)', '관절 각도 앞좌 / 앞우 / 뒤좌 / 뒤우 / 목 (°)'), Array.isArray(m.joint_angles_deg) && m.joint_angles_deg.length === 5 ? m.joint_angles_deg.map(v => num(v)).join(' / ') : missing],
         [tr('Last tick joint motion', '최근 틱 관절 움직임'), num(m.last_tick_joint_motion_deg, '°')],
         [tr('Vocal pulses (cumulative)', '누적 발성 펄스'), num(m.vocal_pulses)],
-        [tr('Window ended (UTC)', '최근 기록 구간 종료 (UTC)'), date(w?.recorded_at_utc)],
-        [tr('Wall / simulated interval', '실제 / 시뮬레이션 구간'), `${num(w?.wall_interval_s, ' s')} / ${num(w?.simulated_interval_s, ' s')}`],
-        [tr('Distance', '이동거리'), num(w?.distance_m, ' m')],
+        [tr('Window ended (UTC)', '최근 기록 구간 종료 (협정 세계시)'), date(w?.recorded_at_utc)],
+        [tr('Wall / simulated interval', '실제 / 시뮬레이션 구간'), `${num(w?.wall_interval_s, tr(' s','초'))} / ${num(w?.simulated_interval_s, tr(' s','초'))}`],
+        [tr('Distance', '이동거리'), num(w?.distance_m, tr(' m','미터'))],
         [tr('Joint motion in window', '구간 관절 움직임'), num(w?.joint_motion_deg, '°')],
-        [tr('Moving simulated time', '움직인 시뮬레이션 시간'), num(w?.moving_sim_s, ' s')],
+        [tr('Moving simulated time', '움직인 시뮬레이션 시간'), num(w?.moving_sim_s, tr(' s','초'))],
         [tr('Contact starts', '접촉 시작'), num(w?.contact_starts)]
       ]);
     }
@@ -113,16 +113,16 @@
     image.alt = tr('Recorded view of the simulated laboratory', '가상 실험실의 실제 관찰 화면');
     image.src = URL.createObjectURL(new Blob([blobs[2]], {type:'image/png'}));
     image.addEventListener('error', () => {image.hidden = true; el('p', missing, content);});
-    el('p', `${tr('Captured (UTC)', '촬영시각 (UTC)')}: ${date(d.latest_image?.captured_at_utc)}`, content);
-    el('h3', tr('Day 0 / 7 / 14 / 21 / 30', 'Day 0 / 7 / 14 / 21 / 30 비교'), content);
+    el('p', `${tr('Captured (UTC)', '촬영시각 (협정 세계시)')}: ${date(d.latest_image?.captured_at_utc)}`, content);
+    el('h3', tr('Day 0 / 7 / 14 / 21 / 30', '0·7·14·21·30일째 비교'), content);
     const wrap = el('div', undefined, content); wrap.className = 'record-table'; wrap.tabIndex = 0;
     const table = el('table', undefined, wrap);
     el('caption', tr('Recorded windows, not necessarily complete days. Different coverage is not evidence of learning.', '하루 전체가 아닐 수 있는 실제 관측 구간입니다. 관측 범위가 다른 합계로 학습 향상을 판단하지 않습니다.'), table);
-    const cols = [['recording_day','Day','Day'],['organism_id','Organism','개체'],['status','Status','상태'],['rows','Rows','행 수'],['first_utc','From (UTC)','시작 (UTC)'],['last_utc','To (UTC)','종료 (UTC)'],['sim_s','Simulation (s)','시뮬레이션 (s)'],['distance_m','Distance (m)','이동 (m)'],['joint_motion_deg','Joint motion (°)','관절 변화 (°)'],['moving_sim_s','Moving (sim s)','움직인 시간 (sim s)'],['collision_starts','Contacts','접촉'],['activity_fraction','Activity fraction','활동 비율']];
+    const cols = [['recording_day','Day','일차'],['organism_id','Organism','개체'],['status','Status','상태'],['rows','Rows','행 수'],['first_utc','From (UTC)','시작 (협정 세계시)'],['last_utc','To (UTC)','종료 (협정 세계시)'],['sim_s','Simulation (s)','시뮬레이션 (초)'],['distance_m','Distance (m)','이동 (미터)'],['joint_motion_deg','Joint motion (°)','관절 변화 (°)'],['moving_sim_s','Moving (sim s)','움직인 시간 (모의 초)'],['collision_starts','Contacts','접촉'],['activity_fraction','Activity fraction','활동 비율']];
     const head = el('tr', undefined, el('thead', undefined, table));
     cols.forEach(c => {const th = el('th', ko ? c[2] : c[1], head); th.scope = 'col';});
     const body = el('tbody', undefined, table);
-    for (const row of csv(decode(blobs[1]))) {
+    for (const row of csv(decode(blobs[1])).sort((a,b) => a.recording_day - b.recording_day)) {
       const line = el('tr', undefined, body);
       for (const [key] of cols) {
         let value = row[key];
@@ -132,10 +132,10 @@
         el('td', value ?? missing, line);
       }
     }
-    link(content, tr('Download summary CSV', '집계 CSV 다운로드'), new URL(names[1], base));
+    link(content, tr('Download summary CSV', '집계 파일 다운로드'), new URL(names[1], base));
     el('h3', tr('Recorded videos', '녹화 영상'), content);
     for (const item of videos.items ?? []) {
-      const p = el('p', `${date(item.recorded_at_utc)} · ${num(item.duration_s, ' s')} · `, content);
+      const p = el('p', `${date(item.recorded_at_utc)} · ${num(item.duration_s, tr(' s','초'))} · `, content);
       let url; try {url = new URL(item.url);} catch {url = null;}
       if (item.status === 'published' && url?.protocol === 'https:' && !url.username && !url.password)
         link(p, tr('Watch video', '영상 보기'), url);

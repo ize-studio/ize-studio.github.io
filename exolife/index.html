@@ -15,6 +15,8 @@
     <link rel="canonical" href="https://ize-studio.github.io/exolife/">
     <link rel="alternate" hreflang="en" href="https://ize-studio.github.io/exolife/">
     
+      <link rel="alternate" hreflang="ko" href="https://ize-studio.github.io/ko/exolife/">
+    
     <link rel="alternate" hreflang="x-default" href="https://ize-studio.github.io/">
     <meta property="og:site_name" content="BOUNDARY">
     <meta property="og:title" content="EXOLIFE | BOUNDARY">
@@ -67,7 +69,7 @@
     
       <a href="/about/">About</a>
     
-    
+    <a class="language-switch" href="/ko/exolife/" lang="ko" hreflang="ko">Korean</a>
   </nav>
   <details class="mobile-menu">
     <summary>Menu</summary>
@@ -91,7 +93,7 @@
       
         <a href="/about/">About</a>
       
-      
+      <a class="language-switch" href="/ko/exolife/" lang="ko" hreflang="ko">Korean</a>
     </nav>
   </details>
 </header>
@@ -118,7 +120,9 @@
   <a class="broadcast-link" href="https://www.youtube.com/@ize-studio/live" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
 </section>
 
+
 <article id="development-log" class="lab-journal" aria-labelledby="lab-journal-title">
+
   <header>
     <p class="exolife-eyebrow">Development journal · December 3–27, 2026</p>
     <h2 id="lab-journal-title">From five organisms to two</h2>
@@ -148,11 +152,13 @@
 
 <p><strong>December 3.</strong> We built the laboratory and gave each organism a body resembling a young salamander. The engine received sensory input, chose a movement and received feedback about what the body actually did. We replaced a single loudness reading with features of the sound and gave vocalization its own output. The initial target was 800 hours of simulated development.</p>
 
-<p><strong>December 4–5.</strong> We expanded the body’s input and output ports and moved five organisms to an ARM server. We separated the camera feed from the organisms’ senses. Closing the viewing window left the simulation running. A separate recorder counted decisions, calls, errors and elapsed time.</p>
+<p><strong>December 4.</strong> We expanded the body’s input and output ports and moved five organisms to an ARM server. We separated the camera feed from the organisms’ senses.</p>
+
+<p><strong>December 5.</strong> Closing the viewing window left the simulation running. A separate recorder counted decisions, calls, errors and elapsed time. <a class="journal-archive" href="/exolife/observations/">December 5 · View the five-organism observation archive →</a></p>
 
 <p><strong>December 6.</strong> We set the vessels upright and measured the light reaching the organisms when the laboratory lights went out. Close-ups let us watch each animal while it was small. A new display compared 1,920 weights per organism in the basic circuit across consecutive saves.</p>
 
-        <a class="journal-archive" href="/exolife/observations/">December 5 · View the five-organism observation archive →</a>
+        
       </section>
       <section id="links">
         <p class="exolife-eyebrow">Dec 08</p>
@@ -373,6 +379,10 @@
 
 <p>The earlier performance trial used communities detected from the network. The new run began with computational groups of 128 cells in numerical order. The analysis below independently detects communities from the connections at each checkpoint.</p>
 
+<h4 id="first-measurements-on-december-26">First measurements on December 26</h4>
+
+<p><strong>23:09 · Checkpoint 100.</strong> Organisms 1 and 2 had 689,968 and 454,145 direct links, respectively. We measured 8 and 7 communities and effective dimensions of 39.47 and 31.93.</p>
+
 <h4 id="did-the-same-connections-change">Did the same connections change?</h4>
 
 <p>We matched both endpoints of each connection at checkpoints 100 and 101, taken 60.017 simulated seconds apart.</p>
@@ -425,6 +435,8 @@
 
 <p>We initially reported the broadcast as live because the encoder was sending frames. The previous event had ended and the new public player was offline. We stopped sending video, waited for YouTube to register the disconnect, then reconnected. At about 23:18:57 the control room showed a running live timer and the public page confirmed playback was available.</p>
 
+<p><strong>23:44 · Checkpoint 135.</strong> The link counts rose to 884,535 and 589,568. Community counts fell to 7 and 6, and effective dimensions fell to 26.15 and 21.67.</p>
+
 <p>We now check the encoder, the age of the laboratory image, the audio feed, radio exclusion and public playback separately. If the public page cannot be checked, its status stays unverified.</p>
 
       </section>
@@ -433,58 +445,17 @@
         <h3>The first 14 hours</h3>
 
         
-<p>At 08:00 the pair had accumulated 10 hours and 29 minutes, or 1.0484% of the target. Over the previous hour the simulation averaged 0.9989× real time. Both organisms made 16,687 decisions. One called 297 times and the other 296 times. All 60 sensory and hearing samples were valid for both. Neither worker reported an error or a reset.</p>
+<h4 id="morning-measurements-on-december-27">Morning measurements on December 27</h4>
 
-<p>Checkpoint 629 held both organisms at the same instant. No direct weight had reached its magnitude limit. No new connection had been rejected for lack of capacity. The public broadcast was live.</p>
+<p><strong>05:45 · Checkpoint 495.</strong> Organisms 1 and 2 had 2,269,462 and 1,649,851 direct links. Each had four communities. Effective dimensions were 4.81 and 4.59.</p>
 
-<h4 id="four-snapshots-of-the-same-two-organisms">Four snapshots of the same two organisms</h4>
+<p><strong>08:00 · Checkpoint 629.</strong> The pair had accumulated 10 hours and 29 minutes, or 1.0484% of the target. Over the previous hour the simulation averaged 0.9989× real time. Both organisms made 16,687 decisions. One called 297 times and the other 296 times. All 60 sensory and hearing samples were valid for both. Neither worker reported an error or a reset.</p>
 
-<div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
-  <thead>
-    <tr>
-      <th>Time (KST)</th>
-      <th style="text-align: right">Checkpoint</th>
-      <th style="text-align: right">Links · 1</th>
-      <th style="text-align: right">Links · 2</th>
-      <th style="text-align: right">Groups · 1 / 2</th>
-      <th style="text-align: right">Effective dimension · 1 / 2</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Dec 26, 23:09</td>
-      <td style="text-align: right">100</td>
-      <td style="text-align: right">689,968</td>
-      <td style="text-align: right">454,145</td>
-      <td style="text-align: right">8 / 7</td>
-      <td style="text-align: right">39.47 / 31.93</td>
-    </tr>
-    <tr>
-      <td>Dec 26, 23:44</td>
-      <td style="text-align: right">135</td>
-      <td style="text-align: right">884,535</td>
-      <td style="text-align: right">589,568</td>
-      <td style="text-align: right">7 / 6</td>
-      <td style="text-align: right">26.15 / 21.67</td>
-    </tr>
-    <tr>
-      <td>Dec 27, 05:45</td>
-      <td style="text-align: right">495</td>
-      <td style="text-align: right">2,269,462</td>
-      <td style="text-align: right">1,649,851</td>
-      <td style="text-align: right">4 / 4</td>
-      <td style="text-align: right">4.81 / 4.59</td>
-    </tr>
-    <tr>
-      <td>Dec 27, 11:44</td>
-      <td style="text-align: right">854</td>
-      <td style="text-align: right">2,933,848</td>
-      <td style="text-align: right">2,188,134</td>
-      <td style="text-align: right">3 / 3</td>
-      <td style="text-align: right">2.90 / 2.87</td>
-    </tr>
-  </tbody>
-</table></div>
+<p>Checkpoint 629 held both organisms at the same instant. No direct weight had reached its magnitude limit. No new connection had been rejected for lack of capacity. The public broadcast was live. The separate checkpoint 2 archive for the new pair had been verified. The most recent scheduled backup still belonged to the previous five organisms.</p>
+
+<h4 id="network-structure-at-1144">Network structure at 11:44</h4>
+
+<p>At checkpoint 854 the two organisms had 2,933,848 and 2,188,134 direct links. Each had three communities. Effective dimensions were 2.90 and 2.87.</p>
 
 <div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
   <thead>
@@ -539,13 +510,14 @@
   <li><strong>Memory.</strong> The engine commits a shared checkpoint every 60 simulated seconds. Checkpoint numbering starts over with each new run.</li>
   <li><strong>Status.</strong> At 08:00 and 20:00 KST we check speed, actions, calls, sensory inputs, saves, memory use, public playback and backups.</li>
   <li><strong>Network measurements.</strong> Starting at 05:45 KST, a local computer analyzes a snapshot every six hours. We compare only snapshots from the same run.</li>
-  <li><strong>Backups.</strong> The operational log archive starts above 500 MB. The recovery set includes memories, bodies, software and settings and is scheduled for midnight every third day. At 08:00 on December 27 the separate checkpoint 2 archive for the new pair had been verified. The most recent scheduled backup still belonged to the previous five organisms.</li>
+  <li><strong>Backups.</strong> The operational log archive starts above 500 MB. The recovery set includes memories, bodies, software and settings and is scheduled for midnight every third day.</li>
 </ul>
 
       </section>
       <a href="#development-log">Back to the journal ↑</a>
     </div>
   </div>
+
 </article>
 
 
