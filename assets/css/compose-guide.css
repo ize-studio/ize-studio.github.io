@@ -1,0 +1,14 @@
+.compose-guide { max-width: 48rem; margin: 0 auto; overflow-wrap: anywhere; }
+.compose-guide nav { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+.compose-guide h1 { font-size: clamp(2.25rem,6vw,4rem); line-height: 1.08; margin: 2rem 0; }
+.compose-guide h2 { margin: 2.5rem 0 1rem; line-height: 1.25; }
+.compose-guide h3 { margin: 2rem 0 .75rem; line-height: 1.35; }
+.compose-guide a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.compose-guide img { margin: 1.75rem auto; }
+.compose-guide pre, .compose-guide table { display: block; overflow-x: auto; max-width: 100%; }
+.compose-guide pre { padding: 1rem; background: var(--paper-light); line-height: 1.55; }
+.compose-guide code { font-size: .88em; }
+.compose-guide table { border-collapse: collapse; font-size: .94em; }
+.compose-guide th, .compose-guide td { border-bottom: 1px solid var(--rule); padding: .55rem .8rem; text-align: left; min-width: 8rem; }
+.compose-guide hr { margin: 2.5rem 0; border: 0; border-top: 1px solid var(--rule); }
+.compose-guide .site-support-logo { width: 3rem; margin: 1rem 0; }
