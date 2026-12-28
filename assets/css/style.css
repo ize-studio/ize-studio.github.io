@@ -174,10 +174,10 @@ summary:focus-visible {
   display: grid;
   gap: 0.6rem;
   margin-top: 1rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper);
+  padding: 1rem;
+  border: 2px solid var(--ink);
+  background: var(--paper-light);
+  box-shadow: 0 8px 20px #1b1a1824;
 }
 
 .site-main {
@@ -1020,12 +1020,18 @@ html:has(.coffee-dialog[open]) {
     display: block;
   }
 
-  .mobile-menu .language-switch {
+  .mobile-menu nav > a.language-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
     margin-top: 0.35rem;
-    padding-top: 0.7rem;
-    padding-left: 0;
-    border-top: 1px solid var(--rule);
-    border-left: 0;
+    padding: 0.6rem 1rem;
+    border: 0;
+    background: var(--accent-dark);
+    color: var(--paper-light);
+    font-size: 0.9rem;
+    font-weight: 700;
   }
 
   .home-intro,
@@ -1175,7 +1181,7 @@ html:has(.coffee-dialog[open]) {
   width: 18rem;
   padding: 0 1rem;
   background: var(--paper-light);
-  border: 1px solid var(--rule);
+  border: 2px solid var(--ink);
   box-shadow: 0 8px 18px #1b1a1812;
 }
 .site-nav .shelf-links a:last-child { border: 0; }
