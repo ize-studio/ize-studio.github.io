@@ -1206,3 +1206,22 @@ html:has(.coffee-dialog[open]) {
 .series-toc { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
 .series-toc a { font-size: clamp(1.05rem, 2vw, 1.4rem); }
 .series-return { text-align: center; color: var(--accent); margin-top: 3rem; }
+
+.edition-49 {
+  max-width: 620px;
+  margin-top: 2rem;
+  border-top: 2px solid var(--ink);
+  padding-top: 1.25rem;
+}
+.edition-49 h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.edition-49 .shelf-links a { flex-wrap: wrap; gap: .5rem; }
+.edition-49__pending {
+  margin: .5rem 0;
+  padding: .8rem 1.2rem;
+  border: 1px solid var(--rule-dark);
+  border-radius: 2rem;
+  background: var(--paper-light);
+  color: var(--ink-soft);
+  font: 600 .95rem/1.5 system-ui, sans-serif;
+  cursor: not-allowed;
+}
