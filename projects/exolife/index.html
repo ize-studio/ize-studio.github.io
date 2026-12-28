@@ -307,12 +307,12 @@
 <article id="development-log" class="lab-journal" aria-labelledby="lab-journal-title">
 
   <header>
-    <p class="exolife-eyebrow">Development journal · December 3–27, 2026</p>
+    <p class="exolife-eyebrow">Development journal · December 3–28, 2026</p>
     <h2 id="lab-journal-title">From five organisms to two</h2>
-    <p class="lab-journal-lead">All five organisms kept moving and calling. Yet when we compared two consecutive saves, not one of their direct connections had changed weight. What had stopped?</p>
-    <p>We changed the learning rule and started again with two organisms in the same laboratory. This time we matched connections by their endpoints and measured what changed in one minute.</p>
+    <p class="lab-journal-lead">All five organisms kept moving and calling. Yet when I compared two consecutive saves, not one of their direct connections had changed weight. What had stopped?</p>
+    <p>I changed the learning rule and started again with two organisms in the same laboratory. This time I matched connections by their endpoints and measured what changed in one minute.</p>
     <a href="#restart">See what changed in one minute ↓</a>
-    <p class="exolife-note">All times are Korea Standard Time (UTC+9). Last measurement on December 27 at 11:44:43, checkpoint 854.</p>
+    <p class="exolife-note">I recorded all times in Korea Standard Time (UTC+9).</p>
   </header>
   <div class="journal-grid">
     <nav aria-label="Journal contents">
@@ -323,6 +323,7 @@
       <a href="#weights"><small>Dec 24</small>The weights that stopped changing</a>
       <a href="#restart"><small>Dec 26</small>Starting again with two organisms</a>
       <a href="#results"><small>Dec 27</small>The first 14 hours</a>
+      <a href="#prediction"><small>Dec 28</small>When should a new connection form?</a>
       <a href="#methods"><small>Guide</small>Reading the records</a>
     </nav>
     <div class="journal-entries">
@@ -333,15 +334,15 @@
         
 <p>A simulated animal floats in a glass vessel. When it calls, the sound that reaches its neighbours depends on their distance, the water and whatever stands between them. An observer looking through the laboratory camera hears a different mix.</p>
 
-<p><strong>December 3.</strong> We built the laboratory and gave each organism a body resembling a young salamander. The engine received sensory input, chose a movement and received feedback about what the body actually did. We replaced a single loudness reading with features of the sound and gave vocalization its own output. The initial target was 800 hours of simulated development.</p>
+<p><strong>December 3.</strong> I built the laboratory and gave each organism a body resembling a young salamander. The engine received sensory input, chose a movement and received feedback about what the body actually did. I replaced a single loudness reading with features of the sound and gave vocalization its own output. The initial target was 800 hours of simulated development.</p>
 
-<p><strong>December 4.</strong> We expanded the body’s input and output ports and moved five organisms to an ARM server. We separated the camera feed from the organisms’ senses.</p>
+<p><strong>December 4.</strong> I expanded the body’s input and output ports and moved five organisms to an ARM server. I separated the camera feed from the organisms’ senses.</p>
 
 <p><strong>December 5.</strong> Closing the viewing window left the simulation running. A separate recorder counted decisions, calls, errors and elapsed time. <a class="journal-archive" href="/projects/exolife/observations/">December 5 · View the five-organism observation archive →</a></p>
 
-<p><strong>December 6.</strong> We set the vessels upright and measured the light reaching the organisms when the laboratory lights went out. Close-ups let us watch each animal while it was small. A new display compared 1,920 weights per organism in the basic circuit across consecutive saves.</p>
+<p><strong>December 6.</strong> I set the vessels upright and measured the light reaching the organisms when the laboratory lights went out. Close-ups let me watch each animal while it was small. A new display compared 1,920 weights per organism in the basic circuit across consecutive saves.</p>
 
-        
+
       </section>
       <section id="links">
         <p class="exolife-eyebrow">Dec 08</p>
@@ -350,13 +351,13 @@
         
 <p>Each organism reached exactly 65,536 direct connections. The engine could still change existing weights, but it had nowhere to put a new connection until another one disappeared.</p>
 
-<p>We let the store allocate more pages when it ran short of slots. All five organisms passed 69,000 connections soon after the change. Every additional connection still needed memory for its endpoints and weight. We also tried adjusting all weights together and later stopped applying that correction.</p>
+<p>I let the store allocate more pages when it ran short of slots. All five organisms passed 69,000 connections soon after the change. Every additional connection still needed memory for its endpoints and weight. I also tried adjusting all weights together and later stopped applying that correction.</p>
 
-<p>We grouped incoming connections by receiving cell while preserving the order of addition. The engine recorded which pages it wrote to and reused checksums when committing a save. The light sensors took the field of view, transmission and occlusion into account.</p>
+<p>I grouped incoming connections by receiving cell while preserving the order of addition. The engine recorded which pages it wrote to and reused checksums when committing a save. The light sensors took the field of view, transmission and occlusion into account.</p>
 
 <h4 id="did-one-animals-call-change-anothers-behaviour">Did one animal’s call change another’s behaviour?</h4>
 
-<p>We replayed a saved state twice. In one run each animal heard its neighbours. In the other it could hear only itself and the room. Over 464 decisions, each animal’s sound features differed on 145 to 163 occasions. Yet the chosen outputs and the timing of the calls matched throughout. The sounds reached the sensors. We found no behavioural response to those sounds in this trial.</p>
+<p>I replayed a saved state twice. In one run each animal heard its neighbours. In the other it could hear only itself and the room. Over 464 decisions, each animal’s sound features differed on 145 to 163 occasions. Yet the chosen outputs and the timing of the calls matched throughout. The sounds reached the sensors. I found no behavioural response to those sounds in this trial.</p>
 
       </section>
       <section id="learning">
@@ -364,9 +365,9 @@
         <h3>How a cell gets a chance to learn</h3>
 
         
-<p>We set the goal at 1,000 hours of active simulation. Pauses and downtime do not count. On December 16 we checked the server’s disk use separately from the project’s. On December 22 we consolidated the working files locally and revised the learning rule.</p>
+<p>I set the goal at 1,000 hours of active simulation. Pauses and downtime do not count. On December 16 I checked the server’s disk use separately from the project’s. On December 22 I consolidated the working files locally and revised the learning rule.</p>
 
-<p>The earlier rule selected the eight strongest changes across the network. We removed that ranking. Each cell now tracks a moving average of its own absolute change in activity. An internal or motor cell can update its incoming weights and look for new connections when its change exceeds twice its previous average.</p>
+<p>The earlier rule selected the eight strongest changes across the network. I removed that ranking. Each cell now tracks a moving average of its own absolute change in activity. An internal or motor cell can update its incoming weights and look for new connections when its change exceeds twice its previous average.</p>
 
 <div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
   <thead>
@@ -394,12 +395,12 @@
     </tr>
     <tr>
       <td>Weight range</td>
-      <td>Direct weights still have a magnitude limit of 3. Counting how many reach it tells us whether the limit is active.</td>
+      <td>Direct weights still have a magnitude limit of 3. Counting how many reach it tells me whether the limit is active.</td>
     </tr>
   </tbody>
 </table></div>
 
-<p>A simultaneous save exhausted the memory budget. We compacted the representation of the network and used a bitset to check whether a connection already existed. At 21:37 on December 22 we restored asynchronous saves. Every 60 simulated seconds the engine captures all organisms at the same instant, then continues receiving input while it writes and verifies the checkpoint.</p>
+<p>A simultaneous save exhausted the memory budget. I compacted the representation of the network and used a bitset to check whether a connection already existed. At 21:37 on December 22 I restored asynchronous saves. Every 60 simulated seconds the engine captures all organisms at the same instant, then continues receiving input while it writes and verifies the checkpoint.</p>
 
       </section>
       <section id="storage">
@@ -407,7 +408,7 @@
         <h3>The cost of saving five memories</h3>
 
         
-<p>Memory protection stopped the run at 21:59 on December 22 and again at 09:00 the next morning. We recovered all five organisms from checkpoint 20. We changed the service so that a protective shutdown signals a failure and triggers a restart.</p>
+<p>Memory protection stopped the run at 21:59 on December 22 and again at 09:00 the next morning. I recovered all five organisms from checkpoint 20. I changed the service so that a protective shutdown signals a failure and triggers a restart.</p>
 
 <p>The engine now marks inputs that change on each step. For sequential updates it records a partial sum every 64 terms. When changes arrive in a burst, it can cost less to add the inputs again in the original order than to search for reusable sums.</p>
 
@@ -415,7 +416,7 @@
 
 <h4 id="why-the-third-save-was-smaller">Why the third save was smaller</h4>
 
-<p>We increased each memory file from 399,900,672 bytes to 512 MiB. The engine alternates between two storage banks. It can still read the old compressed format. Each bank needs a full first write after a restart. Subsequent saves write only changed 4 KiB pages and verify the entire snapshot.</p>
+<p>I increased each memory file from 399,900,672 bytes to 512 MiB. The engine alternates between two storage banks. It can still read the old compressed format. Each bank needs a full first write after a restart. Subsequent saves write only changed 4 KiB pages and verify the entire snapshot.</p>
 
 <div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
   <thead>
@@ -444,7 +445,7 @@
   </tbody>
 </table></div>
 
-<p>Even the smallest write took more than 18 seconds to verify and commit. The simulation continued during that interval. In a separate recovery test we interrupted a save after two of the five workers had committed. All five recovered at the same earlier decision, number 215,824.</p>
+<p>Even the smallest write took more than 18 seconds to verify and commit. The simulation continued during that interval. In a separate recovery test I interrupted a save after two of the five workers had committed. All five recovered at the same earlier decision, number 215,824.</p>
 
 <h4 id="what-viewers-hear">What viewers hear</h4>
 
@@ -456,15 +457,15 @@
         <h3>The weights that stopped changing</h3>
 
         
-<p>After a restart, five saved organisms reproduced the same internal activity signatures, predictions, action probabilities, choices and final memory hashes over 96 decisions. That told us the restore worked. It left a more important question open.</p>
+<p>After a restart, five saved organisms reproduced the same internal activity signatures, predictions, action probabilities, choices and final memory hashes over 96 decisions. That told me the restore worked. It left a more important question open.</p>
 
 <p>Between checkpoints 828 and 829, each organism changed <strong>885 to 1,149 weights in its basic circuit</strong>. Across all five organisms, <strong>zero direct connection weights changed</strong>.</p>
 
-<p>Structural learning was enabled. During the preceding 3,324 propagation steps, only body and external input cells crossed the threshold for learning. Internal and motor cells never qualified. The recordings showed where learning stalled. We lacked the complete sensory history needed to reproduce how the network first reached that state.</p>
+<p>Structural learning was enabled. During the preceding 3,324 propagation steps, only body and external input cells crossed the threshold for learning. Internal and motor cells never qualified. The recordings showed where learning stalled. I lacked the complete sensory history needed to reproduce how the network first reached that state.</p>
 
-<h4 id="which-calculations-could-we-safely-skip">Which calculations could we safely skip?</h4>
+<h4 id="which-calculations-could-i-safely-skip">Which calculations could I safely skip?</h4>
 
-<p>We used the same saved state and input for each pair of versions. Each row below has a different baseline.</p>
+<p>I used the same saved state and input for each pair of versions. Each row below has a different baseline.</p>
 
 <div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
   <thead>
@@ -495,13 +496,13 @@
 
 <p>Adding the percentages would overstate the saving. The community test mainly avoided internal cell calculations and repeated visits to fixed connections. All five workers stopped at decision 500,778 for the rollout at checkpoint 1,813.</p>
 
-<h4 id="experiments-we-set-aside">Experiments we set aside</h4>
+<h4 id="experiments-i-set-aside">Experiments I set aside</h4>
 
 <ul>
   <li><strong>Precomputing products.</strong> Among roughly 23 million connections, no two complete input lists were identical. Looking up repeated terms could cost more than multiplying them.</li>
-  <li><strong>Changing the order of addition.</strong> A tree of partial sums could change floating-point results. We kept the original order so we could compare the saved state exactly.</li>
-  <li><strong>Adding a tiny constant.</strong> Whether a small change survives rounding depends on the current value and its representation. We tested gain, choice probabilities and precision separately. We kept single-precision weights.</li>
-  <li><strong>Allocating smaller blocks.</strong> Smaller allocations caused more frequent expansions. We tested these boundaries by injecting connections into isolated copies.</li>
+  <li><strong>Changing the order of addition.</strong> A tree of partial sums could change floating-point results. I kept the original order so I could compare the saved state exactly.</li>
+  <li><strong>Adding a tiny constant.</strong> Whether a small change survives rounding depends on the current value and its representation. I tested gain, choice probabilities and precision separately. I kept single-precision weights.</li>
+  <li><strong>Allocating smaller blocks.</strong> Smaller allocations caused more frequent expansions. I tested these boundaries by injecting connections into isolated copies.</li>
 </ul>
 
       </section>
@@ -514,19 +515,19 @@
 
 <h4 id="a-smaller-learning-step">A smaller learning step</h4>
 
-<p>We reduced the learning coefficient for new and existing direct connections from <strong>0.08 to 0.00001</strong>. For a cell with <em>N</em> active incoming connections, the engine now computes its direct input as follows.</p>
+<p>I reduced the learning coefficient for new and existing direct connections from <strong>0.08 to 0.00001</strong>. For a cell with <em>N</em> active incoming connections, the engine now computes its direct input as follows.</p>
 
 <blockquote>
   <p>Multiply each source activity by its connection weight. Add the products in order and divide by 12 × max(1, N).</p>
 </blockquote>
 
-<p>A cell without incoming connections receives zero direct input. The basic circuit contributes separately. We left stored weights intact. The actual change to each weight depends on the activity at both ends and the current weight.</p>
+<p>A cell without incoming connections receives zero direct input. The basic circuit contributes separately. I left stored weights intact. The actual change to each weight depends on the activity at both ends and the current weight.</p>
 
-<p>We varied the image and external signals for six decisions in copies of the five older organisms. Their choices differed from the control on 4, 3, 1, 4 and 3 decisions respectively. Over the next seven decisions, with the stimulus removed, only the fifth organism differed once. The test measured action selection. It could not establish what the stimulus meant to an organism.</p>
+<p>I varied the image and external signals for six decisions in copies of the five older organisms. Their choices differed from the control on 4, 3, 1, 4 and 3 decisions respectively. Over the next seven decisions, with the stimulus removed, only the fifth organism differed once. The test measured action selection. It could not establish what the stimulus meant to an organism.</p>
 
 <h4 id="performance-before-the-switch">Performance before the switch</h4>
 
-<p>We separated the data needed to read an input from the address used to save it. We skipped a weight update only when we could show that rounding would leave its value unchanged. To test weak inputs we moved one small signal through every position among 256 strong signals. It contributed at all 257 positions, including when we reused earlier sums.</p>
+<p>I separated the data needed to read an input from the address used to save it. I skipped a weight update only when I could show that rounding would leave its value unchanged. To test weak inputs I moved one small signal through every position among 256 strong signals. It contributed at all 257 positions, including when I reused earlier sums.</p>
 
 <div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
   <thead>
@@ -552,23 +553,23 @@
 
 <p>The final revision used 12.79% fewer instructions and 11.49% less CPU time. The outputs and saved hashes matched across both revisions. All 78 unit tests passed.</p>
 
-<p>In a separate test at checkpoint 4,822, five copies took 16.797 seconds to advance 10.416 simulated seconds. The four-core server was also running the original simulation and video stream. The test used synthetic inputs without camera images and excluded saving and loading. It reached 0.620× real time under those conditions. We did not measure a three-organism run.</p>
+<p>In a separate test at checkpoint 4,822, five copies took 16.797 seconds to advance 10.416 simulated seconds. The four-core server was also running the original simulation and video stream. The test used synthetic inputs without camera images and excluded saving and loading. It reached 0.620× real time under those conditions. I did not measure a three-organism run.</p>
 
 <h4 id="the-handover">The handover</h4>
 
-<p>At 20:50 we stopped the old engine. It returned exit code 143. We verified the final checkpoint, number 4,937, directly. All five organisms had reached decision 1,366,107. We compared the local archives of checkpoints 790 and 4,937 against the originals before removing those copies from the server.</p>
+<p>At 20:50 I stopped the old engine. It returned exit code 143. I verified the final checkpoint, number 4,937, directly. All five organisms had reached decision 1,366,107. I compared the local archives of checkpoints 790 and 4,937 against the originals before removing those copies from the server.</p>
 
-<p>At <strong>21:30:34</strong> two organisms began with different random seeds and no previous memories. The laboratory still had five vessels. We used the first two. Both displays, the recorder and the checkpoint checks now follow the pair. At the first scheduled save, 1,408 basic circuit weights had changed in each organism. We verified a separate recovery archive at 21:33.</p>
+<p>At <strong>21:30:34</strong> two organisms began with different random seeds and no previous memories. The laboratory still had five vessels. I used the first two. Both displays, the recorder and the checkpoint checks now follow the pair. At the first scheduled save, 1,408 basic circuit weights had changed in each organism. I verified a separate recovery archive at 21:33.</p>
 
 <p>The earlier performance trial used communities detected from the network. The new run began with computational groups of 128 cells in numerical order. The analysis below independently detects communities from the connections at each checkpoint.</p>
 
 <h4 id="first-measurements-on-december-26">First measurements on December 26</h4>
 
-<p><strong>23:09 · Checkpoint 100.</strong> Organisms 1 and 2 had 689,968 and 454,145 direct links, respectively. We measured 8 and 7 communities and effective dimensions of 39.47 and 31.93.</p>
+<p><strong>23:09 · Checkpoint 100.</strong> Organisms 1 and 2 had 689,968 and 454,145 direct links, respectively. I measured 8 and 7 communities and effective dimensions of 39.47 and 31.93.</p>
 
 <h4 id="did-the-same-connections-change">Did the same connections change?</h4>
 
-<p>We matched both endpoints of each connection at checkpoints 100 and 101, taken 60.017 simulated seconds apart.</p>
+<p>I matched both endpoints of each connection at checkpoints 100 and 101, taken 60.017 simulated seconds apart.</p>
 
 <div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
   <thead>
@@ -616,11 +617,11 @@
 
 <h4 id="when-the-encoder-was-running-but-the-broadcast-was-offline">When the encoder was running but the broadcast was offline</h4>
 
-<p>We initially reported the broadcast as live because the encoder was sending frames. The previous event had ended and the new public player was offline. We stopped sending video, waited for YouTube to register the disconnect, then reconnected. At about 23:18:57 the control room showed a running live timer and the public page confirmed playback was available.</p>
+<p>After the first save, I started the encoder and opened the public YouTube page. The encoder was sending frames, but the previous event had ended and the new player was offline. I disconnected the encoder, waited for YouTube to register the interruption and reconnected. At about 23:18:57 the live timer started in the control room and I confirmed playback on the public page.</p>
 
 <p><strong>23:44 · Checkpoint 135.</strong> The link counts rose to 884,535 and 589,568. Community counts fell to 7 and 6, and effective dimensions fell to 26.15 and 21.67.</p>
 
-<p>We now check the encoder, the age of the laboratory image, the audio feed, radio exclusion and public playback separately. If the public page cannot be checked, its status stays unverified.</p>
+<p>I added three checks to my routine. Is the laboratory image updating? Can I hear the room and the calls without the radio? Can a viewer play the public stream?</p>
 
       </section>
       <section id="results">
@@ -636,7 +637,7 @@
 
 <p>Checkpoint 629 held both organisms at the same instant. No direct weight had reached its magnitude limit. No new connection had been rejected for lack of capacity. The public broadcast was live. The separate checkpoint 2 archive for the new pair had been verified. The most recent scheduled backup still belonged to the previous five organisms.</p>
 
-<h4 id="network-structure-at-1144">Network structure at 11:44</h4>
+<h4 id="network-structure-at-114443">Network structure at 11:44:43</h4>
 
 <p>At checkpoint 854 the two organisms had 2,933,848 and 2,188,134 direct links. Each had three communities. Effective dimensions were 2.90 and 2.87.</p>
 
@@ -679,9 +680,80 @@
 
 <p>The first organism had 745,714 more direct connections than the second. Yet their shares of connections within communities differed by only 0.21 percentage points. Their effective dimensions differed by about 0.032. Over the last six hours the networks gained 664,386 and 538,283 connections respectively. Growth slowed in both.</p>
 
-<p>Effective dimension measures how strongly a few patterns dominate the matrix of signed, directed weights. A lower value means greater concentration. For community statistics, we count each pair once in the largest connected component. That is why these totals differ from directed link counts. Of four candidate curvatures, −4 gave the smallest distance reconstruction error.</p>
+<p>Effective dimension measures how strongly a few patterns dominate the matrix of signed, directed weights. A lower value means greater concentration. For community statistics, I count each pair once in the largest connected component. That is why these totals differ from directed link counts. Of four candidate curvatures, −4 gave the smallest distance reconstruction error.</p>
 
-<p><strong>Why are the two networks becoming so similar?</strong> Both organisms share a laboratory and a learning rule. To distinguish the effects, we would need to replay the same checkpoint while varying one sensory input at a time and compare internal activity with output choices. Four snapshots cannot establish long-term stability.</p>
+<p><strong>Why are the two networks becoming so similar?</strong> Both organisms share a laboratory and a learning rule. To distinguish the effects, I would need to replay the same checkpoint while varying one sensory input at a time and compare internal activity with output choices. Four snapshots cannot establish long-term stability.</p>
+
+      </section>
+      <section id="prediction">
+        <p class="exolife-eyebrow">Dec 28</p>
+        <h3>When should a new connection form?</h3>
+
+        
+<p>When an organism gets the result it expects, why should repeating the same response keep adding connections? I had wanted the learning rule to make that distinction from the start.</p>
+
+<p><strong>05:44:51 · Checkpoint 1,928.</strong> I found three communities in each network. Connections within communities accounted for 47.53% of the pairs in organism 1 and 35.65% in organism 2.</p>
+
+<p><strong>08:00 · Checkpoint 2,061.</strong> After 34 hours and 21 minutes of cultivation, the first network had gained 329,480 direct links over the preceding 12 hours. The second had gained 302,193. The laboratory was the same, but the radio and the animals’ own movements kept changing. I wanted to isolate the effect of a change in outcome.</p>
+
+<h4 id="changing-only-the-outcome">Changing only the outcome</h4>
+
+<p>I traced what happened when an action produced an unexpected result. The circuit that predicted the outcome used the error to adjust its weights. The rule that created new direct links never checked that error. Repeated activity in the right sequence could qualify a pair of cells for a connection.</p>
+
+<p>I changed the rule to track the average absolute prediction error for each action. The first observation sets a baseline. On subsequent observations the network looks for new links only when the error exceeds twice the previous average. Smaller errors also reduce the size of updates to existing direct weights.</p>
+
+<p>I copied each organism’s memory from checkpoint 2 and repeated a four-step input pattern. In one trial I returned the same outcome every time. In the other I changed only the outcome on every sixteenth decision. The table shows the net gain in direct links over 120 decisions per organism.</p>
+
+<div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+  <thead>
+    <tr>
+      <th>Outcome</th>
+      <th style="text-align: right">Organism</th>
+      <th style="text-align: right">Original</th>
+      <th style="text-align: right">Revised</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Constant</td>
+      <td style="text-align: right">1</td>
+      <td style="text-align: right">23,936</td>
+      <td style="text-align: right">0</td>
+    </tr>
+    <tr>
+      <td>Constant</td>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right">23,694</td>
+      <td style="text-align: right">0</td>
+    </tr>
+    <tr>
+      <td>Changed every 16th decision</td>
+      <td style="text-align: right">1</td>
+      <td style="text-align: right">23,389</td>
+      <td style="text-align: right">1,911</td>
+    </tr>
+    <tr>
+      <td>Changed every 16th decision</td>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right">22,962</td>
+      <td style="text-align: right">1,781</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>With a constant outcome, both revised networks held their link counts steady. Changing the outcome periodically brought growth back in both networks, even though the input pattern stayed the same.</p>
+
+<p>I timed five runs per organism with the constant outcome and added the two median times. The total fell from 1.729 seconds to 1.405 seconds, a reduction of about 18.8%. I measured the core calculations on a local computer with early memories.</p>
+
+<h4 id="switching-engines-while-keeping-both-memories">Switching engines while keeping both memories</h4>
+
+<p><strong>17:44:47 · Checkpoint 2,639.</strong> In the last scheduled measurement before the switch, I counted 3,903,593 direct links in organism 1 and 3,075,085 in organism 2. I kept those counts as a baseline for the original engine.</p>
+
+<p><strong>19:35 · Checkpoint 2,746.</strong> I backed up both organisms’ memories and body states along with the software and settings on the lab computer. I verified the backup, built the revised engine on the server and ran its tests. Once they passed, I stopped the original engine.</p>
+
+<p><strong>From checkpoint 2,750 to 2,751.</strong> I tested both versions against a copy of the final checkpoint from the original engine. Both could restore the pair. I then started the revised engine with the same two organisms and their existing memories. Both reached decision 761,691. I verified their first shared save after the switch at checkpoint 2,751.</p>
+
+<p>I now want to compare how often new links form and how much existing weights change when outcomes match each organism’s predictions and when they diverge.</p>
 
       </section>
       <section id="methods">
@@ -691,8 +763,8 @@
         
 <ul>
   <li><strong>Memory.</strong> The engine commits a shared checkpoint every 60 simulated seconds. Checkpoint numbering starts over with each new run.</li>
-  <li><strong>Status.</strong> At 08:00 and 20:00 KST we check speed, actions, calls, sensory inputs, saves, memory use, public playback and backups.</li>
-  <li><strong>Network measurements.</strong> Starting at 05:45 KST, a local computer analyzes a snapshot every six hours. We compare only snapshots from the same run.</li>
+  <li><strong>Status.</strong> At 08:00 and 20:00 KST I check speed, actions, calls, sensory inputs, saves, memory use, public playback and backups.</li>
+  <li><strong>Network measurements.</strong> Starting at 05:45 KST, a local computer analyzes a snapshot every six hours. I compare only snapshots from the same run.</li>
   <li><strong>Backups.</strong> The operational log archive starts above 500 MB. The recovery set includes memories, bodies, software and settings and is scheduled for midnight every third day.</li>
 </ul>
 
