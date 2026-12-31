@@ -370,7 +370,7 @@
 <article id="development-log" class="lab-journal" aria-labelledby="lab-journal-title">
 
   <header>
-    <p class="exolife-eyebrow">Development journal · December 3–28, 2026</p>
+    <p class="exolife-eyebrow">Development journal · December 3–31, 2026</p>
     <h2 id="lab-journal-title">From five organisms to two</h2>
     <p class="lab-journal-lead">All five organisms kept moving and calling. Yet when I compared two consecutive saves, not one of their direct connections had changed weight. What had stopped?</p>
     <p>I changed the learning rule and started again with two organisms in the same laboratory. This time I matched connections by their endpoints and measured what changed in one minute.</p>
@@ -387,6 +387,7 @@
       <a href="#restart"><small>Dec 26</small>Starting again with two organisms</a>
       <a href="#results"><small>Dec 27</small>The first 14 hours</a>
       <a href="#prediction"><small>Dec 28</small>When should a new connection form?</a>
+      <a href="#hundred-hours"><small>Dec 31</small>Where do the links lead after 100 hours?</a>
       <a href="#methods"><small>Guide</small>Reading the records</a>
     </nav>
     <div class="journal-entries">
@@ -817,6 +818,52 @@
 <p><strong>From checkpoint 2,750 to 2,751.</strong> I tested both versions against a copy of the final checkpoint from the original engine. Both could restore the pair. I then started the revised engine with the same two organisms and their existing memories. Both reached decision 761,691. I verified their first shared save after the switch at checkpoint 2,751.</p>
 
 <p>I now want to compare how often new links form and how much existing weights change when outcomes match each organism’s predictions and when they diverge.</p>
+
+      </section>
+      <section id="hundred-hours">
+        <p class="exolife-eyebrow">Dec 31</p>
+        <h3>Where do the links lead after 100 hours?</h3>
+
+        
+<p>Once both organisms had passed 100 hours in culture, I compared their networks. Between 05:44:26 and 11:44:41 KST, organism 1 gained a net 2,250 direct links and organism 2 gained 2,285. Only 35 links separated those gains over six hours. I wanted to see how often the two ends of a link belonged to the same community.</p>
+
+<p><strong>109.390 hours in culture · Checkpoint 6,563 · Measurement 20</strong></p>
+
+<div class="journal-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+  <thead>
+    <tr>
+      <th>Measurement</th>
+      <th style="text-align: right">Organism 1</th>
+      <th style="text-align: right">Organism 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Active direct links</td>
+      <td style="text-align: right">3,954,081</td>
+      <td style="text-align: right">3,119,350</td>
+    </tr>
+    <tr>
+      <td>Communities</td>
+      <td style="text-align: right">2</td>
+      <td style="text-align: right">3</td>
+    </tr>
+    <tr>
+      <td>Pairs within communities</td>
+      <td style="text-align: right">51.57%</td>
+      <td style="text-align: right">34.41%</td>
+    </tr>
+    <tr>
+      <td>Pairs between communities</td>
+      <td style="text-align: right">48.43%</td>
+      <td style="text-align: right">65.59%</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>About half the connected pairs in organism 1 crossed community boundaries. In organism 2, the share was closer to two thirds. I counted each direction separately for the direct link totals. For the community analysis, I used the largest connected component and counted each pair once, even when the two cells linked to each other in both directions. The percentages cover all connected pairs in that snapshot.</p>
+
+<p>The number of communities affects how often two cells can fall in the same one. I went back to yesterday’s 17:44 snapshot, when both networks had three communities. Even then, 49.73% of pairs crossed boundaries in organism 1 and 65.17% in organism 2. The difference persisted as the two organisms gained links at similar rates in the same lab.</p>
 
       </section>
       <section id="methods">
