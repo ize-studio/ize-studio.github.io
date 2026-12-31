@@ -50,6 +50,7 @@
   </a>
   <nav class="site-nav" aria-label="Main navigation">
     
+    
       
 
 
@@ -66,7 +67,24 @@
 
   <details name="series-menu">
     <summary aria-label="Writing submenu"></summary>
-    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
+    <div class="shelf-links"><a href="/writing/#standalone"><span>Standalone Writing</span><small>41 posts</small></a>
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
     
   
 
@@ -98,7 +116,18 @@
 
   <details name="series-menu">
     <summary aria-label="Fiction submenu"></summary>
-    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+    <div class="shelf-links"><a href="/fiction/#standalone"><span>Standalone Fiction</span><small>10 posts</small></a>
+
+
+
+
+  
+  
+    
+    
+    
+      
+      <a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
   </details>
 </div>
 
@@ -155,15 +184,15 @@
     <summary>Menu</summary>
     <nav aria-label="Mobile navigation">
       
-        
+      
 
 
 
 <a href="/">Index</a>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -171,7 +200,24 @@
 
   <details name="series-menu">
     <summary aria-label="Writing submenu"></summary>
-    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
+    <div class="shelf-links"><a href="/writing/#standalone"><span>Standalone Writing</span><small>41 posts</small></a>
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
     
   
 
@@ -186,16 +232,16 @@
 </div>
 
 
+    
       
-        
 
 
 
 <a href="/korean/">Korean</a>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -203,13 +249,24 @@
 
   <details name="series-menu">
     <summary aria-label="Fiction submenu"></summary>
-    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+    <div class="shelf-links"><a href="/fiction/#standalone"><span>Standalone Fiction</span><small>10 posts</small></a>
+
+
+
+
+  
+  
+    
+    
+    
+      
+      <a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
   </details>
 </div>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -237,23 +294,23 @@
 </div>
 
 
+    
       
-        
 
 
 
 <a href="/shop/">Support Shop</a>
 
 
+    
       
-        
 
 
 
 <a href="/about/">About</a>
 
 
-      
+    
       <a class="language-switch" href="/ko/writing/" lang="ko" hreflang="ko">한국어</a>
     </nav>
   </details>
@@ -267,6 +324,11 @@
         if (!menu.contains(event.target)) menu.open = false;
       });
     }
+    header.addEventListener('click', event => {
+      if (event.target.closest('a[href$="#standalone"]')) {
+        header.querySelectorAll('details[open]').forEach(menu => { menu.open = false; });
+      }
+    });
     document.addEventListener('click', closeMenus);
     document.addEventListener('focusin', closeMenus);
     header.addEventListener('keydown', event => {
@@ -289,12 +351,18 @@
 
 
   <section class="series-shelf">
-    <h2 class="eyebrow">Series</h2>
+    <h2 class="eyebrow">Browse writing</h2>
     <div class="shelf-links">
 
 
 
 
+
+
+
+
+  
+  <a href="/writing/#standalone"><span>Standalone Writing</span><small>41 posts</small></a>
 
 
 
@@ -329,8 +397,7 @@
   </section>
 
 
-
-
+  <h2 class="eyebrow" id="standalone" tabindex="-1">Standalone Writing · 41</h2>
 
 
 
@@ -338,27 +405,14 @@
   
     
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
       
+      <section class="archive-year" aria-label="2026">
+        <h2 class="archive-year__label">2026</h2>
+        <div class="post-index">
       
-        
-        <section class="archive-year" aria-label="2026">
-          <h2 class="archive-year__label">2026</h2>
-          <div class="post-index">
-        
-      
-      
-      
+    
+    
+    
 
 
 
@@ -369,22 +423,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -395,28 +438,11 @@
   <span class="post-index__category">Reading Notes</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -427,18 +453,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -449,34 +468,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -487,26 +483,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -517,36 +498,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -557,19 +513,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -580,20 +528,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -604,28 +543,20 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
+      
+          </div>
+        </section>
+      
+      <section class="archive-year" aria-label="2024">
+        <h2 class="archive-year__label">2024</h2>
+        <div class="post-index">
+      
     
     
     
-    
-    
-      
-      
-        
-            </div>
-          </section>
-        
-        <section class="archive-year" aria-label="2024">
-          <h2 class="archive-year__label">2024</h2>
-          <div class="post-index">
-        
-      
-      
-      
 
 
 
@@ -636,18 +567,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -658,18 +582,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -680,18 +597,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -702,18 +612,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -724,25 +627,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -753,18 +642,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -775,25 +657,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -804,18 +672,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -826,18 +687,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -848,18 +702,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -870,18 +717,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -892,18 +732,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -914,18 +747,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -936,18 +762,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -958,18 +777,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -980,18 +792,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1002,18 +807,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1024,18 +822,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1046,18 +837,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1068,18 +852,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1090,20 +867,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1114,18 +882,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1136,25 +897,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1165,18 +912,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1187,18 +927,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1209,18 +942,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1231,18 +957,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1253,18 +972,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1275,18 +987,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1297,25 +1002,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1326,18 +1017,11 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1348,14 +1032,6 @@
   <span class="post-index__category">Essays</span>
 </a>
 
-    
-  
-    
-    
-    
-    
-    
-    
   
   
       </div>

@@ -50,6 +50,7 @@
   </a>
   <nav class="site-nav" aria-label="주요 메뉴">
     
+    
       
 
 
@@ -66,7 +67,24 @@
 
   <details name="series-menu">
     <summary aria-label="글 하위 메뉴"></summary>
-    <div class="shelf-links"><a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
+    <div class="shelf-links"><a href="/ko/writing/#standalone"><span>개별 글</span><small>41편</small></a>
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
     
   
 
@@ -90,7 +108,18 @@
 
   <details name="series-menu">
     <summary aria-label="소설 하위 메뉴"></summary>
-    <div class="shelf-links"><a href="/ko/fiction/ulysses/"><span>율리시스</span><small>18편</small></a></div>
+    <div class="shelf-links"><a href="/ko/fiction/#standalone"><span>단편소설</span><small>10편</small></a>
+
+
+
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/fiction/ulysses/"><span>율리시스</span><small>18편</small></a></div>
   </details>
 </div>
 
@@ -147,15 +176,15 @@
     <summary>메뉴</summary>
     <nav aria-label="모바일 메뉴">
       
-        
+      
 
 
 
 <a href="/ko/">처음</a>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -163,7 +192,24 @@
 
   <details name="series-menu">
     <summary aria-label="글 하위 메뉴"></summary>
-    <div class="shelf-links"><a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
+    <div class="shelf-links"><a href="/ko/writing/#standalone"><span>개별 글</span><small>41편</small></a>
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
     
   
 
@@ -178,8 +224,8 @@
 </div>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -187,13 +233,24 @@
 
   <details name="series-menu">
     <summary aria-label="소설 하위 메뉴"></summary>
-    <div class="shelf-links"><a href="/ko/fiction/ulysses/"><span>율리시스</span><small>18편</small></a></div>
+    <div class="shelf-links"><a href="/ko/fiction/#standalone"><span>단편소설</span><small>10편</small></a>
+
+
+
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/fiction/ulysses/"><span>율리시스</span><small>18편</small></a></div>
   </details>
 </div>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -221,23 +278,23 @@
 </div>
 
 
+    
       
-        
 
 
 
 <a href="/ko/shop/">서포트샵</a>
 
 
+    
       
-        
 
 
 
 <a href="/ko/about/">소개</a>
 
 
-      
+    
       <a class="language-switch" href="/fiction/" lang="en" hreflang="en">English</a>
     </nav>
   </details>
@@ -251,6 +308,11 @@
         if (!menu.contains(event.target)) menu.open = false;
       });
     }
+    header.addEventListener('click', event => {
+      if (event.target.closest('a[href$="#standalone"]')) {
+        header.querySelectorAll('details[open]').forEach(menu => { menu.open = false; });
+      }
+    });
     document.addEventListener('click', closeMenus);
     document.addEventListener('focusin', closeMenus);
     header.addEventListener('keydown', event => {
@@ -273,12 +335,18 @@
 
 
   <section class="series-shelf">
-    <h2 class="eyebrow">연재</h2>
+    <h2 class="eyebrow">소설 분류</h2>
     <div class="shelf-links">
 
 
 
 
+
+
+
+
+  
+  <a href="/ko/fiction/#standalone"><span>단편소설</span><small>10편</small></a>
 
 
 
@@ -306,505 +374,110 @@
   </section>
 
 
-
-
-
+  <h2 class="eyebrow" id="standalone" tabindex="-1">단편소설 · 10편</h2>
 
 
 <div class="fiction-list">
   
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">01</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-451.html">발자국만 따라오는 호텔의 빈방</a></h2>
+        <p>처음 그 방을 지날 때 발자국 소리가 나를 앞질러 갔다. 두 번째는 겁을 내기엔 내가 너무 바빴다.</p>
+        <p class="article-meta"><time datetime="2026-11-07T00:00:08+09:00">2026.11.07</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">02</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-449.html">작가의 바인더에 내가 들어간 날</a></h2>
+        <p>준성 작가님 댁에 가기로 한 건 일주일 전이었다. 메일을 보내 그날 따로 외출하실 계획이 없는 것까지 확인했다. 나도 모처럼 하루를 비워 두고 전화를 드렸다.</p>
+        <p class="article-meta"><time datetime="2026-10-31T03:00:12+09:00">2026.10.31</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">01</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-451.html">발자국만 따라오는 호텔의 빈방</a></h2>
-          <p>처음 그 방을 지날 때 발자국 소리가 나를 앞질러 갔다. 두 번째는 겁을 내기엔 내가 너무 바빴다.</p>
-          <p class="article-meta"><time datetime="2026-11-07T00:00:08+09:00">2026.11.07</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">03</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-440.html">리타의 소실점</a></h2>
+        <p>리타는 고개를 내밀어 도로를 내다보았다.</p>
+        <p class="article-meta"><time datetime="2026-10-27T01:11:15+09:00">2026.10.27</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">04</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-437.html">문이 닫히기 전의 소동</a></h2>
+        <p>지하철의 문이 열렸다. 취익, 하는 소리와 함께 절반 이상의 사람들이 썰물처럼 빠져나갔다. 그럭저럭 이동할 만한 공간이 생기자마자 나는 곧 서있는 사람들 사이로 지나가기 시작했다. 두 칸만 더 가면 다음 역에서 내릴 때는 에스컬레이터 바로 앞일 것이었다. 지금은 3-1, 내가 가야 하는 곳은 5-4. 사람이 줄었다고는 하지만 퇴근 시간의 한산함은 그저 오후의 한산함과는 많이 다르다. 오...</p>
+        <p class="article-meta"><time datetime="2026-10-04T02:46:28+09:00">2026.10.04</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">05</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-431.html">빈틈이 세계를 완성할 때</a></h2>
+        <p>두 번째 판이 시작되면 구급차를 잘 봐 두시라. 잠깐 지나간다.</p>
+        <p class="article-meta"><time datetime="2026-09-05T00:45:13+09:00">2026.09.05</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">02</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-449.html">작가의 바인더에 내가 들어간 날</a></h2>
-          <p>준성 작가님 댁에 가기로 한 건 일주일 전이었다. 메일을 보내 그날 따로 외출하실 계획이 없는 것까지 확인했다. 나도 모처럼 하루를 비워 두고 전화를 드렸다.</p>
-          <p class="article-meta"><time datetime="2026-10-31T03:00:12+09:00">2026.10.31</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">06</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-35.html">그림 앞에서는 판단이 자유롭다</a></h2>
+        <p>“이건 내 스타일이 아니야.”</p>
+        <p class="article-meta"><time datetime="2024-05-04T12:41:55+09:00">2024.05.04</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">03</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-440.html">리타의 소실점</a></h2>
-          <p>리타는 고개를 내밀어 도로를 내다보았다.</p>
-          <p class="article-meta"><time datetime="2026-10-27T01:11:15+09:00">2026.10.27</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">07</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-30.html">검고 네모난 존재들</a></h2>
+        <p>검고 네모난 꼬마가 친구들 틈에 꼭 끼어 산다. 저희가 한 덩어리가 아니라는 걸 언제부터 알았는지는 아무도 모른다. 생김새야 하나같이 네모났지만 표정이 달랐고 느끼는 바도 제각각이었다.</p>
+        <p class="article-meta"><time datetime="2024-05-02T08:01:48+09:00">2024.05.02</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">08</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-14.html">그랜드힐 공주와 사과의 왕국</a></h2>
+        <p>옛날 옛날에 나랏일로 쓰는 문서를 뒤져야만 이름을 알 수 있는 나라가 있었습니다. 문서에는 그랜드힐이라고 적혀 있었지요. 다른 데서는 다들 사과나라라고 불렀습니다.</p>
+        <p class="article-meta"><time datetime="2024-04-28T13:58:19+09:00">2024.04.28</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">04</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-437.html">문이 닫히기 전의 소동</a></h2>
-          <p>지하철의 문이 열렸다. 취익, 하는 소리와 함께 절반 이상의 사람들이 썰물처럼 빠져나갔다. 그럭저럭 이동할 만한 공간이 생기자마자 나는 곧 서있는 사람들 사이로 지나가기 시작했다. 두 칸만 더 가면 다음 역에서 내릴 때는 에스컬레이터 바로 앞일 것이었다. 지금은 3-1, 내가 가야 하는 곳은 5-4. 사람이 줄었다고는 하지만 퇴근 시간의 한산함은 그저 오후의 한산함과는 많이 다르다. 오...</p>
-          <p class="article-meta"><time datetime="2026-10-04T02:46:28+09:00">2026.10.04</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">09</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-4.html">약속이 무게를 잃는 곳</a></h2>
+        <p>학생의 이름은 밝히지 않겠다. 이곳에서도 교수의 비호란 것이 아직은 쓸모가 있다.</p>
+        <p class="article-meta"><time datetime="2024-04-27T09:23:54+09:00">2024.04.27</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">05</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-431.html">빈틈이 세계를 완성할 때</a></h2>
-          <p>두 번째 판이 시작되면 구급차를 잘 봐 두시라. 잠깐 지나간다.</p>
-          <p class="article-meta"><time datetime="2026-09-05T00:45:13+09:00">2026.09.05</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">06</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-35.html">그림 앞에서는 판단이 자유롭다</a></h2>
-          <p>“이건 내 스타일이 아니야.”</p>
-          <p class="article-meta"><time datetime="2024-05-04T12:41:55+09:00">2024.05.04</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">07</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-30.html">검고 네모난 존재들</a></h2>
-          <p>검고 네모난 꼬마가 친구들 틈에 꼭 끼어 산다. 저희가 한 덩어리가 아니라는 걸 언제부터 알았는지는 아무도 모른다. 생김새야 하나같이 네모났지만 표정이 달랐고 느끼는 바도 제각각이었다.</p>
-          <p class="article-meta"><time datetime="2024-05-02T08:01:48+09:00">2024.05.02</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">08</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-14.html">그랜드힐 공주와 사과의 왕국</a></h2>
-          <p>옛날 옛날에 나랏일로 쓰는 문서를 뒤져야만 이름을 알 수 있는 나라가 있었습니다. 문서에는 그랜드힐이라고 적혀 있었지요. 다른 데서는 다들 사과나라라고 불렀습니다.</p>
-          <p class="article-meta"><time datetime="2024-04-28T13:58:19+09:00">2024.04.28</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">09</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-4.html">약속이 무게를 잃는 곳</a></h2>
-          <p>학생의 이름은 밝히지 않겠다. 이곳에서도 교수의 비호란 것이 아직은 쓸모가 있다.</p>
-          <p class="article-meta"><time datetime="2024-04-27T09:23:54+09:00">2024.04.27</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">10</span>
-        <div>
-          <h2><a href="/ko/posts/brunch-1.html">첫 기억에서 소년까지</a></h2>
-          <p>나는 소년이었다. 첫 기억 속에서 이상한 모양 하나가 빛을 받아 다른 모양이 된다. 지금 생각하면 계단이었을 것 같다. 그 하얀 공간을 꿈에서 봤는지 내 눈으로 봤는지는 모르겠다. 다만 이 생에서 내 첫 기억이 그것이었다는 건 안다. 다섯 살 때, 친구에게 글을 읽을 줄 모른다고 무시당했던 기억이 있다. 그 친구는 결국 글자를 가르쳐 주지 않았다. 하지만 놀면서 조금만 불리해지면 글자를...</p>
-          <p class="article-meta"><time datetime="2024-04-26T23:21:37+09:00">2024.04.26</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">10</span>
+      <div>
+        <h2><a href="/ko/posts/brunch-1.html">첫 기억에서 소년까지</a></h2>
+        <p>나는 소년이었다. 첫 기억 속에서 이상한 모양 하나가 빛을 받아 다른 모양이 된다. 지금 생각하면 계단이었을 것 같다. 그 하얀 공간을 꿈에서 봤는지 내 눈으로 봤는지는 모르겠다. 다만 이 생에서 내 첫 기억이 그것이었다는 건 안다. 다섯 살 때, 친구에게 글을 읽을 줄 모른다고 무시당했던 기억이 있다. 그 친구는 결국 글자를 가르쳐 주지 않았다. 하지만 놀면서 조금만 불리해지면 글자를...</p>
+        <p class="article-meta"><time datetime="2024-04-26T23:21:37+09:00">2024.04.26</time></p>
+      </div>
+    </article>
   
 </div>
 

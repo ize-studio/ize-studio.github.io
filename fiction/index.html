@@ -50,6 +50,7 @@
   </a>
   <nav class="site-nav" aria-label="Main navigation">
     
+    
       
 
 
@@ -66,7 +67,24 @@
 
   <details name="series-menu">
     <summary aria-label="Writing submenu"></summary>
-    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
+    <div class="shelf-links"><a href="/writing/#standalone"><span>Standalone Writing</span><small>41 posts</small></a>
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
     
   
 
@@ -98,7 +116,18 @@
 
   <details name="series-menu">
     <summary aria-label="Fiction submenu"></summary>
-    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+    <div class="shelf-links"><a href="/fiction/#standalone"><span>Standalone Fiction</span><small>10 posts</small></a>
+
+
+
+
+  
+  
+    
+    
+    
+      
+      <a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
   </details>
 </div>
 
@@ -155,15 +184,15 @@
     <summary>Menu</summary>
     <nav aria-label="Mobile navigation">
       
-        
+      
 
 
 
 <a href="/">Index</a>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -171,7 +200,24 @@
 
   <details name="series-menu">
     <summary aria-label="Writing submenu"></summary>
-    <div class="shelf-links"><a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
+    <div class="shelf-links"><a href="/writing/#standalone"><span>Standalone Writing</span><small>41 posts</small></a>
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/writing/arno-schmidt/"><span>The Arno Schmidt Cipher</span><small>2 parts</small></a>
     
   
 
@@ -186,16 +232,16 @@
 </div>
 
 
+    
       
-        
 
 
 
 <a href="/korean/">Korean</a>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -203,13 +249,24 @@
 
   <details name="series-menu">
     <summary aria-label="Fiction submenu"></summary>
-    <div class="shelf-links"><a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
+    <div class="shelf-links"><a href="/fiction/#standalone"><span>Standalone Fiction</span><small>10 posts</small></a>
+
+
+
+
+  
+  
+    
+    
+    
+      
+      <a href="/fiction/ulysses/"><span>Ulysses</span><small>16 parts</small></a></div>
   </details>
 </div>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -237,23 +294,23 @@
 </div>
 
 
+    
       
-        
 
 
 
 <a href="/shop/">Support Shop</a>
 
 
+    
       
-        
 
 
 
 <a href="/about/">About</a>
 
 
-      
+    
       <a class="language-switch" href="/ko/fiction/" lang="ko" hreflang="ko">한국어</a>
     </nav>
   </details>
@@ -267,6 +324,11 @@
         if (!menu.contains(event.target)) menu.open = false;
       });
     }
+    header.addEventListener('click', event => {
+      if (event.target.closest('a[href$="#standalone"]')) {
+        header.querySelectorAll('details[open]').forEach(menu => { menu.open = false; });
+      }
+    });
     document.addEventListener('click', closeMenus);
     document.addEventListener('focusin', closeMenus);
     header.addEventListener('keydown', event => {
@@ -289,12 +351,18 @@
 
 
   <section class="series-shelf">
-    <h2 class="eyebrow">Series</h2>
+    <h2 class="eyebrow">Browse fiction</h2>
     <div class="shelf-links">
 
 
 
 
+
+
+
+
+  
+  <a href="/fiction/#standalone"><span>Standalone Fiction</span><small>10 posts</small></a>
 
 
 
@@ -322,502 +390,110 @@
   </section>
 
 
-
-
+  <h2 class="eyebrow" id="standalone" tabindex="-1">Standalone Fiction · 10</h2>
 
 
 <div class="fiction-list">
   
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">01</span>
+      <div>
+        <h2><a href="/posts/fiction/the-room-behind-the-wrong-door.html">The Room Behind the Wrong Door</a></h2>
+        <p>The first time I crossed that room, the footsteps overtook me. The second time, I was in too much of a hurry to be frightened.</p>
+        <p class="article-meta"><time datetime="2026-11-07T00:00:08+09:00">November 7, 2026</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">02</span>
+      <div>
+        <h2><a href="/posts/fiction/the-rules-inside-a-writers-binder.html">The Rules Inside a Writer's Binder</a></h2>
+        <p>A week before I went to see Junseong, the novelist, I emailed to make sure he’d be home. I’d even checked he had no plans to go out. For once I cleared an entire day myself. Then I rang him.</p>
+        <p class="article-meta"><time datetime="2026-10-31T03:00:12+09:00">October 31, 2026</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">01</span>
-        <div>
-          <h2><a href="/posts/fiction/the-room-behind-the-wrong-door.html">The Room Behind the Wrong Door</a></h2>
-          <p>The first time I crossed that room, the footsteps overtook me. The second time, I was in too much of a hurry to be frightened.</p>
-          <p class="article-meta"><time datetime="2026-11-07T00:00:08+09:00">November 7, 2026</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">03</span>
+      <div>
+        <h2><a href="/posts/fiction/where-the-road-disappears.html">Where the Road Disappears</a></h2>
+        <p>Rita stuck her head up for a look at the road.</p>
+        <p class="article-meta"><time datetime="2026-10-27T01:11:15+09:00">October 27, 2026</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">04</span>
+      <div>
+        <h2><a href="/posts/fiction/the-doors-are-closing.html">The Disturbance Before the Doors Closed</a></h2>
+        <p>The subway doors opened. With a hiss, more than half the passengers poured out like the ebbing tide. As soon as there was just enough room to move, I started weaving between the people still standing.</p>
+        <p class="article-meta"><time datetime="2026-10-04T00:00:00+09:00">October 4, 2026</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">05</span>
+      <div>
+        <h2><a href="/posts/fiction/a-world-being-created.html">When the Gaps Complete a World</a></h2>
+        <p>Watch the ambulance at the beginning of the second stage. You’ll only see it for a second.</p>
+        <p class="article-meta"><time datetime="2026-09-05T00:00:00+09:00">September 5, 2026</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">02</span>
-        <div>
-          <h2><a href="/posts/fiction/the-rules-inside-a-writers-binder.html">The Rules Inside a Writer's Binder</a></h2>
-          <p>A week before I went to see Junseong, the novelist, I emailed to make sure he’d be home. I’d even checked he had no plans to go out. For once I cleared an entire day myself. Then I rang him.</p>
-          <p class="article-meta"><time datetime="2026-10-31T03:00:12+09:00">October 31, 2026</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">06</span>
+      <div>
+        <h2><a href="/posts/fiction/heels-and-cider.html">Before a Painting, Judgment Is Free</a></h2>
+        <p>This is not my style.</p>
+        <p class="article-meta"><time datetime="2024-05-04T00:00:00+09:00">May 4, 2024</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">03</span>
-        <div>
-          <h2><a href="/posts/fiction/where-the-road-disappears.html">Where the Road Disappears</a></h2>
-          <p>Rita stuck her head up for a look at the road.</p>
-          <p class="article-meta"><time datetime="2026-10-27T01:11:15+09:00">October 27, 2026</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">07</span>
+      <div>
+        <h2><a href="/posts/fiction/the-little-one.html">The Small Black Squares</a></h2>
+        <p>A little black square lives pressed against its friends. None of them can remember when they first noticed they were separate beings. They were much the same shape, of course, but each wore a different expression and ...</p>
+        <p class="article-meta"><time datetime="2024-05-02T00:00:00+09:00">May 2, 2024</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">08</span>
+      <div>
+        <h2><a href="/posts/fiction/grandhill-princess.html">The Grandhill Princess and the Apple Kingdom</a></h2>
+        <p>Once there was a country whose name you could find only on official papers. The papers said Grandhill. Everybody else said the Apple Kingdom.</p>
+        <p class="article-meta"><time datetime="2024-04-28T00:00:00+09:00">April 28, 2024</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">04</span>
-        <div>
-          <h2><a href="/posts/fiction/the-doors-are-closing.html">The Disturbance Before the Doors Closed</a></h2>
-          <p>The subway doors opened. With a hiss, more than half the passengers poured out like the ebbing tide. As soon as there was just enough room to move, I started weaving between the people still standing.</p>
-          <p class="article-meta"><time datetime="2026-10-04T00:00:00+09:00">October 4, 2026</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">09</span>
+      <div>
+        <h2><a href="/posts/fiction/the-boundary-of-a-promise-1.html">Where Promises Lose Their Weight</a></h2>
+        <p>I have withheld the student’s name. A professor can still offer a little protection here.</p>
+        <p class="article-meta"><time datetime="2024-04-27T00:00:00+09:00">April 27, 2024</time></p>
+      </div>
+    </article>
   
     
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">05</span>
-        <div>
-          <h2><a href="/posts/fiction/a-world-being-created.html">When the Gaps Complete a World</a></h2>
-          <p>Watch the ambulance at the beginning of the second stage. You’ll only see it for a second.</p>
-          <p class="article-meta"><time datetime="2026-09-05T00:00:00+09:00">September 5, 2026</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">06</span>
-        <div>
-          <h2><a href="/posts/fiction/heels-and-cider.html">Before a Painting, Judgment Is Free</a></h2>
-          <p>This is not my style.</p>
-          <p class="article-meta"><time datetime="2024-05-04T00:00:00+09:00">May 4, 2024</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">07</span>
-        <div>
-          <h2><a href="/posts/fiction/the-little-one.html">The Small Black Squares</a></h2>
-          <p>A little black square lives pressed against its friends. None of them can remember when they first noticed they were separate beings. They were much the same shape, of course, but each wore a different expression and ...</p>
-          <p class="article-meta"><time datetime="2024-05-02T00:00:00+09:00">May 2, 2024</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">08</span>
-        <div>
-          <h2><a href="/posts/fiction/grandhill-princess.html">The Grandhill Princess and the Apple Kingdom</a></h2>
-          <p>Once there was a country whose name you could find only on official papers. The papers said Grandhill. Everybody else said the Apple Kingdom.</p>
-          <p class="article-meta"><time datetime="2024-04-28T00:00:00+09:00">April 28, 2024</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">09</span>
-        <div>
-          <h2><a href="/posts/fiction/the-boundary-of-a-promise-1.html">Where Promises Lose Their Weight</a></h2>
-          <p>I have withheld the student’s name. A professor can still offer a little protection here.</p>
-          <p class="article-meta"><time datetime="2024-04-27T00:00:00+09:00">April 27, 2024</time></p>
-        </div>
-      </article>
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      <article class="fiction-entry">
-        <span class="fiction-entry__number">10</span>
-        <div>
-          <h2><a href="/posts/fiction/i-was-a-boy.html">From the First Memory to the Boy</a></h2>
-          <p>I was a boy.</p>
-          <p class="article-meta"><time datetime="2024-04-26T00:00:00+09:00">April 26, 2024</time></p>
-        </div>
-      </article>
-    
+    <article class="fiction-entry">
+      <span class="fiction-entry__number">10</span>
+      <div>
+        <h2><a href="/posts/fiction/i-was-a-boy.html">From the First Memory to the Boy</a></h2>
+        <p>I was a boy.</p>
+        <p class="article-meta"><time datetime="2024-04-26T00:00:00+09:00">April 26, 2024</time></p>
+      </div>
+    </article>
   
 </div>
 

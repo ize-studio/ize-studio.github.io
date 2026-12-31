@@ -50,6 +50,7 @@
   </a>
   <nav class="site-nav" aria-label="주요 메뉴">
     
+    
       
 
 
@@ -66,7 +67,24 @@
 
   <details name="series-menu">
     <summary aria-label="글 하위 메뉴"></summary>
-    <div class="shelf-links"><a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
+    <div class="shelf-links"><a href="/ko/writing/#standalone"><span>개별 글</span><small>41편</small></a>
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
     
   
 
@@ -90,7 +108,18 @@
 
   <details name="series-menu">
     <summary aria-label="소설 하위 메뉴"></summary>
-    <div class="shelf-links"><a href="/ko/fiction/ulysses/"><span>율리시스</span><small>18편</small></a></div>
+    <div class="shelf-links"><a href="/ko/fiction/#standalone"><span>단편소설</span><small>10편</small></a>
+
+
+
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/fiction/ulysses/"><span>율리시스</span><small>18편</small></a></div>
   </details>
 </div>
 
@@ -147,15 +176,15 @@
     <summary>메뉴</summary>
     <nav aria-label="모바일 메뉴">
       
-        
+      
 
 
 
 <a href="/ko/">처음</a>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -163,7 +192,24 @@
 
   <details name="series-menu">
     <summary aria-label="글 하위 메뉴"></summary>
-    <div class="shelf-links"><a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
+    <div class="shelf-links"><a href="/ko/writing/#standalone"><span>개별 글</span><small>41편</small></a>
+
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/writing/arno-schmidt/"><span>아르노 슈미트의 암호문</span><small>2편</small></a>
     
   
 
@@ -178,8 +224,8 @@
 </div>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -187,13 +233,24 @@
 
   <details name="series-menu">
     <summary aria-label="소설 하위 메뉴"></summary>
-    <div class="shelf-links"><a href="/ko/fiction/ulysses/"><span>율리시스</span><small>18편</small></a></div>
+    <div class="shelf-links"><a href="/ko/fiction/#standalone"><span>단편소설</span><small>10편</small></a>
+
+
+
+
+  
+  
+    
+    
+    
+      
+      <a href="/ko/fiction/ulysses/"><span>율리시스</span><small>18편</small></a></div>
   </details>
 </div>
 
 
+    
       
-        
 
 
 <div class="shelf-menu">
@@ -221,23 +278,23 @@
 </div>
 
 
+    
       
-        
 
 
 
 <a href="/ko/shop/">서포트샵</a>
 
 
+    
       
-        
 
 
 
 <a href="/ko/about/">소개</a>
 
 
-      
+    
       <a class="language-switch" href="/writing/" lang="en" hreflang="en">English</a>
     </nav>
   </details>
@@ -251,6 +308,11 @@
         if (!menu.contains(event.target)) menu.open = false;
       });
     }
+    header.addEventListener('click', event => {
+      if (event.target.closest('a[href$="#standalone"]')) {
+        header.querySelectorAll('details[open]').forEach(menu => { menu.open = false; });
+      }
+    });
     document.addEventListener('click', closeMenus);
     document.addEventListener('focusin', closeMenus);
     header.addEventListener('keydown', event => {
@@ -273,12 +335,18 @@
 
 
   <section class="series-shelf">
-    <h2 class="eyebrow">연재</h2>
+    <h2 class="eyebrow">글 분류</h2>
     <div class="shelf-links">
 
 
 
 
+
+
+
+
+  
+  <a href="/ko/writing/#standalone"><span>개별 글</span><small>41편</small></a>
 
 
 
@@ -313,9 +381,7 @@
   </section>
 
 
-
-
-
+  <h2 class="eyebrow" id="standalone" tabindex="-1">개별 글 · 41편</h2>
 
 
 
@@ -323,27 +389,12 @@
   
     
     
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
       
+      <section class="archive-year" aria-label="2026"><h2 class="archive-year__label">2026</h2><div class="post-index">
       
-        
-        <section class="archive-year" aria-label="2026"><h2 class="archive-year__label">2026</h2><div class="post-index">
-        
-      
-      
-      
+    
+    
+    
 
 
 
@@ -354,22 +405,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -380,28 +420,11 @@
   <span class="post-index__category">독서 노트</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -412,18 +435,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -434,34 +450,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -472,26 +465,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -502,36 +480,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -542,19 +495,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -565,20 +510,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -589,23 +525,15 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
+      </div></section>
+      <section class="archive-year" aria-label="2024"><h2 class="archive-year__label">2024</h2><div class="post-index">
+      
     
     
     
-    
-    
-      
-      
-        </div></section>
-        <section class="archive-year" aria-label="2024"><h2 class="archive-year__label">2024</h2><div class="post-index">
-        
-      
-      
-      
 
 
 
@@ -616,18 +544,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -638,18 +559,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -660,18 +574,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -682,18 +589,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -704,25 +604,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -733,18 +619,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -755,18 +634,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -777,25 +649,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -806,18 +664,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -828,18 +679,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -850,18 +694,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -872,18 +709,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -894,18 +724,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -916,18 +739,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -938,18 +754,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -960,18 +769,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -982,18 +784,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1004,18 +799,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1026,18 +814,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1048,18 +829,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1070,18 +844,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1092,18 +859,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1114,27 +874,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1145,18 +889,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1167,18 +904,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1189,18 +919,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1211,18 +934,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1233,18 +949,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1255,18 +964,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1277,25 +979,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1306,25 +994,11 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
     
     
     
     
-    
-    
-  
-    
-    
-    
-    
-    
-    
-      
-      
-      
-      
 
 
 
@@ -1335,7 +1009,6 @@
   <span class="post-index__category">에세이</span>
 </a>
 
-    
   
   </div></section>
 </div>
