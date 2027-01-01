@@ -23,7 +23,7 @@ button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:4px}
 #pick{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
 #fan{width:89%;max-width:1450px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-color:#c5a568 #0a3032;scrollbar-width:thin;flex:none}
 .row{display:flex;flex-wrap:nowrap;position:relative;min-width:calc(77 * var(--step) + var(--w));padding:calc(var(--w)*.25) 0 calc(var(--w)*.2)}
-.row button{position:relative;flex:1 0 var(--step);height:calc(var(--w)*1.667);transform:translateY(var(--y));transition:translate .2s}
+.row button{position:relative;flex:1 0 var(--step);min-width:0;height:calc(var(--w)*1.667);transform:translateY(var(--y));transition:translate .2s}
 .row i{width:var(--w);transform:rotate(var(--r));box-shadow:-2px 1px 4px #001414a8;pointer-events:none}
 .row button:last-child{flex:0 0 var(--w)}.row button:last-child i{pointer-events:auto}
 .row button:is(:hover,:focus-visible):enabled{translate:0 -13%;z-index:2;filter:brightness(1.2)}
