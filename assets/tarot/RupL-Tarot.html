@@ -21,12 +21,13 @@ button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:4px}
 #pile i{position:absolute;width:100%;inset:0;transform-origin:50% 114%;transform:rotate(var(--r));transition:transform .35s}
 #pile:hover i{transform:rotate(calc(var(--r)*1.15))}
 #pick{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
-#fan{width:89%;max-width:1450px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-color:#c5a568 #0a3032;scrollbar-width:thin;flex:none}
-.row{display:flex;flex-wrap:nowrap;position:relative;min-width:calc(77 * var(--step) + var(--w));padding:calc(var(--w)*.25) 0 calc(var(--w)*.2)}
-.row button{position:relative;flex:1 0 var(--step);min-width:0;height:calc(var(--w)*1.667);transform:translateY(var(--y));transition:translate .2s}
-.row i{width:var(--w);transform:rotate(var(--r));box-shadow:-2px 1px 4px #001414a8;pointer-events:none}
-.row button:last-child{flex:0 0 var(--w)}.row button:last-child i{pointer-events:auto}
-.row button:is(:hover,:focus-visible):enabled{translate:0 -13%;z-index:2;filter:brightness(1.2)}
+#fan{width:93%;max-width:1450px;flex:none;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.row{display:flex;padding:calc(var(--w)*.42) 0 calc(var(--w)*.18)}
+.row button{position:relative;flex:1 1 0;min-width:0;height:calc(var(--w)*1.667);transform:translateY(var(--y));touch-action:none}
+.row button:last-child{flex:0 0 var(--w)}
+.row i{width:var(--w);box-shadow:inset 1px 0 #dfbb75,-1px 1px 2px #00141499;pointer-events:none;transition:translate .1s}
+.row button:is(.lift,:focus-visible):enabled{z-index:2}
+.row button:is(.lift,:focus-visible):enabled i{translate:0 -24%;filter:brightness(1.25)}
 .row button:disabled{visibility:hidden}
 #chosen{display:flex;justify-content:center;gap:min(1.2vw,14px);min-height:8vh;align-items:center}
 .face{width:100%;border-radius:5%;display:block;box-shadow:0 4px 12px #0006;aspect-ratio:.59}
@@ -76,7 +77,7 @@ function shuffle(animate=true){
 }
 function hint(){
  let n=picked.length
- $('hint').textContent=mode==='home'?'질문을 떠올린 뒤 카드를 펼쳐 주세요.':n+' / 10  ·  '+(mode==='board'?'카드를 눌러 크게 보세요.':n===10?'Spread를 눌러 카드를 배치하세요.':$('fan').scrollWidth>$('fan').clientWidth?'좌우로 넘기며 한 장씩 고르세요.':'카드를 한 장씩 골라 주세요.')
+ $('hint').textContent=mode==='home'?'질문을 떠올린 뒤 카드를 펼쳐 주세요.':n+' / 10  ·  '+(mode==='board'?'카드를 눌러 크게 보세요.':n===10?'Spread를 눌러 카드를 배치하세요.':'원하는 카드에서 손을 떼세요.')
  $('select').classList.toggle('primary',n<10&&mode!=='pick')
  $('spread').classList.toggle('primary',n===10&&mode!=='board')
  $('shuffle').classList.toggle('primary',mode==='board'&&n===10)
@@ -85,7 +86,7 @@ const dialog=document.querySelector('dialog')
 function popup(html){$('content').innerHTML=html;dialog.showModal()}
 document.querySelector('.close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-$('info').onclick=()=>popup('<h2>Rup.L&#39;s Tarot</h2><p><b>Shuffle</b>을 누르면 뽑은 카드를 모두 돌려놓고 78장을 다시 섞습니다. 처음 열 때도 자동으로 섞입니다.</p><p><b>Selection</b>에서 한 줄로 펼쳐진 카드를 좌우로 넘기며 열 장까지 고르세요. <b>Spread</b>를 누르면 뽑은 순서대로 켈틱 크로스에 놓입니다. 더 뽑으려면 Selection으로 돌아가세요.</p><p>카드를 누르면 큰 그림과 자리 이름이 표시됩니다.</p><small>라이더 웨이트 타로 · 원화 Pamela Colman Smith<br>판타지 일러스트는 원화를 바탕으로 AI로 재구성했습니다.<br><a href="https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck" target="_blank" rel="noopener">원화 자료 · Wikimedia Commons</a></small><p class="terms"><b>이용 조건</b><br>앱과 재구성한 카드 그림은 개인 용도로 무료로 이용할 수 있습니다. 상업적 이용이나 재배포에는 각각 루펠(Rup.L)의 사전 허가가 필요합니다. 이 조건은 퍼블릭 도메인 원화에는 적용되지 않습니다.<br><br><span lang="en">The app and the reimagined card illustrations are free for personal use. Commercial use or redistribution requires prior permission from Rup.L. These terms do not apply to the public-domain originals.</span></p><button class="link" id="browse">카드 78장 보기</button>')
+$('info').onclick=()=>popup('<h2>Rup.L&#39;s Tarot</h2><p><b>Shuffle</b>을 누르면 뽑은 카드를 모두 돌려놓고 78장을 다시 섞습니다. 처음 열 때도 자동으로 섞입니다.</p><p><b>Selection</b>에서 78장 위를 손가락으로 움직여 원하는 카드에서 손을 떼세요. 열 장까지 고를 수 있습니다. <b>Spread</b>를 누르면 뽑은 순서대로 켈틱 크로스에 놓입니다. 더 뽑으려면 Selection으로 돌아가세요.</p><p>카드를 누르면 큰 그림과 자리 이름이 표시됩니다.</p><small>라이더 웨이트 타로 · 원화 Pamela Colman Smith<br>판타지 일러스트는 원화를 바탕으로 AI로 재구성했습니다.<br><a href="https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck" target="_blank" rel="noopener">원화 자료 · Wikimedia Commons</a></small><p class="terms"><b>이용 조건</b><br>앱과 재구성한 카드 그림은 개인 용도로 무료로 이용할 수 있습니다. 상업적 이용이나 재배포에는 각각 루펠(Rup.L)의 사전 허가가 필요합니다. 이 조건은 퍼블릭 도메인 원화에는 적용되지 않습니다.<br><br><span lang="en">The app and the reimagined card illustrations are free for personal use. Commercial use or redistribution requires prior permission from Rup.L. These terms do not apply to the public-domain originals.</span></p><button class="link" id="browse">카드 78장 보기</button>')
 function gallery(){
  $('content').innerHTML='<h2>카드 78장</h2><div class="gallery">'+seq(78,i=>'<button data-id="'+i+'"><img style="aspect-ratio:.59" loading="lazy" src="'+deck[i][1]+'" alt="">'+deck[i][0]+'</button>')+'</div>'
  dialog.scrollTop=0
@@ -115,26 +116,51 @@ function chosen(){
 }
 function fan(){
  const root=$('fan'),n=78
- const w=Math.min(145,$('pick').clientHeight*.3,root.clientWidth*.32)
- const touch=matchMedia('(pointer:coarse)').matches
- root.style.setProperty('--step',(touch?32:14)+'px')
+ const w=Math.min(145,$('pick').clientHeight*.28,root.clientWidth*.19)
  root.style.setProperty('--w',w+'px')
  root.innerHTML='<div class="row">'+seq(n,j=>{
  const k=j,t=j/(n-1)*2-1
- return '<button aria-label="'+(k+1)+'번째 카드 뽑기" data-k="'+k+'" '+(picked.includes(order[k])?'disabled':'')+' style="--y:'+t*t*9+'%;--r:'+t*7+'deg"><i class="back"></i></button>'
+ return '<button aria-label="'+(k+1)+'번째 카드 뽑기" data-k="'+k+'" '+(picked.includes(order[k])?'disabled':'')+' style="--y:'+t*t*9+'%"><i class="back"></i></button>'
  })+'</div>'
- if(!picked.length)root.scrollLeft=0
+ activePointer=null;lift(null)
  chosen()
 }
-$('fan').addEventListener('wheel',e=>{
- const el=e.currentTarget
- if(e.ctrlKey||e.shiftKey||e.deltaX||!e.deltaY)return
- const before=el.scrollLeft
- el.scrollLeft+=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?el.clientWidth:1)
- if(el.scrollLeft!==before)e.preventDefault()
-},{passive:false})
-$('fan').onclick=e=>{
- const b=e.target.closest('button')
+const strip=$('fan')
+let activePointer=null,raised=null
+function lift(b){
+ if(raised===b)return
+ raised?.classList.remove('lift')
+ raised=b
+ if(b)b.classList.add('lift')
+}
+function under(e){
+ const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('.row button')
+ return b&&!b.disabled?b:null
+}
+// Suppress the synthetic tap on the revealed hand after the tenth draw.
+strip.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
+strip.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||!under(e))return
+ strip.setPointerCapture(e.pointerId)
+ activePointer=e.pointerId
+ lift(under(e))
+}
+strip.onpointermove=e=>{
+ if(e.pointerId===activePointer||(activePointer===null&&e.pointerType==='mouse'))lift(under(e))
+}
+strip.onpointerleave=()=>{if(activePointer===null)lift(null)}
+strip.onpointercancel=strip.onlostpointercapture=e=>{
+ if(activePointer===e.pointerId){activePointer=null;lift(null)}
+}
+strip.onpointerup=e=>{
+ if(activePointer!==e.pointerId)return
+ activePointer=null
+ const b=under(e)
+ lift(null)
+ selectCard(b)
+}
+strip.onclick=e=>{if(e.detail===0)selectCard(e.target.closest('button'))}
+function selectCard(b){
  if(!b||b.disabled||picked.length===10)return
  b.disabled=true;picked.push(order[b.dataset.k]);chosen()
  motion($('chosen').lastChild,[{translate:'0 -80%',opacity:0},{translate:'0',opacity:1}],250)
