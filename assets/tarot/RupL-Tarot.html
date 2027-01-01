@@ -57,12 +57,25 @@ html:not([lang=ko]) .gallery button,.slot span,dialog{overflow-wrap:anywhere}
 nav button{min-width:0;overflow-wrap:anywhere;line-height:1.16}
 @media(max-width:600px){nav button{padding-inline:3px}html:not([lang=ko]):not([lang=en]) nav svg{display:none}#hint{font-size:12px}}
 @media(max-height:590px) and (orientation:landscape){#appLanguage{max-width:29vw}}
-</style></head>
+#readingButton{color:var(--gold);font:inherit;line-height:1.2;border-bottom:1px solid var(--gold);margin:0 auto 2.3vh;display:block}
+dialog.reading{width:min(94vw,630px);max-width:94vw;max-height:90dvh;padding:0 18px 25px;overflow:auto;overscroll-behavior:contain}
+dialog.reading .close{position:sticky;float:right;top:10px;right:0;z-index:5;background:#0a3032}
+.reading .languages{position:sticky;top:0;z-index:3;padding:10px 36px;background:#0a3032;display:flex;gap:5px;justify-content:center}
+#result button{font:14px system-ui;color:var(--gold);border:1px solid var(--line);border-radius:24px;padding:7px 13px}
+#result button[aria-pressed=true]{color:#062526;background:var(--gold)}
+#readingBody{text-align:left;word-break:keep-all;overflow-wrap:anywhere;line-height:1.6}
+#readingBody h2{text-align:center;margin:16px 0 24px;font-size:24px}
+#readingBody h3{color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px;margin:26px 0 6px;font-size:18px}
+#readingBody article{display:flex;gap:16px;padding:13px 0;align-items:flex-start}
+#readingBody article img{display:block;width:clamp(52px,15vw,80px);height:auto;max-height:none;flex:none;aspect-ratio:0.62;border-radius:5%;margin:0}
+#readingBody h4{margin:0;font-size:18px}#readingBody small{color:var(--gold);font-size:13px}
+#readingBody p{font-size:16px;margin:6px 0 12px}
+@media(max-height:480px){#readingButton{font-size:13px;margin-bottom:4px}}</style></head>
 <body><main><div id="sky"></div>
 <header><select id="appLanguage" aria-label="App language"><option value="auto">System language</option><option value="ko">한국어</option><option value="en">English</option></select><h1><a href="https://ize-studio.github.io/ko/projects/tarot-spread/" target="_blank" rel="noopener">Rup.L</a>'s Tarot</h1><div class="sub">CELTIC CROSS</div><button id="info" aria-label="사용법과 이용 조건" title="개인 사용 무료 · 이용 조건">?</button></header>
 <section id="table"><div id="home"><svg id="dial" viewBox="-250 -250 500 500" stroke="#e6c185" fill="none"></svg><button id="pile" aria-label="카드 선택 시작"></button></div>
 <div id="pick" hidden><div id="fan"></div><div id="chosen"></div></div><div id="board" hidden></div><a id="signature" target="_blank" rel="noopener" href="https://ize-studio.github.io/ko/projects/tarot-spread/">Rup.L</a></section>
-<footer><p id="hint" aria-live="polite"></p><nav>
+<footer><button id="readingButton" hidden></button><p id="hint" aria-live="polite"></p><nav>
 <button id="select"><svg viewBox="0 0 24 24"><path d="M7 19l-4-1L1 6l6-1m3 14-3-15 8-2 1 5"/><rect x="12" y="8" width="10" height="14" rx="1.5"/></svg>Selection</button>
 <button id="spread"><svg viewBox="0 0 24 24"><path d="M9 2h6v8H9zM9 14h6v8H9zM1 8h5v8H1zM18 8h5v8h-5z"/></svg>Spread</button>
 <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M2 6h3c6 0 8 12 14 12h3m-4-4 4 4-4 4M2 18h3q2 0 5-4m4-4q3-4 5-4h3m-4-4 4 4-4 4"/></svg>Shuffle</button>
@@ -304,12 +317,119 @@ function board(){
  if(i<picked.length)motion(card,[{translate:(-a+dx/2)+'px '+(-b*gap)+'px',opacity:0},{translate:'0',opacity:1}],280+i*35)
  })
 }
+const readButton=$('readingButton')
+const englishNames=['The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant','The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice','The Hanged Man','Death','Temperance','The Devil','The Tower','The Star','The Moon','The Sun','Judgement','The World']
+function readName(id,ko){
+ if(ko)return originalNames[id]
+ if(id<22)return englishNames[id]
+ return ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'][(id-22)%14]+' of '+['Cups','Pentacles','Wands','Swords'][Math.floor((id-22)/14)]
+}
+let reading=null,readTimer,readingLanguage
+const captions={
+ ko:['현재','방해','속마음','과거','행동','곧 · 과정','내가 보는 나','남이 보는 나','미래 · 결과','분위기'],
+ en:['Present','Obstacle','Inner wishes','Past','Actions','What happens next','How you see yourself','How others see you','Outcome','Atmosphere']
+}
+function scheduleReading(){
+ clearTimeout(readTimer)
+ const ready=mode==='board'&&picked.length===10
+ readButton.hidden=!ready
+ $('hint').hidden=ready
+ if(!ready){if(!picked.length){reading?.abort?.abort();reading=null;readingLanguage=null}return}
+ readButton.textContent=lang==='ko'?'해석 보기 · English':'Read spread · 한국어'
+ if(!reading){
+  readingLanguage=lang==='ko'?'ko':'en'
+  reading={ids:picked.slice(),data:null}
+  readTimer=setTimeout(()=>{if(!dialog.open&&mode==='board')openReading()},950)
+ }
+}
+function openReading(){
+ clearTimeout(readTimer)
+ const current=reading
+ if(!current||picked.length!==10||mode!=='board')return
+ if(!$('result')){
+  dialog.classList.add('reading')
+  popup('<section id="result" dir="ltr"><div class="languages"><button id="readKo" lang="ko">한국어</button><button id="readEn" lang="en">English</button></div><div id="readingBody" aria-live="polite"></div></section>')
+  $('readKo').onclick=()=>{readingLanguage='ko';renderReading()}
+  $('readEn').onclick=()=>{readingLanguage='en';renderReading()}
+ }
+ if(!current.data&&!current.abort)loadReading(current)
+ renderReading()
+}
+readButton.onclick=openReading
+dialog.addEventListener('close',()=>{if(dialog.classList.contains('reading')){dialog.classList.remove('reading');$('content').replaceChildren()}})
+async function loadReading(current){
+ const controller=current.abort=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),12000)
+ current.error=false
+ try{
+  const base=location.protocol==='file:'?'https://ize-studio.github.io/assets/tarot/readings/v1/':new URL('readings/v1/',location.href).href
+  current.data=await Promise.all(current.ids.map(async(id,i)=>{
+   const response=await fetch(base+id+'/'+(i+1)+'.json',{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!response.ok)throw Error('Missing reading')
+   const row=await response.json()
+   if(row.id!==id||row.pos!==i+1||typeof row.ko!=='string'||typeof row.en!=='string')throw Error('Reading mismatch')
+   return row
+  }))
+ }catch{current.error=true;controller.abort()}
+ finally{clearTimeout(timeout);current.abort=null;if(reading===current&&$('result'))renderReading()}
+}
+function renderReading(){
+ const ko=readingLanguage==='ko',body=$('readingBody')
+ body.replaceChildren()
+ body.lang=readingLanguage
+ dialog.scrollTop=0
+ $('readKo').setAttribute('aria-pressed',ko)
+ $('readEn').setAttribute('aria-pressed',!ko)
+ document.querySelector('.close').setAttribute('aria-label',ko?'닫기':'Close')
+ function add(parent,tag,t){
+  const el=document.createElement(tag)
+  if(t)el.textContent=t
+  parent.append(el)
+  return el
+ }
+ add(body,'h2',ko?'열 장의 해석':'Your ten-card reading')
+ if(!reading.data){
+  add(body,'p',reading.error?(ko?'해석을 불러오지 못했습니다. 인터넷 연결을 확인하세요. 뽑은 카드는 그대로 남아 있습니다.':'Could not load the reading. Check your internet connection. Your cards are still in place.'):(ko?'해석을 불러오는 중…':'Loading your reading…'))
+  if(reading.error)add(body,'button',ko?'다시 시도':'Retry').onclick=openReading
+  return
+ }
+ const groups=[
+  ['시간의 흐름','How events unfold',[4,1,6,9]],
+  ['방해와 결과','Obstacle and outcome',[2,9]],
+  ['속마음과 행동','Wishes and actions',[3,5]],
+  ['두 시선','Two perspectives',[7,8]],
+  ['전체 분위기','Overall atmosphere',[10]]
+ ]
+ for(const [k,e,positions] of groups){
+  add(body,'h3',ko?k:e)
+  for(const pos of positions){
+   const {id,ko:kr,en}=reading.data[pos-1]
+   if(pos===9&&body.querySelector('[data-position="9"]')){
+    add(body,'p',ko?'이 방해가 6번 과정에서 이어지고 9번 결과에도 남는지 살펴보세요.':'Consider whether this obstacle persists through position 6 and into the outcome at 9.')
+    add(body,'button',ko?'9번 결과 다시 보기':'Revisit outcome 9').onclick=()=>body.querySelector('[data-position="9"]').scrollIntoView({block:'center'})
+    continue
+   }
+   const entry=add(body,'article')
+   entry.dataset.position=pos
+   const img=add(entry,'img')
+   img.alt='';img.src=deck[id][1]
+   const copy=add(entry,'div')
+   add(copy,'small',pos+' · '+captions[readingLanguage][pos-1])
+   add(copy,'h4',readName(id,ko))
+   add(copy,'p',ko?kr+(/[.!?]$/.test(kr)?'':'.'):en)
+  }
+ }
+ add(body,'p',ko?'마지막 카드의 분위기를 나머지 아홉 장에 비춰 보세요. 어느 대목에서 가장 강하게 느껴지나요?':'Read the last card across the other nine. Where do you feel its influence most strongly?')
+ add(body,'button',ko?'카드로 돌아가기':'Back to the spread').onclick=()=>dialog.close()
+}
+
 function show(next){
  mode=next
  for(const id of ['home','pick','board'])$(id).hidden=id!==mode
  if(mode==='pick'){$('fan').hidden=picked.length===10;fan();motion($('fan'),[{scale:'.15 1',opacity:0},{scale:'1',opacity:1}],420)}
  if(mode==='board')board()
  hint()
+ scheduleReading()
 }
 $('pile').onclick=$('select').onclick=()=>show(mode==='pick'&&!picked.length?'home':'pick')
 $('spread').onclick=()=>show(mode==='board'?'pick':'board')
