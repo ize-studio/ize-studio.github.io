@@ -159,7 +159,7 @@
     
     
       
-      <a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a>
+      <a href="/projects/zerowriter/"><span>Zerowriter Firmware</span><small>14 parts</small></a>
     
   
 
@@ -304,7 +304,7 @@
     
     
       
-      <a href="/projects/zerowriter/"><span>ZeroWriter</span><small>14 parts</small></a>
+      <a href="/projects/zerowriter/"><span>Zerowriter Firmware</span><small>14 parts</small></a>
     
   
 
@@ -369,60 +369,11 @@
 </script>
 
     <main class="site-main" id="content">
-      <script>
-(() => {
-  const here = 'en';
-  const supported = ['ko','en','ja'];
-  const url = new URL(location.href);
-  const choice = url.searchParams.get('lang');
-  const device = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase().split(/[-_]/)[0];
-  const automatic = supported.includes(device) ? device : 'en';
-  let selected = supported.includes(choice) ? choice : null;
-  try {
-    if (choice === 'auto') sessionStorage.removeItem('tarotLocale');
-    else if (selected) sessionStorage.setItem('tarotLocale',selected);
-    else selected = sessionStorage.getItem('tarotLocale');
-  } catch {}
-  const lang = supported.includes(selected) ? selected : automatic;
-  const localPath = location.pathname.replace(/^\/(ko|ja)\//,'/');
-  if (lang !== here) {
-    url.pathname = (lang === 'en' ? '' : '/' + lang) + localPath;
-    location.replace(url.href);
-    return;
-  }
-  document.querySelectorAll('a.language-switch').forEach(link => {
-    const to = new URL(link.href);
-    to.searchParams.set('lang',link.hreflang);
-    link.href=to.href;
-  });
-  addEventListener('DOMContentLoaded', () => {
-    const chooser = document.getElementById('tarot-language');
-    chooser.value = selected || 'auto';
-    chooser.onchange = () => {
-      url.searchParams.set('lang',chooser.value);
-      location.assign(url.href);
-    };
-    if (selected) document.querySelectorAll('.tarot a[href*="/projects/tarot-spread/"]').forEach(link => {
-      const to = new URL(link.href);
-      to.searchParams.set('lang',lang);
-      link.href = to.href;
-    });
-  });
-})();
-</script>
-<style>
-.tarot .t-language {display:flex;justify-content:flex-end;margin-bottom:1.25rem}
-.t-language select{font:inherit;font-size:.94rem;background:transparent;color:var(--ink);border:1px solid var(--rule-dark);padding:.35rem .6rem}
-</style>
-<article class="tarot">
-<div class="t-language"><select id="tarot-language" aria-label="Tarot language">
-<option value="auto">System language</option>
-<option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option>
-</select></div>
-<div class="t-nav"><a href="/projects/tarot-spread/">← Cards and spread guide</a><a class="t-btn" href="/assets/tarot/RupL-Tarot.html?lang=en" target="_blank" rel="noopener">Open full size ↗</a></div>
+      <article class="tarot">
+<div class="t-nav"><a href="/projects/tarot-spread/">← Cards and spread guide</a><a class="t-btn" href="/assets/tarot/RupL-Tarot.html" target="_blank" rel="noopener">Open full size ↗</a></div>
 <h1><a href="https://ize-studio.github.io/projects/tarot-spread/">Rup.L</a>'s Tarot</h1>
-<p>The deck shuffles on opening. In <b>Selection</b>, all 78 cards fit in a single row. Slide your finger over the cards and release to select one. Choose ten cards, then press <b>Spread</b>. Tap a card to enlarge it. <b>Shuffle</b> starts over.</p>
-<iframe title="Rup.L's Tarot interactive spread" src="/assets/tarot/RupL-Tarot.html?lang=en"></iframe>
+<p>Choose the card language in the upper left of the app. The deck shuffles on opening. In <b>Selection</b>, all 78 cards fit in a single row. Slide your finger over the cards and release to select one. Choose ten cards, then press <b>Spread</b>. Tap a card to enlarge it. <b>Shuffle</b> starts over.</p>
+<iframe title="Rup.L's Tarot interactive spread" src="/assets/tarot/RupL-Tarot.html"></iframe>
 <section class="t-license"><h2>Terms of use · Free for personal use</h2><p>The app and reimagined card illustrations are free for personal use. Commercial use and redistribution each require prior permission from <a href="https://ize-studio.github.io/projects/tarot-spread/">Rup.L</a>. Do not alter or remove creator credits such as “by <a href="https://ize-studio.github.io/projects/tarot-spread/">Rup.L</a>”, these terms, or any links, including their text and destinations. These terms do not apply to the public-domain originals.</p></section>
 <h2>Downloads</h2>
 <p>The HTML file contains the entire deck. Save it and open it in a browser to play offline. For individual WebP images, download the ZIP.</p>

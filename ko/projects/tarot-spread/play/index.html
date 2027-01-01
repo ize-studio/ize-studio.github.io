@@ -151,7 +151,7 @@
     
     
       
-      <a href="/ko/projects/zerowriter/"><span>제로라이터</span><small>14편</small></a>
+      <a href="/ko/projects/zerowriter/"><span>Zerowriter Firmware</span><small>14편</small></a>
     
   
 
@@ -288,7 +288,7 @@
     
     
       
-      <a href="/ko/projects/zerowriter/"><span>제로라이터</span><small>14편</small></a>
+      <a href="/ko/projects/zerowriter/"><span>Zerowriter Firmware</span><small>14편</small></a>
     
   
 
@@ -353,60 +353,11 @@
 </script>
 
     <main class="site-main" id="content">
-      <script>
-(() => {
-  const here = 'ko';
-  const supported = ['ko','en','ja'];
-  const url = new URL(location.href);
-  const choice = url.searchParams.get('lang');
-  const device = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase().split(/[-_]/)[0];
-  const automatic = supported.includes(device) ? device : 'en';
-  let selected = supported.includes(choice) ? choice : null;
-  try {
-    if (choice === 'auto') sessionStorage.removeItem('tarotLocale');
-    else if (selected) sessionStorage.setItem('tarotLocale',selected);
-    else selected = sessionStorage.getItem('tarotLocale');
-  } catch {}
-  const lang = supported.includes(selected) ? selected : automatic;
-  const localPath = location.pathname.replace(/^\/(ko|ja)\//,'/');
-  if (lang !== here) {
-    url.pathname = (lang === 'en' ? '' : '/' + lang) + localPath;
-    location.replace(url.href);
-    return;
-  }
-  document.querySelectorAll('a.language-switch').forEach(link => {
-    const to = new URL(link.href);
-    to.searchParams.set('lang',link.hreflang);
-    link.href=to.href;
-  });
-  addEventListener('DOMContentLoaded', () => {
-    const chooser = document.getElementById('tarot-language');
-    chooser.value = selected || 'auto';
-    chooser.onchange = () => {
-      url.searchParams.set('lang',chooser.value);
-      location.assign(url.href);
-    };
-    if (selected) document.querySelectorAll('.tarot a[href*="/projects/tarot-spread/"]').forEach(link => {
-      const to = new URL(link.href);
-      to.searchParams.set('lang',lang);
-      link.href = to.href;
-    });
-  });
-})();
-</script>
-<style>
-.tarot .t-language {display:flex;justify-content:flex-end;margin-bottom:1.25rem}
-.t-language select{font:inherit;font-size:.94rem;background:transparent;color:var(--ink);border:1px solid var(--rule-dark);padding:.35rem .6rem}
-</style>
-<article class="tarot">
-<div class="t-language"><select id="tarot-language" aria-label="타로 언어">
-<option value="auto">시스템 언어</option>
-<option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option>
-</select></div>
-<div class="t-nav"><a href="/ko/projects/tarot-spread/">← 그림과 스프레드 설명</a><a class="t-btn" href="/assets/tarot/RupL-Tarot.html?lang=ko" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a></div>
+      <article class="tarot">
+<div class="t-nav"><a href="/ko/projects/tarot-spread/">← 그림과 스프레드 설명</a><a class="t-btn" href="/assets/tarot/RupL-Tarot.html?site=ko" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a></div>
 <h1><a href="https://ize-studio.github.io/ko/projects/tarot-spread/">Rup.L</a>'s Tarot</h1>
-<p>처음 열면 카드가 자동으로 섞입니다. <b>카드 선택</b>을 누르면 78장이 한 줄로 펼쳐집니다. 원하는 카드에서 손을 떼어 열 장을 고른 뒤 <b>펼치기</b>를 누르세요. 카드를 누르면 크게 볼 수 있습니다. <b>섞기</b>를 누르면 처음부터 다시 시작합니다.</p>
-<iframe title="Rup.L's Tarot 카드 펼치기" src="/assets/tarot/RupL-Tarot.html?lang=ko"></iframe>
+<p>앱 왼쪽 위에서 카드 언어를 바꿀 수 있습니다. 처음 열면 카드가 자동으로 섞입니다. <b>카드 선택</b>을 누르면 78장이 한 줄로 펼쳐집니다. 원하는 카드에서 손을 떼어 열 장을 고른 뒤 <b>펼치기</b>를 누르세요. 카드를 누르면 크게 볼 수 있습니다. <b>섞기</b>를 누르면 처음부터 다시 시작합니다.</p>
+<iframe title="Rup.L's Tarot 카드 펼치기" src="/assets/tarot/RupL-Tarot.html?site=ko"></iframe>
 <section class="t-license"><h2>이용 조건 · 개인 사용 무료</h2><p>앱과 재구성한 카드 그림은 개인 용도로 무료로 이용할 수 있습니다. 상업적 이용과 재배포에는 각각 루펠(<a href="https://ize-studio.github.io/ko/projects/tarot-spread/">Rup.L</a>)의 사전 허가가 필요합니다. ‘by <a href="https://ize-studio.github.io/ko/projects/tarot-spread/">Rup.L</a>’ 등 제작자 표기, 이용 조건 문구 및 링크(표시 문구와 연결 주소 포함)를 변경하거나 삭제할 수 없습니다. 이 조건은 퍼블릭 도메인 원화에는 적용되지 않습니다.</p></section>
 <h2>다운로드</h2>
 <p>HTML 파일 하나에 그림이 모두 들어 있습니다. 저장한 파일을 브라우저로 열면 인터넷 연결 없이 사용할 수 있습니다. 그림만 따로 보려면 ZIP 파일을 받으세요.</p>
