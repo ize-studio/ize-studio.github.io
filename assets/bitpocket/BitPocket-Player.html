@@ -13,13 +13,81 @@ footer button,.transport button,#tracks button,.pitches button,.transport #play{
 @media(max-width:335px){main{padding:8px}footer,.transport,#tracks{gap:3px}.pitches button,#tracks button,.transport button,.transport #play,footer button{font-size:12px;padding:0 3px}.lcd{font-size:11px}}
 header b{white-space:nowrap}header .credit{font:italic 15px Georgia,serif;letter-spacing:0;margin-left:7px;color:#49464b}
 @media(max-width:430px){header>span{display:none}header b{font-size:21px}header small{font-size:10px;letter-spacing:0}header .credit{font-size:14px}}
+
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{display:block;min-height:0}
+main{
+ --g:clamp(5px,1vmin,12px);
+ --fs:clamp(11px,3.1vmin,17px);
+ display:grid;width:100%;height:100vh;height:100dvh;min-height:0;
+ padding:clamp(7px,1.75vmin,22px);gap:var(--g);border:0;border-radius:0;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows: .76fr 2.3fr 1fr 1.08fr 1fr .5fr 1.95fr 1fr 5.2fr 1fr .55fr .65fr;
+ grid-template-areas:'brand' 'lcd' 'transport' 'ctrl' 'tracks' 'label' 'steps' 'tone' 'pads' 'files' 'hint' 'help'
+}
+main>*{min-width:0;min-height:0}
+main header{grid-area:brand;margin:0;gap:4px}
+header b{font-size:clamp(18px,5.5vmin,31px)}
+header .credit{font-size:clamp(13px,3.6vmin,20px);margin-left:2px}
+header nav{display:flex;gap:1em;white-space:nowrap;font-size:var(--fs);font-weight:bold}
+header a{color:#34343d;text-underline-offset:3px}
+header:has(nav) small{display:none}
+.lcd{grid-area:lcd;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-width:clamp(3px,.9vmin,7px);padding:2px 2%;font-size:var(--fs)}
+.lcd canvas{min-height:0;height:100%}
+.transport{grid-area:transport}.ctrl{grid-area:ctrl}#tracks{grid-area:tracks}
+main>label{grid-area:label;align-self:center;letter-spacing:0}
+#steps{grid-area:steps;grid-template-rows:repeat(2,minmax(0,1fr))}
+.pitches{grid-area:tone}#pads{grid-area:pads;grid-template-rows:repeat(4,minmax(0,1fr))}
+footer{grid-area:files}
+#hint{grid-area:hint;align-self:center;min-height:0;margin:0;line-height:1.1;font-size:var(--fs)}
+details{grid-area:help;align-self:center;text-align:center}
+main :is(.row,.grid,footer){margin:0;gap:var(--g);align-items:stretch}
+main :is(#pads,#steps){grid-auto-flow:row}
+main #pads{gap:calc(var(--g) + 2px)}
+main :is(.row,footer,.grid) :is(button,select),main #steps button,main #pads button,main .transport #play,main footer #slot,main .pitches #tone{
+ min-height:0;height:auto;padding:0 2px;font-size:var(--fs);border-radius:clamp(5px,1vmin,12px)}
+main footer #slot{flex:0 1 24%;min-width:0;text-align:center}
+main .pitches #oct{align-self:center}
+main #pads button{font-size:clamp(15px,4vmin,32px);padding-top:5px}
+main #pads small{font-size:clamp(8px,1.4vmin,13px);top:3px;left:4px}
+main label,main .row span,summary{font-size:var(--fs);letter-spacing:0}
+.ctrl label{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-items:center;gap:0 3px}
+.ctrl input{grid-column:1/-1;min-height:0;height:100%;margin:0}
+summary{margin:0;line-height:1.2;font-weight:bold}
+details[open]{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;background:#e7e4db;padding:4vmin;text-align:left;font-size:clamp(12px,2.6vmin,20px);line-height:1.55}
+details[open] summary{margin:0 0 1em;font-size:1.16em}
+details[open] summary:after{content:'×';float:right;font-size:1.35em}
+details[open] .row{margin-top:1em;height:clamp(32px,9vmin,55px)}
+@media(min-aspect-ratio:1/1) and (min-width:540px),(min-aspect-ratio:6/5) and (max-height:480px){
+ main{
+ --fs:clamp(10px,min(1.76vw,3.35vh),18px);
+ grid-template-columns:1fr 1fr;column-gap:calc(2 * var(--g));
+ grid-template-rows:.94fr 1.85fr 1fr 1.1fr 1fr .53fr 2.1fr 1fr;
+ grid-template-areas:'brand tone' 'lcd pads' 'transport pads' 'ctrl pads' 'tracks pads' 'label pads' 'steps pads' 'files help'}
+ #hint{grid-area:help;align-self:start;font-size:.92em;line-height:1}
+ details:not([open]){align-self:end}
+ header b{font-size:clamp(16px,min(3.5vw,5vh),30px)}
+ header .credit{font-size:clamp(11px,3.3vh,18px)}
+ main #pads button{font-size:clamp(15px,4vmin,34px)}
+ main header small{display:none}
+}
+@media(max-height:500px){main{--g:5px;padding:6px}main #hint{font-size:10px}main .lcd{border-width:3px;padding:0 5px}main .ctrl input{height:14px}main .ctrl label{line-height:1}main .row,main footer{gap:3px}}
+@media(max-width:360px){header small{display:none}main #hint{font-size:10px}main .row,main footer{gap:3px}main #pads small{top:1px}}
+
+main #tracks button{min-height:0;font-size:var(--fs);padding:0 2px}
+details[open]{grid-area:auto}
+@media(max-height:420px) and (orientation:landscape){main .lcd{font-size:10px}main #hint{font-size:9px}main #steps button{font-size:10px}}
+@media(max-width:540px) and (max-height:540px){main{--fs:10px;--g:4px;padding:4px}main .lcd{font-size:9px}main #hint{font-size:9px}main #pads small{display:none}main #pads button{padding:0}}
+@media(max-height:540px) and (max-width:540px){header b{font-size:15px}header .credit{font-size:11px}}
+@media(orientation:landscape) and (min-width:540px){main #hint{font-size:clamp(9px,2.4vh,15px)}}
+
 </style>
 <main><header><b>BIT<i>POCKET</i> <span class="credit">by Rup.L</span></b><small>CHIP SYNTH / 01</small><span>▰ ▰ ▰</span></header>
 <div class="lcd"><div style="display:flex;justify-content:space-between"><strong id="mode">READY</strong><strong id="info"></strong></div><canvas width="320" height="60"></canvas><div style="display:flex;justify-content:space-between"><span id="sound"></span><span id="count">STEP -- / 16</span></div></div>
 <div class="row transport"><button id="play">▶ 재생</button><button id="rec">● 녹음</button><button id="undo">↶ 취소</button><button id="clear">트랙 삭제</button></div>
 <div class="row ctrl"><label>템포 <span id="speed"></span><input aria-label="템포" type="range" id="tempo" min="50" max="200"></label><label>음량<input aria-label="음량" id="vol" type="range" value="55"></label><label>음 길이<input aria-label="릴리스" type="range" id="tail" value="36"></label></div>
 <div id="tracks" class="row"></div>
-<label>STEP / 16　 박자를 누른 뒤 아래 패드로 입력</label><div id="steps" class="grid"></div>
+<label>STEP / 16　 박자를 누른 뒤 패드로 입력</label><div id="steps" class="grid"></div>
 <div class="row pitches"><button id="down">− 옥타브</button><select style="flex:1.6" id="tone" aria-label="악기"></select><span id="oct" style="flex:.62;font-size:11px"></span><button id="up">+ 옥타브</button></div>
 <div id="pads" class="grid"></div>
 <footer><select id="slot" aria-label="저장 슬롯"><option value="A">Slot - A</option><option value="B">Slot - B</option><option value="C">Slot - C</option><option value="D">Slot - D</option></select><button id="save">저장</button><button id="load">불러오기</button><button id="wav">WAV ↓</button></footer>
@@ -27,9 +95,9 @@ header b{white-space:nowrap}header .credit{font:italic 15px Georgia,serif;letter
 <details><summary>연주 방법 · 파일 백업</summary>리드·베이스·아르페지오 트랙을 고른 뒤 패드 위의 악기 메뉴에서 음색을 바꾸세요. 모두 합성음입니다. 박자를 선택한 뒤 패드를 누르면 입력되고, 선택한 박자를 다시 누르면 지워집니다. 녹음을 켜면 재생 중 누른 음을 현재 박자에 기록합니다. 한 트랙은 박자당 한 음입니다. 컴퓨터에서는 1234 / QWER / ASDF / ZXCV 키를 쓰세요. 저장은 현재 브라우저에만 적용됩니다. WAV는 현재 패턴 4회 반복입니다.<div class="row"><button id="backup">패턴 내보내기</button><button id="restore">파일 열기</button></div><input type="file" hidden id="file" accept=".json"></details></main>
 <script>
 
-const language=(navigator.languages?.[0]||navigator.language||'en').toLowerCase().split(/[-_]/)[0];
+const language=(new URLSearchParams(location.search).get('lang')||navigator.languages?.[0]||navigator.language||'en').toLowerCase().split(/[-_]/)[0];
 const locale=['ko','ja'].includes(language)?language:'en';
-const dict={"en": {"▶ 재생": "▶ Play", "● 녹음": "● Rec", "↶ 취소": "↶ Undo", "트랙 삭제": "Clear track", "템포 ": "Tempo ", "템포": "Tempo", "음량": "Volume", "음 길이": "Length", "릴리스": "Release", "STEP / 16　 박자를 누른 뒤 아래 패드로 입력": "STEP / 16　 Pick a step, then tap a pad", "− 옥타브": "− Octave", "악기": "Instrument", "+ 옥타브": "+ Octave", "저장 슬롯": "Save slot", "저장": "Save", "불러오기": "Load", "▶ 재생으로 예시를 듣거나 패드를 눌러보세요.": "Press Play to hear the demo or tap a pad.", "연주 방법 · 파일 백업": "How to play · Backup", "리드·베이스·아르페지오 트랙을 고른 뒤 패드 위의 악기 메뉴에서 음색을 바꾸세요. 모두 합성음입니다. 박자를 선택한 뒤 패드를 누르면 입력되고, 선택한 박자를 다시 누르면 지워집니다. 녹음을 켜면 재생 중 누른 음을 현재 박자에 기록합니다. 한 트랙은 박자당 한 음입니다. 컴퓨터에서는 1234 / QWER / ASDF / ZXCV 키를 쓰세요. 저장은 현재 브라우저에만 적용됩니다. WAV는 현재 패턴 4회 반복입니다.": "Choose Lead, Bass or Arp and select a synthesized sound above the pads. Pick a step and tap a pad to enter a note. Tap the selected step again to erase it. Rec writes one note per track per step during playback. Keyboard: 1234 / QWER / ASDF / ZXCV. Slots are local to this browser. WAV repeats the pattern four times.", "패턴 내보내기": "Export pattern", "파일 열기": "Open file", "리드": "Lead", "베이스": "Bass", "아르페지오": "Arp", "드럼": "Drums", "킥": "Kick", "스네어": "Snare", "햇": "Hat", "오픈햇": "Open", "탐 1": "Tom 1", "탐 2": "Tom 2", "클랩": "Clap", "림": "Rim", "삑": "Beep", "퐁": "Pop", "틱": "Tick", "칩": "Chip", "레이저": "Laser", "점프": "Jump", "붐": "Boom", "노이즈": "Noise", "■ 정지": "■ Stop", "칩 · 사각파": "Chip · Square", "칩 · 삼각파": "Chip · Triangle", "칩 · 톱니파": "Chip · Saw", "피아노": "Piano", "기타": "Guitar", "바이올린": "Violin", "플루트": "Flute", "색소폰": "Sax", "오르골": "Music box", "드럼 키트": "Drum kit", "연주하는 음이 현재 박자에 기록됩니다.": "Recording notes to the current step.", "녹음 종료": "Recording off", "트랙을 비웠습니다. ↶ 취소로 복구할 수 있어요.": "Track cleared. Tap Undo to restore.", "취소했습니다.": "Undone.", " 슬롯에 저장했습니다.": " · Saved", "저장 제한 · 아래 파일 백업을 이용하세요.": "Storage unavailable. Use file backup below.", "패턴을 불러왔습니다.": "Pattern loaded.", "저장된 패턴이 없습니다.": "No saved pattern.", "패턴 파일을 확인하세요.": "Check the pattern file.", "WAV 파일 · 4회 반복": "WAV · 4 repeats", "Chrome에서 다시 시도해 주세요.": "Try again in Chrome."}, "ja": {"▶ 재생": "▶ 再生", "● 녹음": "● 録音", "↶ 취소": "↶ 戻す", "트랙 삭제": "トラック消去", "템포 ": "テンポ ", "템포": "テンポ", "음량": "音量", "음 길이": "音の長さ", "릴리스": "リリース", "STEP / 16　 박자를 누른 뒤 아래 패드로 입력": "STEP / 16　拍を選んでパッドで入力", "− 옥타브": "− オクターブ", "악기": "楽器", "+ 옥타브": "+ オクターブ", "저장 슬롯": "保存先", "저장": "保存", "불러오기": "読込", "▶ 재생으로 예시를 듣거나 패드를 눌러보세요.": "再生でデモを聴くか、パッドを押してください。", "연주 방법 · 파일 백업": "演奏方法・バックアップ", "리드·베이스·아르페지오 트랙을 고른 뒤 패드 위의 악기 메뉴에서 음색을 바꾸세요. 모두 합성음입니다. 박자를 선택한 뒤 패드를 누르면 입력되고, 선택한 박자를 다시 누르면 지워집니다. 녹음을 켜면 재생 중 누른 음을 현재 박자에 기록합니다. 한 트랙은 박자당 한 음입니다. 컴퓨터에서는 1234 / QWER / ASDF / ZXCV 키를 쓰세요. 저장은 현재 브라우저에만 적용됩니다. WAV는 현재 패턴 4회 반복입니다.": "リード、ベース、アルペジオを選び、パッドの上で音色を変更します。音はすべて合成音です。拍を選んでパッドを押すと入力、同じ拍をもう一度押すと消去します。録音中は各トラックの各拍に1音ずつ記録します。キーボードは 1234 / QWER / ASDF / ZXCV。保存先はこのブラウザ内です。WAVは4回繰り返します。", "패턴 내보내기": "書き出し", "파일 열기": "ファイルを開く", "리드": "リード", "베이스": "ベース", "아르페지오": "アルペジオ", "드럼": "ドラム", "킥": "キック", "스네어": "スネア", "햇": "ハット", "오픈햇": "開ハット", "탐 1": "タム1", "탐 2": "タム2", "클랩": "クラップ", "림": "リム", "삑": "ピッ", "퐁": "ポン", "틱": "チク", "칩": "チップ", "레이저": "レーザー", "점프": "ジャンプ", "붐": "ブーム", "노이즈": "ノイズ", "■ 정지": "■ 停止", "칩 · 사각파": "矩形波", "칩 · 삼각파": "三角波", "칩 · 톱니파": "のこぎり波", "피아노": "ピアノ", "기타": "ギター", "바이올린": "バイオリン", "플루트": "フルート", "색소폰": "サックス", "오르골": "オルゴール", "드럼 키트": "ドラムキット", "연주하는 음이 현재 박자에 기록됩니다.": "現在の拍に録音しています。", "녹음 종료": "録音終了", "트랙을 비웠습니다. ↶ 취소로 복구할 수 있어요.": "消去しました。戻すボタンで復元できます。", "취소했습니다.": "元に戻しました。", " 슬롯에 저장했습니다.": " に保存しました。", "저장 제한 · 아래 파일 백업을 이용하세요.": "保存できません。ファイルで保存してください。", "패턴을 불러왔습니다.": "読み込みました。", "저장된 패턴이 없습니다.": "保存データがありません。", "패턴 파일을 확인하세요.": "ファイルを確認してください。", "WAV 파일 · 4회 반복": "WAV・4回繰り返し", "Chrome에서 다시 시도해 주세요.": "Chromeで再試行してください。"}};
+const dict={"en": {"▶ 재생": "▶ Play", "● 녹음": "● Rec", "↶ 취소": "↶ Undo", "트랙 삭제": "Clear track", "템포 ": "Tempo ", "템포": "Tempo", "음량": "Volume", "음 길이": "Length", "릴리스": "Release", "STEP / 16　 박자를 누른 뒤 패드로 입력": "STEP / 16　 Pick a step, then tap a pad", "− 옥타브": "− Octave", "악기": "Instrument", "+ 옥타브": "+ Octave", "저장 슬롯": "Save slot", "저장": "Save", "불러오기": "Load", "▶ 재생으로 예시를 듣거나 패드를 눌러보세요.": "Press Play to hear the demo or tap a pad.", "연주 방법 · 파일 백업": "How to play · Backup", "리드·베이스·아르페지오 트랙을 고른 뒤 패드 위의 악기 메뉴에서 음색을 바꾸세요. 모두 합성음입니다. 박자를 선택한 뒤 패드를 누르면 입력되고, 선택한 박자를 다시 누르면 지워집니다. 녹음을 켜면 재생 중 누른 음을 현재 박자에 기록합니다. 한 트랙은 박자당 한 음입니다. 컴퓨터에서는 1234 / QWER / ASDF / ZXCV 키를 쓰세요. 저장은 현재 브라우저에만 적용됩니다. WAV는 현재 패턴 4회 반복입니다.": "Choose Lead, Bass or Arp and select a synthesized sound above the pads. Pick a step and tap a pad to enter a note. Tap the selected step again to erase it. Rec writes one note per track per step during playback. Keyboard: 1234 / QWER / ASDF / ZXCV. Slots are local to this browser. WAV repeats the pattern four times.", "패턴 내보내기": "Export pattern", "파일 열기": "Open file", "리드": "Lead", "베이스": "Bass", "아르페지오": "Arp", "드럼": "Drums", "킥": "Kick", "스네어": "Snare", "햇": "Hat", "오픈햇": "Open", "탐 1": "Tom 1", "탐 2": "Tom 2", "클랩": "Clap", "림": "Rim", "삑": "Beep", "퐁": "Pop", "틱": "Tick", "칩": "Chip", "레이저": "Laser", "점프": "Jump", "붐": "Boom", "노이즈": "Noise", "■ 정지": "■ Stop", "칩 · 사각파": "Chip · Square", "칩 · 삼각파": "Chip · Triangle", "칩 · 톱니파": "Chip · Saw", "피아노": "Piano", "기타": "Guitar", "바이올린": "Violin", "플루트": "Flute", "색소폰": "Sax", "오르골": "Music box", "드럼 키트": "Drum kit", "연주하는 음이 현재 박자에 기록됩니다.": "Recording notes to the current step.", "녹음 종료": "Recording off", "트랙을 비웠습니다. ↶ 취소로 복구할 수 있어요.": "Track cleared. Tap Undo to restore.", "취소했습니다.": "Undone.", " 슬롯에 저장했습니다.": " · Saved", "저장 제한 · 아래 파일 백업을 이용하세요.": "Storage unavailable. Use file backup below.", "패턴을 불러왔습니다.": "Pattern loaded.", "저장된 패턴이 없습니다.": "No saved pattern.", "패턴 파일을 확인하세요.": "Check the pattern file.", "WAV 파일 · 4회 반복": "WAV · 4 repeats", "Chrome에서 다시 시도해 주세요.": "Try again in Chrome."}, "ja": {"▶ 재생": "▶ 再生", "● 녹음": "● 録音", "↶ 취소": "↶ 戻す", "트랙 삭제": "トラック消去", "템포 ": "テンポ ", "템포": "テンポ", "음량": "音量", "음 길이": "音の長さ", "릴리스": "リリース", "STEP / 16　 박자를 누른 뒤 패드로 입력": "STEP / 16　拍を選んでパッドで入力", "− 옥타브": "− オクターブ", "악기": "楽器", "+ 옥타브": "+ オクターブ", "저장 슬롯": "保存先", "저장": "保存", "불러오기": "読込", "▶ 재생으로 예시를 듣거나 패드를 눌러보세요.": "再生でデモを聴くか、パッドを押してください。", "연주 방법 · 파일 백업": "演奏方法・バックアップ", "리드·베이스·아르페지오 트랙을 고른 뒤 패드 위의 악기 메뉴에서 음색을 바꾸세요. 모두 합성음입니다. 박자를 선택한 뒤 패드를 누르면 입력되고, 선택한 박자를 다시 누르면 지워집니다. 녹음을 켜면 재생 중 누른 음을 현재 박자에 기록합니다. 한 트랙은 박자당 한 음입니다. 컴퓨터에서는 1234 / QWER / ASDF / ZXCV 키를 쓰세요. 저장은 현재 브라우저에만 적용됩니다. WAV는 현재 패턴 4회 반복입니다.": "リード、ベース、アルペジオを選び、パッドの上で音色を変更します。音はすべて合成音です。拍を選んでパッドを押すと入力、同じ拍をもう一度押すと消去します。録音中は各トラックの各拍に1音ずつ記録します。キーボードは 1234 / QWER / ASDF / ZXCV。保存先はこのブラウザ内です。WAVは4回繰り返します。", "패턴 내보내기": "書き出し", "파일 열기": "ファイルを開く", "리드": "リード", "베이스": "ベース", "아르페지오": "アルペジオ", "드럼": "ドラム", "킥": "キック", "스네어": "スネア", "햇": "ハット", "오픈햇": "開ハット", "탐 1": "タム1", "탐 2": "タム2", "클랩": "クラップ", "림": "リム", "삑": "ピッ", "퐁": "ポン", "틱": "チク", "칩": "チップ", "레이저": "レーザー", "점프": "ジャンプ", "붐": "ブーム", "노이즈": "ノイズ", "■ 정지": "■ 停止", "칩 · 사각파": "矩形波", "칩 · 삼각파": "三角波", "칩 · 톱니파": "のこぎり波", "피아노": "ピアノ", "기타": "ギター", "바이올린": "バイオリン", "플루트": "フルート", "색소폰": "サックス", "오르골": "オルゴール", "드럼 키트": "ドラムキット", "연주하는 음이 현재 박자에 기록됩니다.": "現在の拍に録音しています。", "녹음 종료": "録音終了", "트랙을 비웠습니다. ↶ 취소로 복구할 수 있어요.": "消去しました。戻すボタンで復元できます。", "취소했습니다.": "元に戻しました。", " 슬롯에 저장했습니다.": " に保存しました。", "저장 제한 · 아래 파일 백업을 이용하세요.": "保存できません。ファイルで保存してください。", "패턴을 불러왔습니다.": "読み込みました。", "저장된 패턴이 없습니다.": "保存データがありません。", "패턴 파일을 확인하세요.": "ファイルを確認してください。", "WAV 파일 · 4회 반복": "WAV・4回繰り返し", "Chrome에서 다시 시도해 주세요.": "Chromeで再試行してください。"}};
 const T=s=>dict[locale]?.[s]??s;
 document.documentElement.lang=locale;
 if(locale!=='ko'){
