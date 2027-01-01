@@ -369,7 +369,56 @@
 </script>
 
     <main class="site-main" id="content">
-      <article class="tarot">
+      <script>
+(() => {
+  const here = 'en';
+  const supported = ['ko','en','ja'];
+  const url = new URL(location.href);
+  const choice = url.searchParams.get('lang');
+  const device = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase().split(/[-_]/)[0];
+  const automatic = supported.includes(device) ? device : 'en';
+  let selected = supported.includes(choice) ? choice : null;
+  try {
+    if (choice === 'auto') sessionStorage.removeItem('tarotLocale');
+    else if (selected) sessionStorage.setItem('tarotLocale',selected);
+    else selected = sessionStorage.getItem('tarotLocale');
+  } catch {}
+  const lang = supported.includes(selected) ? selected : automatic;
+  const localPath = location.pathname.replace(/^\/(ko|ja)\//,'/');
+  if (lang !== here) {
+    url.pathname = (lang === 'en' ? '' : '/' + lang) + localPath;
+    location.replace(url.href);
+    return;
+  }
+  document.querySelectorAll('a.language-switch').forEach(link => {
+    const to = new URL(link.href);
+    to.searchParams.set('lang',link.hreflang);
+    link.href=to.href;
+  });
+  addEventListener('DOMContentLoaded', () => {
+    const chooser = document.getElementById('tarot-language');
+    chooser.value = selected || 'auto';
+    chooser.onchange = () => {
+      url.searchParams.set('lang',chooser.value);
+      location.assign(url.href);
+    };
+    if (selected) document.querySelectorAll('.tarot a[href*="/projects/tarot-spread/"]').forEach(link => {
+      const to = new URL(link.href);
+      to.searchParams.set('lang',lang);
+      link.href = to.href;
+    });
+  });
+})();
+</script>
+<style>
+.tarot .t-language {display:flex;justify-content:flex-end;margin-bottom:1.25rem}
+.t-language select{font:inherit;font-size:.94rem;background:transparent;color:var(--ink);border:1px solid var(--rule-dark);padding:.35rem .6rem}
+</style>
+<article class="tarot">
+<div class="t-language"><select id="tarot-language" aria-label="Tarot language">
+<option value="auto">System language</option>
+<option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option>
+</select></div>
 <div class="t-nav"><a href="/projects/">← Projects</a><a class="t-btn" href="/projects/tarot-spread/play/">Open the spread →</a></div>
 <h1>Tarot Spread</h1>
 <p><a href="https://ize-studio.github.io/projects/tarot-spread/">Rup.L</a>'s Tarot is a table for one question and ten cards drawn from a deck of 78. Start with one detail that catches your eye. Under the Star, water pours from a pitcher. Under the Moon, it marks the beginning of a dark path.</p>
