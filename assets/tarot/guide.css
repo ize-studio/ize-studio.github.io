@@ -1,0 +1,21 @@
+.tarot {max-width:1020px;margin:auto;word-break:keep-all;overflow-wrap:anywhere}
+.tarot h1,.tarot h2,.tarot p,.tarot figure {margin:0}
+.tarot h1 {font-size:clamp(2.4rem,7vw,5.5rem);line-height:1.09;letter-spacing:-.045em;font-weight:400}
+.tarot h2 {font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.3;margin:2.6rem 0 1rem}
+.tarot p {max-width:44em;margin:.9rem 0}
+.tarot .t-nav,.tarot .t-files {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.tarot .t-nav {justify-content:space-between;margin-bottom:1.5rem}
+.tarot .t-btn {display:inline-block;background:#0a3536;color:#fff1ca;border:1px solid #0a3536;padding:.65rem 1.25rem;text-decoration:none;font-size:1rem}
+.tarot .t-btn:hover,.tarot .t-btn:focus-visible {background:var(--accent);color:white}
+.tarot .t-art {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.45rem,2vw,1.5rem);margin-top:2rem}
+.tarot .t-art img {width:100%;border-radius:4%;aspect-ratio: .625;object-fit:contain}
+.tarot figcaption {margin-top:.6rem;text-align:center;font-size:clamp(.85rem,2vw,1.1rem)}
+.tarot ol {display:grid;grid-template-columns:1fr 1fr;gap:0 2rem;padding:0;list-style:none;counter-reset:role;margin:1.7rem 0}
+.tarot li {border-top:1px solid var(--rule);padding:.9rem 0 .9rem 2.6rem;position:relative;font-size:1rem;counter-increment:role}
+.tarot li:before {content:counter(role,decimal-leading-zero);position:absolute;left:0;color:var(--accent);font-variant-numeric:tabular-nums}
+.tarot li b {display:block;font-size:1.1rem}
+.tarot .t-note {margin-top:2.5rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.94rem;color:var(--ink-soft)}
+.tarot iframe {display:block;width:100%;height:82vh;height:82svh;min-height:480px;border:0;background:#062526;margin:1rem 0}
+.tarot .t-files a {flex:auto;padding:1rem 0;border-block:1px solid var(--rule-dark);display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+@media(max-width:680px){.tarot ol{grid-template-columns:1fr}.tarot .t-files{display:grid;gap:0}.tarot .t-files a+a{border-top:0}.tarot .t-nav{gap:.6rem}.tarot .t-btn{padding:.5rem .8rem}.tarot iframe{width:100vw;margin-left:calc(50% - 50vw)}}
+@media(orientation:landscape) and (max-height:600px){.tarot iframe{min-height:0;height:96svh}}
