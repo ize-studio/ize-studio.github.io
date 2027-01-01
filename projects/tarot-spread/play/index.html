@@ -371,10 +371,20 @@
     <main class="site-main" id="content">
       <article class="tarot">
 <div class="t-nav"><a href="/projects/tarot-spread/">← Cards and spread guide</a><a class="t-btn" href="/assets/tarot/RupL-Tarot.html" target="_blank" rel="noopener">Open full size ↗</a></div>
-<h1>Rup.L's Tarot</h1>
+<h1><a href="https://ize-studio.github.io/projects/tarot-spread/">Rup.L</a>'s Tarot</h1>
 <p>The deck shuffles on opening. In <b>Selection</b>, all 78 cards fit in a single row. Slide your finger over the cards and release to select one. Choose ten cards, then press <b>Spread</b>. Tap a card to enlarge it. <b>Shuffle</b> starts over. The original app uses Korean for card names and prompts.</p>
 <iframe title="Rup.L's Tarot interactive spread" src="/assets/tarot/RupL-Tarot.html"></iframe>
-<section class="t-license"><h2>Terms of use</h2><p>The app and the reimagined card illustrations are free for personal use. Commercial use or redistribution requires prior permission from Rup.L. These terms do not apply to the public-domain originals.</p></section>
+<script>
+const tarotFrame=document.querySelector('.tarot iframe');
+function localizeCredits(){
+  const doc=tarotFrame.contentDocument;
+  if(!doc)return;
+  doc.querySelectorAll('h1 a, #signature').forEach(link=>link.href='https://ize-studio.github.io/projects/tarot-spread/');
+}
+tarotFrame.addEventListener('load',localizeCredits);
+localizeCredits();
+</script>
+<section class="t-license"><h2>Terms of use · Free for personal use</h2><p>The app and reimagined card illustrations are free for personal use. Commercial use and redistribution each require prior permission from <a href="https://ize-studio.github.io/projects/tarot-spread/">Rup.L</a>. Do not alter or remove creator credits such as “by <a href="https://ize-studio.github.io/projects/tarot-spread/">Rup.L</a>”, these terms, or any links, including their text and destinations. These terms do not apply to the public-domain originals.</p></section>
 <h2>Downloads</h2>
 <p>The HTML file contains the entire deck. Save it and open it in a browser to play offline. For individual WebP images, download the ZIP.</p>
 <div class="t-files"><a href="/assets/tarot/RupL-Tarot.html" download="RupL-Tarot.html">Offline app <small>HTML · 13.4 MB ↓</small></a><a href="/assets/tarot/RupL-Tarot-78.zip" download="RupL-Tarot-78.zip">78 card images <small>ZIP · 10.0 MB ↓</small></a></div>
