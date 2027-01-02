@@ -339,6 +339,13 @@ body{
 @media(max-height:650px){#deck button{font-size:clamp(10px,2.4vw,12px)}#deck b{font-size:14px}#paths button div{display:none}}
 @media(max-height:390px){#deck button{font-size:10px}#deck b{font-size:11px}}
 @media(max-width:360px){.bottom-actions button{padding:3px!important}#lastDraw{font-size:11px}}
+.topbar:before,.topbar:after,#spreadSection:after{content:none}
+#sessionScreen .bottom-actions{flex:none;width:100%;min-width:0}
+#sessionScreen .bottom-actions button{box-sizing:border-box;min-width:0;width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:540px) and (min-height:470px){
+ #sessionScreen .bottom-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #sessionScreen .bottom-actions button{min-height:clamp(34px,6dvh,46px)!important;font-size:14px!important}
+}
 </style>
 </head>
 <body>
@@ -396,7 +403,7 @@ body{
       <div id="interpretList" class="interpret-list"></div>
       <div class="result-head"><b>Full reading</b><span class="badge">Three paths compared</span></div>
       <div class="section whole" id="wholeText"></div>
-      <div class="bottom-actions"><button id="reviewBtn" class="secondary">Review spread</button><button id="saveImage" class="primary">Save image</button><button id="saveAll" class="secondary">Save all (ZIP)</button><button id="shareBtn" class="secondary">Share</button></div>
+      <div class="bottom-actions"><button id="reviewBtn" class="secondary">Review spread</button><button id="saveImage" class="primary">Save image</button><button id="saveAll" class="secondary">Save all (ZIP)</button><button id="sendReading" class="secondary">Share</button></div>
     </div>
   </section>
 </div>
@@ -615,7 +622,7 @@ function makeShareText(){
 $('#startBtn').onclick=()=>showScreen('mode');document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>chooseDraw(Number(b.dataset.mode)));$('#changeModeBtn').onclick=()=>showScreen('mode');
 $('#sheetClose').onclick=closeSheet;$('#sheetBackdrop').onclick=e=>{if(e.target===$('#sheetBackdrop'))closeSheet()};$('#manualSave').onclick=()=>setActiveNumber($('#manualInput').value);$('#manualInput').addEventListener('keydown',e=>{if(e.key==='Enter')setActiveNumber(e.target.value)});
 const ng=$('#numberGrid');for(let i=1;i<=64;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>setActiveNumber(i);ng.appendChild(b)}
-$('#reviewBtn').onclick=()=>$('#spreadSection').scrollIntoView({behavior:'smooth',block:'start'});$('#shareBtn').onclick=share;
+$('#reviewBtn').onclick=()=>$('#spreadSection').scrollIntoView({behavior:'smooth',block:'start'});$('#sendReading').onclick=share;
 showScreen('start');
 
 const note=$('#nextNote')
