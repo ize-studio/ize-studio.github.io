@@ -94,6 +94,32 @@ main.compare #chosen button:nth-child(4){margin-left:4vw}
 main.compare #chosen button{width:min(12vw,9vh)}
 nav button:disabled{opacity:.48;cursor:default}
 @media(max-height:480px){#types{margin-top:2px}#types button{padding:2px 10px}#options{gap:4px}#options input{padding:5px}#progress div{padding:3px;font-size:12px}#board.compare{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr)}.triplet{gap:6px}}
+#roll{display:none}
+@page{size:A4 portrait;margin:6mm}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:white!important;height:auto!important;overflow:visible!important}
+ main,dialog,dialog[open],dialog::backdrop{display:none!important}
+ #roll{display:block;position:relative;width:197mm;height:283mm;direction:ltr;color:#38200e;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #roll canvas{position:absolute;inset:0;width:100%;height:100%}
+ #folio{position:absolute;inset:18mm 13mm 16mm;font:10pt/1.38 Georgia,'Malgun Gothic',sans-serif;overflow-wrap:anywhere}
+ #folio h2{font:italic 21pt/1 Georgia;margin:0 0 2mm}
+ #folio .legend{font-size:10pt;color:#744214;letter-spacing:.07em;margin-bottom:3mm}
+ #layout{position:relative;height:104mm;margin:auto;width:100%}
+ #layout img{width:17mm;height:29mm;border-radius:1mm;position:absolute;transform:translate(-50%,-50%);box-shadow:0 .4mm 1mm #51270055}
+ #layout.dual{height:auto;display:grid;gap:4mm;margin:5mm auto}
+ #layout.dual div{display:flex;justify-content:center;gap:5mm}
+ #layout.dual img{position:static;transform:none;width:29mm;height:49mm}
+ #layout.dual img:last-child{outline:.55mm solid #955517;outline-offset:.7mm}
+ #layout.dual h3{font-size:12pt;margin:0 0 2mm}
+ #notes{border-top:.35mm solid #91582699;margin-top:3mm;padding-top:3mm;display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 6mm;text-align:left}
+ #notes article{display:flex;gap:2mm;align-items:flex-start;min-width:0}
+ #notes img{width:10mm;height:17mm;border-radius:.6mm}
+ #notes small{font-size:.9em;color:#804115}
+ #notes h4,#notes p{margin:0}
+ #notes h4{font-size:1em}
+ #layout.dual+#notes{grid-template-columns:1fr;gap:4mm;font-size:1.14em}
+ #layout.dual+#notes img{display:none}
+}
 </style></head>
 <body><main><div id="sky"></div>
 <header><select id="appLanguage" aria-label="App language"><option value="auto">System language</option><option value="ko">한국어</option><option value="en">English</option></select><h1><a href="https://ize-studio.github.io/ko/projects/tarot-spread/" target="_blank" rel="noopener">Rup.L</a>'s Tarot</h1><div id="types"><button id="crossType" aria-pressed="true"></button><button id="choiceType" aria-pressed="false"></button></div><button id="info" aria-label="사용법과 이용 조건" title="개인 사용 무료 · 이용 조건">?</button></header>
@@ -450,6 +476,92 @@ async function loadReading(current){
  }catch{current.error=true;controller.abort()}
  finally{clearTimeout(timeout);current.abort=null;if(reading===current&&$('result'))renderReading()}
 }
+function parchment(canvas){
+ const w=canvas.width=1400,h=canvas.height=2010,c=canvas.getContext('2d')
+ let seed=91
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ function wash(x,y,r,color){
+  const g=c.createRadialGradient(x,y,0,x,y,r)
+  g.addColorStop(0,color);g.addColorStop(1,'rgba(137,72,15,0)')
+  c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)
+ }
+ function band(x,y,width,height,vertical,colors){
+  const g=c.createLinearGradient(x,y,x+(vertical?0:width),y+(vertical?height:0))
+  colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col))
+  c.fillStyle=g;c.fillRect(x,y,width,height)
+ }
+ c.fillStyle='#f8ebc7';c.fillRect(26,62,w-52,h-124)
+ c.save();c.beginPath();c.rect(26,62,w-52,h-124);c.clip()
+ for(let i=0;i<145;i++)wash(rand()*w,rand()*h,60+rand()*350,'#c4863a16')
+ for(let k=0;k<2;k++){
+  band(26,0,110,h,false,['#824019a8','#b7792a42','#cd8c3500'])
+  for(let i=0;i<540;i++)wash(24+rand()*rand()*63,rand()*h,rand()*50,'#88440835')
+  for(let i=0;i<1700;i++)wash(28+rand()*rand()*120,rand()*h,rand()*4,'#75350e70')
+  band(26,72,w-52,75,true,['#4d210ac9','#ac681c35','#b5771a00'])
+  c.translate(w,h);c.rotate(Math.PI)
+ }
+ c.restore()
+ c.strokeStyle='#98591e7a';c.lineWidth=2;c.strokeRect(68,122,w-136,h-244)
+ for(let k=0;k<2;k++){
+  c.save();c.beginPath();c.roundRect(8,9,w-16,81,18);c.clip()
+  band(8,9,w-16,81,true,['#79401d','#cd9248','#f5daa1','#ffedbb','#eed29b','#b98240','#77401b'])
+  for(let i=0;i<400;i++)wash(rand()*w,rand()*100,rand()*20,'#9a4d1022')
+  c.restore()
+  for(const x of [21,w-21]){
+   c.beginPath();c.ellipse(x,49,12,38,0,0,7);c.fillStyle='#623216';c.fill();c.strokeStyle='#eac187';c.lineWidth=4;c.stroke()
+   c.beginPath();c.ellipse(x,50,6,24,0,0,5);c.stroke()
+  }
+  c.translate(w,h);c.rotate(Math.PI)
+ }
+ const pixels=c.getImageData(0,0,w,h),d=pixels.data
+ for(let i=0;i<d.length;i+=4){const n=rand()*13-6;d[i]+=n;d[i+1]+=n;d[i+2]+=n}
+ c.putImageData(pixels,0,0)
+}
+async function printSpread(){
+ const ko=readingLanguage==='ko'
+ $('roll')?.remove()
+ const roll=document.createElement('div')
+ roll.id='roll'
+ roll.innerHTML='<canvas></canvas><div id="folio"><h2>Rup.L’s Tarot</h2><div class="legend"></div><div id="layout"></div><div id="notes"></div></div>'
+ document.body.append(roll)
+ try{
+  parchment(roll.querySelector('canvas'))
+  const folio=$('folio'),layout=$('layout'),notes=$('notes')
+  folio.lang=readingLanguage
+  folio.querySelector('.legend').textContent=choice?(ko?'선택':'Choice'):(ko?'켈틱 크로스':'Celtic Cross')
+  function imageAt(i){
+   const img=new Image();img.src=deck[picked[i]][1];img.alt=readName(picked[i],ko);return img
+  }
+  if(choice){
+   layout.className='dual'
+   for(let i=0;i<2;i++){
+    const section=document.createElement('section'),title=document.createElement('h3'),row=document.createElement('div')
+    title.textContent=optionName(i)
+    for(let j=0;j<3;j++)row.append(imageAt(i*3+j))
+    section.append(title,row);layout.append(section)
+   }
+  }else{
+   const points=[[53,52],[80,52],[53,87],[12,52],[53,17],[111,52],[78,87],[78,17],[154,52],[154,17]]
+   points.forEach(([x,y],i)=>{
+    const img=imageAt(i);img.style.left=x+'mm';img.style.top=y+'mm'
+    if(i===1)img.style.transform+='translate(-50%,-50%) rotate(90deg)'
+    layout.append(img)
+   })
+  }
+  for(const entry of $('readingBody').querySelectorAll('article')){
+   const clone=entry.cloneNode(true)
+   if(choice){
+    const pos=entry.dataset.position
+    clone.querySelector('small').textContent=(pos==='3'?'A':'B')+' · '+pos+(ko?'번 결과':' · Outcome')
+   }
+   notes.append(clone)
+  }
+  await Promise.all([...roll.querySelectorAll('img')].map(img=>img.decode()))
+  window.addEventListener('afterprint',()=>roll.remove(),{once:true})
+  window.print()
+ }catch(error){roll.remove();throw error}
+}
+
 function renderReading(){
  const ko=readingLanguage==='ko',body=$('readingBody')
  body.replaceChildren()
@@ -481,6 +593,8 @@ function renderReading(){
   add(copy,'h4',readName(id,ko))
   add(copy,'p',ko?kr+(/[.!?]$/.test(kr)?'':'.'):en)
  }
+ const print=add(body,'button',ko?'프린트':'Print')
+ print.id='printSpread';print.style.marginRight='8px';print.onclick=printSpread
  add(body,'button',ko?'카드로 돌아가기':'Back to the spread').onclick=()=>dialog.close()
 }
 
