@@ -9,10 +9,22 @@
 nav{display:flex;align-items:center;gap:clamp(9px,3vw,26px);padding:0 10px;height:40px;max-width:1080px;width:100%;margin:auto}a{color:inherit;text-decoration:none}a:first-child{margin-right:auto}a:hover{text-decoration:underline}
 iframe{border:0;width:100%;height:100%;display:block;min-height:0;min-width:0}
 @media(max-height:480px){nav{height:30px;font-size:12px}}
-</style>
+#termsOpen,.credits button{font:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer}
+ .credits,.termsLinks{display:flex;align-items:center;justify-content:center;gap:14px;color:#efd497;font:14px/1.5 system-ui}
+ .credits{margin-top:14px;flex-wrap:wrap;gap:6px 14px}
+ .credits a,.termsLinks a,.credits button{color:inherit;text-decoration:underline;text-underline-offset:3px}
+ #usage{box-sizing:border-box;width:min(460px,94vw);max-height:94dvh;margin:auto;padding:clamp(14px,4vw,24px);border:1px solid #d2a451;border-radius:16px;color:#fff0cd;background:#101d27;font:15px/1.6 system-ui;box-shadow:0 12px 42px #0009}
+ #usage::backdrop{background:#030911d9}
+ #usage h2{margin:0;color:#ffda8c;font-size:20px}
+ #usage p{margin:12px 0 16px;word-break:keep-all;overflow-wrap:anywhere}
+ #usage footer{display:flex;justify-content:center;gap:10px;margin-top:20px}
+ #usage footer>*{font:600 15px system-ui;border:1px solid #c59750;border-radius:9px;color:#ffe4aa;background:#182731;padding:10px 16px;text-decoration:none;cursor:pointer}
+ #usage footer a{background:#f1c575;color:#2a1b06}
+ @media(max-height:420px){#usage{width:min(700px,96vw);padding:10px 14px;font-size:13px;line-height:1.35}#usage p,#usage footer{margin:6px 0}.credits{margin-top:6px;font-size:12px}}
+ </style>
 </head>
 <body>
-<nav><a href="/ko/projects/i-ching/">← <span>주역</span></a><a href="/projects/i-ching/play/">English</a><a href="/assets/i-ching/I-Ching-ko.html" download="RupL-I-Ching-ko.html">다운로드 ↓</a><a href="/assets/i-ching/I-Ching-ko.html" target="_blank" rel="noopener">새 창 ↗</a></nav>
+<nav><a href="/ko/projects/i-ching/">← <span>주역</span></a><a href="/projects/i-ching/play/">English</a><button type="button" id="termsOpen" aria-haspopup="dialog">다운로드 ↓</button><a href="/assets/i-ching/I-Ching-ko.html" target="_blank" rel="noopener">새 창 ↗</a></nav>
 <iframe title="Rup.L’s I Ching" src="/assets/i-ching/I-Ching-ko.html" allow="web-share"></iframe>
-</body>
+<dialog id="usage" aria-labelledby="usageTitle"><h2 id="usageTitle">사용조건 · 개인 사용 무료</h2><p>이 앱은 개인 용도로 무료로 이용할 수 있습니다. 상업적 이용과 재배포에는 각각 루펠(Rup.L)의 사전 허가가 필요합니다. 제작자 표기, 사용조건 및 링크(표시 문구와 연결 주소 포함)를 변경하거나 삭제할 수 없습니다. 이 조건은 퍼블릭 도메인인 주역 원문에는 적용되지 않습니다.</p><div class="termsLinks"><a href="https://ize-studio.github.io/ko/projects/i-ching/" target="_blank" rel="noopener">by Rup.L</a><a href="https://ize-studio.github.io/ko/" target="_blank" rel="noopener">Ize-Studio 홈페이지 ↗</a></div><footer><button type="button" id="termsClose">취소</button><a href="/assets/i-ching/I-Ching-ko.html" download="RupL-I-Ching-ko.html">파일 다운로드 ↓</a></footer></dialog><script>document.getElementById('termsOpen').onclick=()=>document.getElementById('usage').showModal();document.getElementById('termsClose').onclick=()=>document.getElementById('usage').close();document.querySelector('#usage [download]').onclick=()=>document.getElementById('usage').close()</script></body>
 </html>
