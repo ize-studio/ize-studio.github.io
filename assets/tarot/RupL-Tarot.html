@@ -324,28 +324,25 @@ function readName(id,ko){
  if(id<22)return englishNames[id]
  return ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Page','Knight','Queen','King'][(id-22)%14]+' of '+['Cups','Pentacles','Wands','Swords'][Math.floor((id-22)/14)]
 }
-let reading=null,readTimer,readingLanguage
+let reading=null,readingLanguage
 const captions={
  ko:['현재','방해','속마음','과거','행동','곧 · 과정','내가 보는 나','남이 보는 나','미래 · 결과','분위기'],
  en:['Present','Obstacle','Inner wishes','Past','Actions','What happens next','How you see yourself','How others see you','Outcome','Atmosphere']
 }
-function scheduleReading(){
- clearTimeout(readTimer)
+function updateReadingButton(){
  const ready=mode==='board'&&picked.length===10
  readButton.hidden=!ready
  $('hint').hidden=ready
  if(!ready){if(!picked.length){reading?.abort?.abort();reading=null;readingLanguage=null}return}
- readButton.textContent=lang==='ko'?'해석 보기 · English':'Read spread · 한국어'
+ readButton.textContent=lang==='ko'?'해석 보기':'Read spread'
+}
+function openReading(){
+ if(picked.length!==10||mode!=='board')return
  if(!reading){
   readingLanguage=lang==='ko'?'ko':'en'
   reading={ids:picked.slice(),data:null}
-  readTimer=setTimeout(()=>{if(!dialog.open&&mode==='board')openReading()},950)
  }
-}
-function openReading(){
- clearTimeout(readTimer)
  const current=reading
- if(!current||picked.length!==10||mode!=='board')return
  if(!$('result')){
   dialog.classList.add('reading')
   popup('<section id="result" dir="ltr"><div class="languages"><button id="readKo" lang="ko">한국어</button><button id="readEn" lang="en">English</button></div><div id="readingBody" aria-live="polite"></div></section>')
@@ -393,33 +390,17 @@ function renderReading(){
   if(reading.error)add(body,'button',ko?'다시 시도':'Retry').onclick=openReading
   return
  }
- const groups=[
-  ['시간의 흐름','How events unfold',[4,1,6,9]],
-  ['방해와 결과','Obstacle and outcome',[2,9]],
-  ['속마음과 행동','Wishes and actions',[3,5]],
-  ['두 시선','Two perspectives',[7,8]],
-  ['전체 분위기','Overall atmosphere',[10]]
- ]
- for(const [k,e,positions] of groups){
-  add(body,'h3',ko?k:e)
-  for(const pos of positions){
-   const {id,ko:kr,en}=reading.data[pos-1]
-   if(pos===9&&body.querySelector('[data-position="9"]')){
-    add(body,'p',ko?'이 방해가 6번 과정에서 이어지고 9번 결과에도 남는지 살펴보세요.':'Consider whether this obstacle persists through position 6 and into the outcome at 9.')
-    add(body,'button',ko?'9번 결과 다시 보기':'Revisit outcome 9').onclick=()=>body.querySelector('[data-position="9"]').scrollIntoView({block:'center'})
-    continue
-   }
-   const entry=add(body,'article')
-   entry.dataset.position=pos
-   const img=add(entry,'img')
-   img.alt='';img.src=deck[id][1]
-   const copy=add(entry,'div')
-   add(copy,'small',pos+' · '+captions[readingLanguage][pos-1])
-   add(copy,'h4',readName(id,ko))
-   add(copy,'p',ko?kr+(/[.!?]$/.test(kr)?'':'.'):en)
-  }
+ for(const pos of [4,1,2,6,9,3,5,7,8,10]){
+  const {id,ko:kr,en}=reading.data[pos-1]
+  const entry=add(body,'article')
+  entry.dataset.position=pos
+  const img=add(entry,'img')
+  img.alt='';img.src=deck[id][1]
+  const copy=add(entry,'div')
+  add(copy,'small',pos+' · '+captions[readingLanguage][pos-1])
+  add(copy,'h4',readName(id,ko))
+  add(copy,'p',ko?kr+(/[.!?]$/.test(kr)?'':'.'):en)
  }
- add(body,'p',ko?'마지막 카드의 분위기를 나머지 아홉 장에 비춰 보세요. 어느 대목에서 가장 강하게 느껴지나요?':'Read the last card across the other nine. Where do you feel its influence most strongly?')
  add(body,'button',ko?'카드로 돌아가기':'Back to the spread').onclick=()=>dialog.close()
 }
 
@@ -429,7 +410,7 @@ function show(next){
  if(mode==='pick'){$('fan').hidden=picked.length===10;fan();motion($('fan'),[{scale:'.15 1',opacity:0},{scale:'1',opacity:1}],420)}
  if(mode==='board')board()
  hint()
- scheduleReading()
+ updateReadingButton()
 }
 $('pile').onclick=$('select').onclick=()=>show(mode==='pick'&&!picked.length?'home':'pick')
 $('spread').onclick=()=>show(mode==='board'?'pick':'board')
