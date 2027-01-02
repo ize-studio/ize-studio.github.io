@@ -284,7 +284,7 @@ body{
 #sessionScreen{min-width:0}
 .hero h1{font-size:clamp(28px,6vw,47px);letter-spacing:-.03em}
 @media(max-width:650px){.result-head,.interpret-top{align-items:flex-start;flex-direction:column}.compare-grid{grid-template-columns:1fr}.sheet{padding-inline:9px}.trend-verdict{padding:10px}.topbar h2{font-size:19px}.interpret-card{padding:12px}.hero{padding-inline:21px}.yao-row{display:block}.yao-paren{display:block}.result-head .badge{white-space:normal}}
-</style>
+@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(3,1fr)}}</style>
 </head>
 <body>
 <div class="app">
@@ -337,7 +337,7 @@ body{
       <div id="interpretList" class="interpret-list"></div>
       <div class="result-head"><b>Full reading</b><span class="badge">Three paths compared</span></div>
       <div class="section whole" id="wholeText"></div>
-      <div class="bottom-actions"><button id="reviewBtn" class="secondary">Review spread</button><button id="shareBtn" class="primary">Share</button></div>
+      <div class="bottom-actions"><button id="reviewBtn" class="secondary">Review spread</button><button id="saveImage" class="primary">Save</button><button id="shareBtn" class="secondary">Share</button></div>
     </div>
   </section>
 </div>
@@ -558,4 +558,132 @@ note.onclick=()=>{
 }
 note.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();note.click()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.activeKey)closeSheet()})
+function silkScroll(){
+ const ko=document.documentElement.lang==='ko', r=state.result, W=1440
+ const canvas=document.createElement('canvas'), c=canvas.getContext('2d',{alpha:false})
+ const ink='#352419',red='#8d321d',gold='#a67832',navy='#142832'
+ const serif='Georgia,"Batang","AppleMyungjo",serif',sans='"Malgun Gothic","Apple SD Gothic Neo",sans-serif'
+ const ops=[]
+ function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+ function label(str,x,y,size,color=ink,width=1200,center=false,bold=true,font=serif){
+   c.fillStyle=color;c.textAlign=center?'center':'left';c.font=(bold?'bold ':'')+size+'px '+font;c.fillText(str,x,y,width)
+ }
+ function grad(x,y,w,h,colors,vertical=false){
+   if(!vertical&&h>1000){const strip=document.createElement("canvas");strip.width=Math.ceil(w*scale);strip.height=1;const ctx=strip.getContext("2d");const g=ctx.createLinearGradient(0,0,strip.width,0);colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));ctx.fillStyle=g;ctx.fillRect(0,0,strip.width,1);c.drawImage(strip,x,y,w,h);return}
+   const g=c.createLinearGradient(x,y,x+(vertical?0:w),y+(vertical?h:0))
+   colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));rect(x,y,w,h,g)
+ }
+ function chapter(title,y){
+   ops.push(()=>{rect(115,y,1210,2,gold);rect(115,y+8,1210,1,gold);rect(519,y-24,402,57,navy)
+   label(title,720,y+15,30,'#ffe4a4',370,true)})
+   return y+78
+ }
+ function paragraph(str,x,y,w,size,bold=false){
+   c.font=(bold?'bold ':'')+size+'px '+sans
+   let line='',len=0
+   function flush(){
+     const t=line.trim(),b=y
+     if(t){ops.push(()=>label(t,x,b,size,bold?red:ink,w,false,bold,sans));y+=Math.round(size*1.52)}
+     line='';len=0
+   }
+   for(const word of str.trim().split(/\s+/)){
+     const n=c.measureText(word+' ').width
+     if(len+n>w)flush()
+     if(n>w){for(const ch of word){const v=c.measureText(ch).width;if(len+v>w)flush();line+=ch;len+=v}line+=' '}
+     else{line+=word+' ';len+=n}
+   }
+   flush();return y+6
+ }
+ function blocks(el,x,y,w,size){
+   for(const node of el.children){
+     const heading=node.matches('h4,b,.rt')
+     if(node.matches('.interpret-top'))continue
+     if(node.matches('.yao-row,.line-note,p,.classic-original,span,.trend-meter')||!node.children.length||heading){
+       y=paragraph(node.innerText,x,y+(heading?10:0),w,size+(heading?2:0),heading)
+     }else y=blocks(node,x,y,w,size)
+   }
+   return y
+ }
+ let y=chapter(ko?'전체 해석':'Full reading',1010)
+ y=blocks($('#wholeText'),115,y,1210,24)
+ y=chapter(ko?'자리별 해석':'Reading by position',y+64)
+ const cols=[y,y],meta=modePos()
+ Array.from($('#interpretList').children).forEach((card,i)=>{
+   const col=cols[0]<=cols[1]?0:1,x=115+col*625,top=cols[col],pos=String(i+1).padStart(2,'0')
+   ops.push(()=>{rect(x,top-28,585,51,navy);label(pos+'   '+meta[pos][0]+'   ·   '+card.querySelector('.hex-title').innerText,x+15,top+6,23,'#ffe1a2',555)})
+   cols[col]=blocks(card,x,paragraph(meta[pos][1],x,top+54,585,20),585,20)+40
+ })
+ const H=Math.ceil(Math.max(...cols)+132)
+ const scale=Math.min(1,15800/H,Math.sqrt(15500000/(W*H)))
+ canvas.width=Math.floor(W*scale);canvas.height=Math.floor(H*scale);c.scale(scale,scale)
+ rect(0,0,W,H,'#10232a')
+ const bamboo=['#48220c','#ac5a16','#ebae42','#fff2ab','#f6c65a','#c68328','#693109']
+ for(let x=16;x<1420;x+=64){
+   grad(x,8,62,H-16,bamboo)
+   for(let t=100+x%143;t<H;t+=498)grad(x,t,62,12,bamboo,true)
+ }
+ grad(65,66,1310,H-132,['#aa7638','#f5deb0','#fff2ca','#f8e5bd','#fff4d6','#f5dfaf','#aa773d'])
+ const weave=document.createElement('canvas');weave.width=weave.height=8
+ const thread=weave.getContext('2d')
+ thread.fillStyle='#78360012';thread.fillRect(0,0,8,1);thread.fillRect(0,4,8,1)
+ thread.fillStyle='#ffffff45';thread.fillRect(1,0,1,8);thread.fillRect(5,0,1,8)
+ c.save();c.resetTransform();rect(65*scale,66*scale,1310*scale,(H-132)*scale,c.createPattern(weave,'repeat'));c.restore()
+ for(const x of [62,1348]){
+   rect(x,64,30,H-128,navy)
+   for(let t=80;t<H-70;t+=29){
+     c.save();c.translate(x+15,t);c.rotate(Math.PI/4);rect(-9,-9,18,18,'#dfb364');rect(-7,-7,14,14,navy);rect(-3,-3,6,6,'#dfb364');c.restore()
+   }
+   rect(x===62?98:1341,70,2,H-140,gold)
+ }
+ for(const t of [24,H-94]){
+   grad(4,t,1432,70,bamboo,true)
+   for(const x of [14,43,1381,1410])grad(x,t-3,16,76,['#27130c','#9a4422','#391a10'],true)
+ }
+ label('Rup.L’s I Ching',720,183,63,ink,800,true)
+
+ rect(1010,133,58,58,red);label('易',1039,177,41,'#ffedbc',49,true)
+ label(new Date().toLocaleDateString(ko?'ko-KR':'en-GB')+'    ·    '+$('#modeTitle').innerText,720,232,25,red,990,true)
+ const spec=directSpec()
+ spec.forEach(([k,title],i)=>{
+   const width=1200/spec.length,x=120+width*i
+   rect(x,265,width-5,84,'#75311e')
+   label(title,x+width/2-2,296,20,'#ffe5ae',width-16,true)
+   label(String(state.inputs[k]),x+width/2-2,335,30,'#fff2cf',width-16,true)
+ })
+ const rows=[['01','02','03','04','14'],['08','09','10'],['05','06','07'],['11','12','13']]
+ rows.forEach((row,j)=>row.forEach((p,i)=>{
+   const w=1200/row.length,x=120+w*i,t=379+j*145,h=r[p],tri=!h.bits
+   const bits=tri?r['02'].bits.slice(p==='03'?0:3,p==='03'?3:6):h.bits
+   rect(x,t,w-6,132,p==='02'||p==='14'?'#74331d':navy)
+   label(meta[p][0],x+w/2-3,t+31,22,'#ffdc8e',w-24,true)
+   const a=x+w/2-38
+   bits.split('').reverse().forEach((v,n)=>{
+     const b=t+43+(6-bits.length)*4+n*8
+     rect(a,b,v==='1'?70:30,5,'#fff1cd');if(v==='0')rect(a+40,b,30,5,'#fff1cd')
+   })
+   label(tri?trigramName(h.name):h.no+' '+hexName(h),x+w/2-3,t+117,22,'#fff1cd',w-24,true)
+ }))
+ for(const draw of ops)draw()
+ label('◆    R U P . L    ◆',720,H-119,20,red,400,true)
+ return canvas
+}
+$('#saveImage').onclick=async function(){
+ if(!state.result||this.disabled)return
+ const ko=document.documentElement.lang==='ko',before=this.textContent
+ this.disabled=true;this.textContent=ko?'저장 중…':'Saving…'
+ try{
+   await new Promise(resolve=>setTimeout(resolve,40))
+   const canvas=silkScroll()
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+   canvas.width=canvas.height=1
+   if(!blob)throw Error('PNG')
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(blob)
+   link.download='RupL-I-Ching-'+document.documentElement.lang+'-'+Date.now()+'.png'
+   document.body.append(link);link.click();link.remove()
+   setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ }catch(e){console.error(e);toast(ko?'그림을 저장하지 못했습니다. 다시 시도해 주세요.':'Could not save the image. Please try again.')}
+ finally{this.disabled=false;this.textContent=before}
+}
+
 </script></body></html>
