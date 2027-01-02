@@ -284,7 +284,62 @@ body{
 #sessionScreen{min-width:0}
 .hero h1{font-size:clamp(28px,6vw,47px);letter-spacing:-.03em}
 @media(max-width:650px){.result-head,.interpret-top{align-items:flex-start;flex-direction:column}.compare-grid{grid-template-columns:1fr}.sheet{padding-inline:9px}.trend-verdict{padding:10px}.topbar h2{font-size:19px}.interpret-card{padding:12px}.hero{padding-inline:21px}.yao-row{display:block}.yao-paren{display:block}.result-head .badge{white-space:normal}}
-@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(4,1fr)}}#lastDraw{text-align:center;padding:12px 4px;color:#ffe4a0;font-weight:700}#drawScreen .modecard span{display:block;line-height:1.65;word-break:keep-all}#drawScreen h2{overflow-wrap:anywhere}#sessionScreen [data-input]:disabled{cursor:default;opacity:1}#nextNote{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}</style>
+@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(4,1fr)}}#lastDraw{text-align:center;padding:12px 4px;color:#ffe4a0;font-weight:700}#drawScreen .modecard span{display:block;line-height:1.65;word-break:keep-all}#drawScreen h2{overflow-wrap:anywhere}#sessionScreen [data-input]:disabled{cursor:default;opacity:1}#nextNote{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}html,body{margin:0;height:100%;overflow:clip}
+.app{height:100dvh;padding:6px;box-sizing:border-box}
+.screen{height:100%;min-height:0}
+.topbar{padding:5px 10px;margin:0;gap:4px}
+.topbar h2{font-size:clamp(15px,3.6vw,22px);margin:0}
+.topbar button,.bottom-actions button{padding:4px 7px!important;min-height:32px!important;font-size:clamp(11px,2.8vw,15px)!important;border-radius:9px!important;line-height:1.15}
+#sessionScreen.active{display:flex!important;flex-direction:column;gap:5px}
+#spreadSection{margin:0;padding:5px;min-height:0;display:flex;flex:1;flex-direction:column;gap:4px}
+#spreadSection .section-title,.board-scroll,#reader,.reading #spreadSection,.bottom-actions[hidden]{display:none!important}
+#results{position:fixed;inset:0;opacity:0;overflow:clip;pointer-events:none;z-index:-1}
+#lastDraw{padding:0;font-size:13px}
+#nextNote{margin:0;min-height:34px;padding:4px;font-size:14px}
+.progress-line{margin:0 6px;font-size:12px}
+#deck{display:grid;min-height:0;flex:1;gap:7px;grid-template-rows:1fr 2fr}
+#picks,#paths,#paths>div{display:grid;gap:4px;min-height:0}
+#picks{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#paths{grid-template-rows:repeat(4,minmax(0,1fr))}
+#paths>div{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#deck button,#turn button,#chapters{border-radius:8px;border:1px solid #986d32;background:linear-gradient(#593513,#2d1809);color:#f7dda3;font:600 clamp(10px,2.6vw,16px)/1.12 system-ui;padding:1px;min-height:0;min-width:0;overflow-wrap:anywhere}
+#paths button,#turn button,#chapters{background:linear-gradient(#1d3241,#09141e);border-color:#846636}
+#deck button:disabled{opacity:1;cursor:default}
+#deck .waiting{border:2px solid #ffdf84;box-shadow:inset 0 0 12px #ffc53c66}
+#deck b{display:block;font:700 clamp(13px,3.2vw,22px)/1.15 Georgia,serif;color:#fff6dc}
+#paths button div{width:29px;margin:3px auto 0;display:grid;gap:2px}
+#paths i{height:2px;background:#f4d185}
+#paths .v0{background:linear-gradient(90deg,#f4d185 43%,transparent 43% 57%,#f4d185 57%)}
+.bottom-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0}
+.reading #reader{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;flex:1;min-height:0}
+#pageText{padding:8px 14px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.65;font-size:clamp(16px,2vw,21px);border:1px solid #856330;background:#101c24;color:#fff0d3;overflow:clip;border-radius:10px}
+#turn{display:flex;justify-content:space-between;align-items:center}
+#turn button,#chapters{padding:7px 12px;font-size:15px;width:100%;max-width:100%}
+#chapters option{background:#101c24}
+#turn button{width:30%}
+#turn button:disabled{opacity:.45}
+.sheet{max-height:100dvh;padding:8px;overflow:visible}
+.sheet-head,.manual{margin-bottom:5px}
+.number-grid button{min-height:min(41px,calc((100dvh - 150px)/8))}
+@media(max-height:710px),(max-width:450px){#paths button div{display:none}.modecard{padding:14px}.modegrid{gap:8px;margin-top:8px}.modecard span,#drawScreen .modecard span{font-size:14px;line-height:1.35}.modecard b{font-size:20px;margin-bottom:5px}.hero{padding:24px 16px}}
+@media(max-height:520px) and (orientation:landscape){
+#deck{grid-template-columns:1fr 2fr;grid-template-rows:minmax(0,1fr)}
+#picks{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}
+#deck button{font-size:clamp(9px,1.6vw,13px)}
+#deck b{font-size:14px;display:inline;margin-left:3px}
+#spreadSection .progress-line,#lastDraw,.sheet-head .mark{display:none}
+.modegrid{grid-template-columns:1fr 1fr}
+.hero{padding:10px}.hero p,.hero h1,.hero .mark{margin:5px}
+.number-grid{grid-template-columns:repeat(16,1fr);gap:3px}.number-grid button{min-height:min(36px,calc((100dvh - 115px)/4))}
+.topbar{padding:2px 8px}.bottom-actions button,.topbar button{min-height:26px!important}
+#nextNote{min-height:26px;padding:1px}
+}
+@media(max-height:390px){#deck button{font-size:10px}#deck b{font-size:11px}.modecard{padding:9px}.hero p{font-size:14px}}
+
+@media(max-height:650px){#deck button{font-size:clamp(10px,2.4vw,12px)}#deck b{font-size:14px}#paths button div{display:none}}
+@media(max-height:390px){#deck button{font-size:10px}#deck b{font-size:11px}}
+@media(max-width:360px){.bottom-actions button{padding:3px!important}#lastDraw{font-size:11px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -430,7 +485,7 @@ function closeSheet(){state.activeKey=null;$('#sheetBackdrop').classList.remove(
 function setActiveNumber(n){n=Number(n);if(!Number.isInteger(n)||n<1||n>64){toast('1부터 64 사이의 번호를 입력하세요.');return}const key=state.activeKey;if(!key)return;state.inputs[key]=n;state.activeKey=null;$('#sheetBackdrop').classList.remove('open');$('#sheetBackdrop').setAttribute('aria-hidden','true');if(directSpec().every(([k])=>state.inputs[k]))calculate();else{state.result=null;$('#results').classList.add('hidden');renderAll()}}
 function calculate(){const get=k=>byNo.get(state.inputs[k]).bits;const C=get('C'),Mp=get('Mp'),Mn=get('Mn'),Mf=get('Mf'),Mk=get('Mk');const r={};r['01']=hFromBits(xor(C,Mp));r['02']=byNo.get(state.inputs.C);r['03']=TRIGRAM[C.slice(0,3)];r['04']=TRIGRAM[C.slice(3,6)];r['05']=hFromBits(xor(C,Mn));r['06']=hFromBits(xor(r['05'].bits,Mf));r['07']=hFromBits(xor(r['06'].bits,Mk));if(state.mode===7){const I=get('I');r['08']=hFromBits(bor(r['05'].bits,I));r['11']=hFromBits(bandnot(r['05'].bits,I))}else{r['08']=hFromBits(xor(r['05'].bits,get('IA')));r['11']=hFromBits(xor(r['05'].bits,get('IB')))}r['09']=hFromBits(xor(r['08'].bits,Mf));r['10']=hFromBits(xor(r['09'].bits,Mk));r['12']=hFromBits(xor(r['11'].bits,Mf));r['13']=hFromBits(xor(r['12'].bits,Mk));r['14']=byNo.get(state.inputs.H);state.result=r;renderAll();renderResults()}
 function renderComputed(pos,obj){const el=$('#p'+pos),meta=modePos()[pos];if(!obj){el.classList.add('empty');el.innerHTML=`<div class="pos">${pos} ${meta[0]}</div><div class="num">—</div><div class="name">계산 대기</div>`;return}el.classList.remove('empty');if(pos==='03'||pos==='04'){const bits=pos==='03'?state.result['02'].bits.slice(0,3):state.result['02'].bits.slice(3,6);el.innerHTML=`<div class="pos">${pos} ${meta[0]}</div><div class="num">${obj.name}</div><div class="name">${obj.reading}</div>${hexLines(bits,3)}<div class="tag">${obj.meaning}</div>`}else{el.innerHTML=`<div class="pos">${pos} ${meta[0]}</div><div class="num">${obj.no}</div><div class="name">${obj.name} ${obj.reading}</div>${hexLines(obj.bits)}<div class="bits">${obj.bits}</div>`}}
-function renderAll(){renderInputs();showDrawStatus();['01','03','04','05','06','07','08','09','10','11','12','13'].forEach(p=>renderComputed(p,state.result?state.result[p]:null));if(state.result){renderDirectSlot('02','C');renderDirectSlot('14','H')}}
+function renderAll(){renderInputs();showDrawStatus();compactBoard();['01','03','04','05','06','07','08','09','10','11','12','13'].forEach(p=>renderComputed(p,state.result?state.result[p]:null));if(state.result){renderDirectSlot('02','C');renderDirectSlot('14','H')}}
 function trigramExplain(obj,role){const d=TRIGRAM_DETAIL[obj.name];if(!d)return obj.meaning;return role==='inner'?`${obj.name} ${obj.reading}는 ${d.image}의 상입니다. 내면 자리에서는 ${d.inner}으로 읽습니다. ${d.core}이 안쪽 동력으로 작용하므로, 겉으로 보이는 행동보다 실제 동기·자원·준비 상태가 이 성질을 띠는지 살펴보는 자리입니다.`:`${obj.name} ${obj.reading}는 ${d.image}의 상입니다. 외면 자리에서는 ${d.outer}으로 읽습니다. ${d.core}이 바깥 조건으로 나타나는 셈이므로, 주변 사람·환경·시장·표면 반응이 이 방식으로 움직이는지 봅니다.`}
 function hexStory(h){const base=HEX_STORY[h.no]||`${h.keywords}의 흐름을 가진 괘입니다.`;const lo=TRIGRAM_DETAIL[h.lower],up=TRIGRAM_DETAIL[h.upper];const image=(lo&&up)?`하괘는 ${h.lower}(${lo.image})이며 안쪽에서 ‘${lo.core}’의 성질을 만들고, 상괘는 ${h.upper}(${up.image})이며 바깥에서 ‘${up.core}’의 성질을 드러냅니다.`:'';return `${base} ${image}`}
 function positionVoice(pos,h){const name=modePos()[pos][0];const k=h.keywords;const map={
@@ -918,6 +973,105 @@ function showDrawStatus(){
  }
  note.textContent=nx?'바로 뽑기  ·  '+drawOrder(nx[0])+' / '+state.mode+'  ·  '+nx[1]:'뽑기 완료 · 해석 보기'
 }
+const kr=document.documentElement.lang==='ko'
+const fit=$('#sessionScreen')
+const reader=document.createElement('div')
+reader.id='reader'
+reader.innerHTML='<select id="chapters" aria-label="'+(kr?'해석 선택':'Select reading')+'"></select><div id="pageText"></div><div id="turn"><button id="prevPage">‹ '+(kr?'이전':'Prev')+'</button><span id="counter"></span><button id="nextPage">'+(kr?'다음':'Next')+' ›</button></div>'
+fit.append(reader,$('.bottom-actions'))
+const deck=document.createElement('div')
+deck.id='deck'
+deck.innerHTML='<div id="picks"></div><div id="paths"></div>'
+$('#spreadSection').append(deck)
+const actions=$('.bottom-actions')
+const chapters=$('#chapters'),paper=$('#pageText')
+let sections=[],pages=[],page=0
+function compactBoard(){
+ fit.classList.remove('reading')
+ actions.hidden=!state.result
+ $('#picks').replaceChildren()
+ const next=nextMissing()
+ directSpec().forEach(([key,title],i)=>{
+   const btn=document.createElement('button'),n=state.inputs[key]
+      const short=kr?title.replace(' 마스크',''):({C:'Now',Mp:'Past',Mn:'Near',Mf:'Future',Mk:'Outcome',I:'Action',IA:'Action A',IB:'Action B',H:'Mood'})[key]
+   btn.title=title
+   btn.innerHTML='<span>'+(i+1)+' · '+short+'</span><b>'+(n?n+' '+byNo.get(n).name:'＋')+'</b>'
+   btn.classList.toggle('waiting',key===next?.[0])
+   btn.disabled=state.random&&!!n
+   btn.onclick=()=>openSheet(key,title)
+   $('#picks').append(btn)
+ })
+ const meta=modePos()
+ $('#paths').replaceChildren()
+ for(const group of [['01','02','03','04','14'],['08','09','10'],['05','06','07'],['11','12','13']]){
+   const row=document.createElement('div')
+   for(const pos of group){
+     const h=state.result?.[pos],cell=document.createElement('button')
+     const label=kr?meta[pos][0]:({ '14':'Mood','06':'No action · future','07':'No action · outcome','09':'A · future','10':'A · outcome','12':'B · future','13':'B · outcome'})[pos]&&state.mode===8?({'14':'Mood','06':'No action · future','07':'No action · outcome','09':'A · future','10':'A · outcome','12':'B · future','13':'B · outcome'})[pos]:meta[pos][0].replace('Atmosphere','Mood').replace(' · unchanged',' · no action')
+     cell.innerHTML='<span>'+label+'</span><b>'+(h?(h.no?h.no+' ':'')+h.name:'—')+'</b>'
+     if(h){
+       const bits=h.bits||state.result['02'].bits.slice(pos==='03'?0:3,pos==='03'?3:6)
+       const bars=document.createElement('div')
+       bars.innerHTML=[...bits].reverse().map(v=>'<i class="v'+v+'"></i>').join('')
+       cell.append(bars)
+       cell.onclick=()=>readChapter($('#wholeText').children.length+Number(pos)-1)
+     }else cell.disabled=true
+     row.append(cell)
+   }
+   $('#paths').append(row)
+ }
+ $('#reviewBtn').textContent=kr?'해석 보기':'Reading'
+ if(state.result)note.textContent=kr?'전체 해석 보기  ›':'View full reading  ›'
+}
+function readChapter(idx){
+ sections=[...$('#wholeText').children,...$('#interpretList').children]
+ chapters.replaceChildren()
+ sections.forEach((el,i)=>{
+   const title=el.querySelector('h4,b')?.innerText||String(i+1)
+   chapters.add(new Option(el.matches('article')?title+' · '+el.querySelector('.hex-title').innerText:title,i))
+ })
+ fit.classList.add('reading')
+ $('#reviewBtn').textContent=kr?'스프레드':'Spread'
+ chapters.selectedIndex=idx
+ paginate()
+}
+function paginate(last=false){
+ const el=sections[chapters.selectedIndex]
+ let text=el.innerText.trim().replace(/\n{3,}/g,'\n\n')
+ pages=[]
+ while(text){
+   let lo=1,hi=Math.min(5000,text.length)
+   while(lo<hi){
+     const mid=Math.ceil((lo+hi)/2)
+     paper.textContent=text.slice(0,mid)
+     if(paper.scrollHeight<=paper.clientHeight)lo=mid
+     else hi=mid-1
+   }
+   if(lo<text.length){
+     const end=Math.max(text.lastIndexOf(' ',lo),text.lastIndexOf('\n',lo))
+     if(end>lo*.65)lo=end
+   }
+   pages.push(text.slice(0,lo));text=text.slice(lo).trimStart()
+ }
+ page=last?pages.length-1:0;showPage()
+}
+function showPage(){
+ paper.textContent=pages[page]
+ $('#prevPage').disabled=!page&&!chapters.selectedIndex
+ $('#nextPage').disabled=page===pages.length-1&&chapters.selectedIndex===sections.length-1
+ $('#counter').textContent=(page+1)+' / '+pages.length
+}
+chapters.onchange=()=>paginate()
+$('#prevPage').onclick=()=>{if(page){page--;showPage()}else{chapters.selectedIndex--;paginate(true)}}
+$('#nextPage').onclick=()=>{if(page+1<pages.length){page++;showPage()}else{chapters.selectedIndex++;paginate()}}
+$('#reviewBtn').onclick=()=>fit.classList.contains('reading')?compactBoard():readChapter(0)
+const nextInput=note.onclick
+note.onclick=()=>state.result?readChapter(0):nextInput()
+window.addEventListener('resize',()=>{
+ if(fit.matches('.reading.active')){const old=page;paginate();page=Math.min(old,pages.length-1);showPage()}
+})
+
+
 </script>
 </body>
 </html>
