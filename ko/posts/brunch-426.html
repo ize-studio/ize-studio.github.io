@@ -1049,7 +1049,13 @@
 
 <footer class="site-footer">
   <div class="site-footer__support">
-    <a href="/ko/shop/">《49》 두 편 무료 다운로드</a>
+    <p>도움이 되셨거나 응원하고 싶으시면 커피 한 잔 부탁드려요</p>
+    <a class="coffee-button" href="https://ko-fi.com/dievesa" target="_blank" rel="noopener noreferrer">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M7 3v2m4-2v2M3 22h15"/>
+      </svg>
+      Ko-fi로 후원하기
+    </a>
   </div>
   <div>
     <a class="site-footer__mark" href="/ko/" aria-label="BOUNDARY · 루펠(Rup.L)">
@@ -1067,6 +1073,34 @@
   </nav>
   <p class="site-notice">이 사이트의 모든 글은 루펠(Rup.L)의 창작물입니다. © 2027 루펠(Rup.L)</p>
 </footer>
+<dialog class="coffee-dialog" id="coffee-dialog" aria-labelledby="coffee-heading" aria-describedby="coffee-book">
+  <form method="dialog">
+    <strong id="coffee-heading">커피 한 잔 후원하기</strong>
+    <button autofocus>닫기 ×</button>
+  </form>
+  <p id="coffee-book" style="margin:0;padding:0 18px 12px;font-size:.925rem;line-height:1.5;word-break:keep-all">
+    <a style="color:var(--accent);text-decoration:underline" href="https://ko-fi.com/s/a369ac5ff4" target="_blank" rel="noopener noreferrer">《49》 두 편을 Ko-fi에서 받기 · PDF + EPUB</a>
+  </p>
+  <iframe title="후원 결제" allow="payment https://ko-fi.com"></iframe>
+  <a href="https://ko-fi.com/dievesa" target="_blank" rel="noopener noreferrer">결제창이 안 보이면 새 창에서 열기 ↗</a>
+</dialog>
+<script>
+  (() => {
+    const dialog = document.getElementById('coffee-dialog');
+    if (typeof dialog.showModal !== 'function') return;
+    const trigger = document.querySelector('.site-footer .coffee-button');
+    const frame = dialog.querySelector('iframe');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', dialog.id);
+    trigger.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      frame.src = trigger.href + '?hidefeed=true&widget=true&embed=true&preview=true';
+    });
+    dialog.addEventListener('close', () => frame.removeAttribute('src'));
+  })();
+</script>
 
   </body>
 </html>
