@@ -284,7 +284,7 @@ body{
 #sessionScreen{min-width:0}
 .hero h1{font-size:clamp(28px,6vw,47px);letter-spacing:-.03em}
 @media(max-width:650px){.result-head,.interpret-top{align-items:flex-start;flex-direction:column}.compare-grid{grid-template-columns:1fr}.sheet{padding-inline:9px}.trend-verdict{padding:10px}.topbar h2{font-size:19px}.interpret-card{padding:12px}.hero{padding-inline:21px}.yao-row{display:block}.yao-paren{display:block}.result-head .badge{white-space:normal}}
-@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(3,1fr)}}</style>
+@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(4,1fr)}}</style>
 </head>
 <body>
 <div class="app">
@@ -337,7 +337,7 @@ body{
       <div id="interpretList" class="interpret-list"></div>
       <div class="result-head"><b>Full reading</b><span class="badge">Three paths compared</span></div>
       <div class="section whole" id="wholeText"></div>
-      <div class="bottom-actions"><button id="reviewBtn" class="secondary">Review spread</button><button id="saveImage" class="primary">Save</button><button id="shareBtn" class="secondary">Share</button></div>
+      <div class="bottom-actions"><button id="reviewBtn" class="secondary">Review spread</button><button id="saveImage" class="primary">Save image</button><button id="saveAll" class="secondary">Save all (ZIP)</button><button id="shareBtn" class="secondary">Share</button></div>
     </div>
   </section>
 </div>
@@ -558,12 +558,12 @@ note.onclick=()=>{
 }
 note.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();note.click()}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.activeKey)closeSheet()})
-function silkScroll(){
- const ko=document.documentElement.lang==='ko', r=state.result, W=1440
+function silkPages(all){
+ const ko=document.documentElement.lang==='ko', r=state.result, W=1800,H=1200,scale=1,meta=modePos()
  const canvas=document.createElement('canvas'), c=canvas.getContext('2d',{alpha:false})
  const ink='#352419',red='#8d321d',gold='#a67832',navy='#142832'
  const serif='Georgia,"Batang","AppleMyungjo",serif',sans='"Malgun Gothic","Apple SD Gothic Neo",sans-serif'
- const ops=[]
+
  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
  function label(str,x,y,size,color=ink,width=1200,center=false,bold=true,font=serif){
    c.fillStyle=color;c.textAlign=center?'center':'left';c.font=(bold?'bold ':'')+size+'px '+font;c.fillText(str,x,y,width)
@@ -573,117 +573,179 @@ function silkScroll(){
    const g=c.createLinearGradient(x,y,x+(vertical?0:w),y+(vertical?h:0))
    colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));rect(x,y,w,h,g)
  }
- function chapter(title,y){
-   ops.push(()=>{rect(115,y,1210,2,gold);rect(115,y+8,1210,1,gold);rect(519,y-24,402,57,navy)
-   label(title,720,y+15,30,'#ffe4a4',370,true)})
-   return y+78
- }
- function paragraph(str,x,y,w,size,bold=false){
-   c.font=(bold?'bold ':'')+size+'px '+sans
-   let line='',len=0
-   function flush(){
-     const t=line.trim(),b=y
-     if(t){ops.push(()=>label(t,x,b,size,bold?red:ink,w,false,bold,sans));y+=Math.round(size*1.52)}
-     line='';len=0
-   }
-   for(const word of str.trim().split(/\s+/)){
-     const n=c.measureText(word+' ').width
-     if(len+n>w)flush()
-     if(n>w){for(const ch of word){const v=c.measureText(ch).width;if(len+v>w)flush();line+=ch;len+=v}line+=' '}
-     else{line+=word+' ';len+=n}
-   }
-   flush();return y+6
- }
- function blocks(el,x,y,w,size){
-   for(const node of el.children){
-     const heading=node.matches('h4,b,.rt')
-     if(node.matches('.interpret-top'))continue
-     if(node.matches('.yao-row,.line-note,p,.classic-original,span,.trend-meter')||!node.children.length||heading){
-       y=paragraph(node.innerText,x,y+(heading?10:0),w,size+(heading?2:0),heading)
-     }else y=blocks(node,x,y,w,size)
-   }
-   return y
- }
- let y=chapter(ko?'전체 해석':'Full reading',1010)
- y=blocks($('#wholeText'),115,y,1210,24)
- y=chapter(ko?'자리별 해석':'Reading by position',y+64)
- const cols=[y,y],meta=modePos()
- Array.from($('#interpretList').children).forEach((card,i)=>{
-   const col=cols[0]<=cols[1]?0:1,x=115+col*625,top=cols[col],pos=String(i+1).padStart(2,'0')
-   ops.push(()=>{rect(x,top-28,585,51,navy);label(pos+'   '+meta[pos][0]+'   ·   '+card.querySelector('.hex-title').innerText,x+15,top+6,23,'#ffe1a2',555)})
-   cols[col]=blocks(card,x,paragraph(meta[pos][1],x,top+54,585,20),585,20)+40
- })
- const H=Math.ceil(Math.max(...cols)+132)
- const scale=Math.min(1,15800/H,Math.sqrt(15500000/(W*H)))
- canvas.width=Math.floor(W*scale);canvas.height=Math.floor(H*scale);c.scale(scale,scale)
+
+ canvas.width=W;canvas.height=H
+ const date=new Date().toLocaleDateString(ko?'ko-KR':'en-GB')+'    ·    '+$('#modeTitle').innerText
+ function frame(page){
  rect(0,0,W,H,'#10232a')
  const bamboo=['#48220c','#ac5a16','#ebae42','#fff2ab','#f6c65a','#c68328','#693109']
- for(let x=16;x<1420;x+=64){
+ for(let x=5;x<1795;x+=64){
    grad(x,8,62,H-16,bamboo)
    for(let t=100+x%143;t<H;t+=498)grad(x,t,62,12,bamboo,true)
  }
- grad(65,66,1310,H-132,['#aa7638','#f5deb0','#fff2ca','#f8e5bd','#fff4d6','#f5dfaf','#aa773d'])
+ grad(65,66,1670,H-132,['#aa7638','#f5deb0','#fff2ca','#f8e5bd','#fff4d6','#f5dfaf','#aa773d'])
  const weave=document.createElement('canvas');weave.width=weave.height=8
  const thread=weave.getContext('2d')
  thread.fillStyle='#78360012';thread.fillRect(0,0,8,1);thread.fillRect(0,4,8,1)
  thread.fillStyle='#ffffff45';thread.fillRect(1,0,1,8);thread.fillRect(5,0,1,8)
- c.save();c.resetTransform();rect(65*scale,66*scale,1310*scale,(H-132)*scale,c.createPattern(weave,'repeat'));c.restore()
- for(const x of [62,1348]){
+ c.save();c.resetTransform();rect(65*scale,66*scale,1670*scale,(H-132)*scale,c.createPattern(weave,'repeat'));c.restore()
+ for(const x of [62,1708]){
    rect(x,64,30,H-128,navy)
    for(let t=80;t<H-70;t+=29){
      c.save();c.translate(x+15,t);c.rotate(Math.PI/4);rect(-9,-9,18,18,'#dfb364');rect(-7,-7,14,14,navy);rect(-3,-3,6,6,'#dfb364');c.restore()
    }
-   rect(x===62?98:1341,70,2,H-140,gold)
+   rect(x===62?98:1701,70,2,H-140,gold)
  }
- for(const t of [24,H-94]){
-   grad(4,t,1432,70,bamboo,true)
-   for(const x of [14,43,1381,1410])grad(x,t-3,16,76,['#27130c','#9a4422','#391a10'],true)
- }
- label('Rup.L’s I Ching',720,183,63,ink,800,true)
 
- rect(1010,133,58,58,red);label('易',1039,177,41,'#ffedbc',49,true)
- label(new Date().toLocaleDateString(ko?'ko-KR':'en-GB')+'    ·    '+$('#modeTitle').innerText,720,232,25,red,990,true)
+ for(const y of [36,H-52]){
+   rect(5,y,1790,15,'#562710')
+   for(let x=5;x<1795;x+=64)rect(x+3,y+3,56,4,'#b6773c')
+ }
+ label('Rup.L’s I Ching',196,151,49,ink,580)
+ rect(120,101,62,62,red);label('易',151,148,43,'#ffedbc',52,true)
+ label(date,904,144,28,red,460,true)
+ label(page? (ko?'상세 해석':'Detailed reading')+'   '+page+' / '+pages.length:(ko?'분기 스프레드':'Branching spread'),1480,144,29,ink,375,true)
+ rect(120,186,1560,2,gold)
+ }
+ function wrap(str,w,size,bold=false){
+   c.font=(bold?'bold ':'')+size+'px '+sans
+   let line=''
+   const lines=[]
+   for(const word of str.trim().split(/\s+/)){
+     if(line&&c.measureText(line+' '+word).width>w){lines.push(line);line=''}
+     if(c.measureText(word).width>w){
+       for(const ch of word){if(c.measureText(line+ch).width>w){lines.push(line);line=''}line+=ch}
+     }else line+=(line?' ':'')+word
+   }
+   if(line)lines.push(line)
+   return lines
+ }
+ const pages=[[]]
+ let column=0,y=234
+ function add(str,heading=false){
+   const size=heading?26:23
+   for(const text of wrap(str,748,size,heading)){
+     if(y>(heading?1050:1098)){
+       column=1-column;y=234
+       if(!column)pages.push([])
+     }
+     pages.at(-1).push([text,124+column*802,y,size,heading?red:ink,748,false,heading,sans])
+     y+=heading?42:34
+   }
+   y+=9
+ }
+ function collect(el){
+   for(const node of el.children){
+     if(node.matches('.interpret-top,.rail'))continue
+     const heading=node.matches('h4,b,.rt')
+     if(node.matches('.yao-row,.line-note,p,.classic-original,span,.trend-meter')||!node.children.length||heading)add(node.innerText,heading)
+     else collect(node)
+   }
+ }
+ if(all){
+   collect($('#wholeText'))
+   Array.from($('#interpretList').children).forEach((card,i)=>{
+     const pos=String(i+1).padStart(2,'0')
+     y+=16;add(pos+'   '+meta[pos][0]+'   ·   '+card.querySelector('.hex-title').innerText,true)
+     add(meta[pos][1]);collect(card)
+   })
+ }
+ frame(0)
  const spec=directSpec()
  spec.forEach(([k,title],i)=>{
-   const width=1200/spec.length,x=120+width*i
-   rect(x,265,width-5,84,'#75311e')
-   label(title,x+width/2-2,296,20,'#ffe5ae',width-16,true)
-   label(String(state.inputs[k]),x+width/2-2,335,30,'#fff2cf',width-16,true)
+   const width=1565/spec.length,x=120+width*i
+   rect(x,220,width-5,88,'#75311e')
+   label(title,x+width/2-2,254,23,'#ffe5ae',width-16,true)
+   label(String(state.inputs[k]),x+width/2-2,293,31,'#fff2cf',width-16,true)
  })
  const rows=[['01','02','03','04','14'],['08','09','10'],['05','06','07'],['11','12','13']]
  rows.forEach((row,j)=>row.forEach((p,i)=>{
-   const w=1200/row.length,x=120+w*i,t=379+j*145,h=r[p],tri=!h.bits
+   const w=1010/row.length,x=120+w*i,t=340+j*193,h=r[p],tri=!h.bits
    const bits=tri?r['02'].bits.slice(p==='03'?0:3,p==='03'?3:6):h.bits
-   rect(x,t,w-6,132,p==='02'||p==='14'?'#74331d':navy)
-   label(meta[p][0],x+w/2-3,t+31,22,'#ffdc8e',w-24,true)
+   rect(x,t,w-6,182,p==='02'||p==='14'?'#74331d':navy)
+   label(meta[p][0],x+w/2-3,t+36,22,'#ffdc8e',w-24,true)
    const a=x+w/2-38
    bits.split('').reverse().forEach((v,n)=>{
-     const b=t+43+(6-bits.length)*4+n*8
-     rect(a,b,v==='1'?70:30,5,'#fff1cd');if(v==='0')rect(a+40,b,30,5,'#fff1cd')
+     const b=t+56+(6-bits.length)*6+n*12
+     rect(a,b,v==='1'?70:30,7,'#fff1cd');if(v==='0')rect(a+40,b,30,7,'#fff1cd')
    })
-   label(tri?trigramName(h.name):h.no+' '+hexName(h),x+w/2-3,t+117,22,'#fff1cd',w-24,true)
+   label(tri?trigramName(h.name):h.no+' '+hexName(h),x+w/2-3,t+158,22,'#fff1cd',w-24,true)
  }))
- for(const draw of ops)draw()
- label('◆    R U P . L    ◆',720,H-119,20,red,400,true)
- return canvas
+
+ const a=pathAssessments()
+ label(ko?'세 갈래의 결론':'Three outcomes',1414,383,36,ink,500,true)
+ const verdict=$('#wholeText .trend-verdict p:last-of-type').innerText
+ ;['10','07','13'].forEach((p,i)=>{
+   const path=a.arr.find(item=>item.end===p),t=410+i*147
+   rect(1160,t,514,2,gold)
+   label(path.label,1166,t+45,27,red,255)
+   label(scoreWord(path.score),1550,t+45,23,ink,240,true)
+   label(hlabel(p),1166,t+98,27,ink,495)
+ })
+ rect(1160,850,514,2,gold)
+ for(let size=26;size>=16;size--){
+   const lines=wrap(verdict,505,size)
+   if(lines.length*size*1.45<=228||size===16){
+     lines.forEach((t,i)=>label(t,1166,896+i*size*1.45,size,ink,505,false,false,sans));break
+   }
+ }
+ return {canvas,count:pages.length,detail(i){
+   frame(i+1);rect(899,212,2,894,gold)
+   for(const args of pages[i])label(...args)
+ }}
 }
-$('#saveImage').onclick=async function(){
+async function png(canvas){
+ const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+ if(!blob)throw Error('PNG')
+ return blob
+}
+// Store the already compressed PNGs in a single ZIP, including on offline devices.
+async function imageSet(book,button){
+ const parts=[],index=[],table=new Uint32Array(256)
+ for(let i=0;i<256;i++){
+   let n=i
+   for(let j=0;j<8;j++)n=(n>>>1)^((n&1)?0xedb88320:0)
+   table[i]=n
+ }
+ let offset=0
+ function header(...values){
+   const bytes=new Uint8Array(values.length*2),view=new DataView(bytes.buffer)
+   values.forEach((v,i)=>view.setUint16(i*2,v,true))
+   return bytes
+ }
+ for(let i=0;i<=book.count;i++){
+   button.textContent=(i+1)+' / '+(book.count+1)
+   if(i)book.detail(i-1)
+   const blob=await png(book.canvas),data=new Uint8Array(await blob.arrayBuffer())
+   let crc=-1
+   for(const b of data)crc=(crc>>>8)^table[(crc^b)&255]
+   crc=~crc
+   const name=new TextEncoder().encode('I-Ching-'+String(i+1).padStart(2,'0')+'.png')
+   const n=blob.size,fields=[20,0,0,0,33,crc,crc>>>16,n,n>>>16,n,n>>>16,name.length,0]
+   const local=header(0x4b50,0x0403,...fields)
+   parts.push(local,name,blob)
+   index.push(header(0x4b50,0x0201,20,...fields,0,0,0,0,0,offset,offset>>>16),name)
+   offset+=local.length+name.length+n
+ }
+ const count=book.count+1,size=index.reduce((sum,item)=>sum+item.length,0)
+ return new Blob([...parts,...index,header(0x4b50,0x0605,0,0,count,count,size,size>>>16,offset,offset>>>16,0)],{type:'application/zip'})
+}
+$('#saveImage').onclick=$('#saveAll').onclick=async function(){
  if(!state.result||this.disabled)return
- const ko=document.documentElement.lang==='ko',before=this.textContent
- this.disabled=true;this.textContent=ko?'저장 중…':'Saving…'
+ const all=this.id==='saveAll',ko=document.documentElement.lang==='ko',before=this.textContent
+ $('#saveImage').disabled=$('#saveAll').disabled=true
+ this.textContent=ko?'저장 중…':'Saving…'
  try{
-   await new Promise(resolve=>setTimeout(resolve,40))
-   const canvas=silkScroll()
-   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
-   canvas.width=canvas.height=1
-   if(!blob)throw Error('PNG')
+   const book=silkPages(all)
+   const blob=all?await imageSet(book,this):await png(book.canvas)
+   book.canvas.width=book.canvas.height=1
    const link=document.createElement('a')
    link.href=URL.createObjectURL(blob)
-   link.download='RupL-I-Ching-'+document.documentElement.lang+'-'+Date.now()+'.png'
+   link.download='RupL-I-Ching-'+document.documentElement.lang+'-'+Date.now()+(all?'.zip':'.png')
    document.body.append(link);link.click();link.remove()
    setTimeout(()=>URL.revokeObjectURL(link.href),60000)
  }catch(e){console.error(e);toast(ko?'그림을 저장하지 못했습니다. 다시 시도해 주세요.':'Could not save the image. Please try again.')}
- finally{this.disabled=false;this.textContent=before}
+ finally{$("#saveImage").disabled=$("#saveAll").disabled=false;this.textContent=before}
 }
 
 </script></body></html>
