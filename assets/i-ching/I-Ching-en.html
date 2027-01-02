@@ -284,7 +284,7 @@ body{
 #sessionScreen{min-width:0}
 .hero h1{font-size:clamp(28px,6vw,47px);letter-spacing:-.03em}
 @media(max-width:650px){.result-head,.interpret-top{align-items:flex-start;flex-direction:column}.compare-grid{grid-template-columns:1fr}.sheet{padding-inline:9px}.trend-verdict{padding:10px}.topbar h2{font-size:19px}.interpret-card{padding:12px}.hero{padding-inline:21px}.yao-row{display:block}.yao-paren{display:block}.result-head .badge{white-space:normal}}
-@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(4,1fr)}}</style>
+@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(4,1fr)}}#lastDraw{text-align:center;padding:12px 4px;color:#ffe4a0;font-weight:700}#drawScreen .modecard span{display:block;line-height:1.65;word-break:keep-all}#drawScreen h2{overflow-wrap:anywhere}#sessionScreen [data-input]:disabled{cursor:default;opacity:1}#nextNote{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}</style>
 </head>
 <body>
 <div class="app">
@@ -292,8 +292,7 @@ body{
     <div class="hero">
       <div class="mark">BRANCH I CHING</div>
       <h1>Rup.L’s I Ching</h1>
-      <p>Enter the hexagram numbers in draw order. Compare three paths through the changing lines, the six line texts and a combined reading.</p>
-      <button id="startBtn" class="primary">Start</button>
+      <p>Choose 7 or 8 draws. Draw in the app or enter the hexagram numbers you drew by hand.</p><button id="startBtn" class="primary">Start</button>
     </div>
   </section>
 
@@ -305,7 +304,12 @@ body{
     </div>
   </section>
 
-  <section id="sessionScreen" class="screen">
+  <section id="drawScreen" class="screen">
+ <div class="topbar"><h2 id="drawTitle"></h2><button id="drawBack" class="secondary">Back</button></div>
+ <div class="modegrid">
+ <button class="modecard" id="drawRandom"><b>Draw now</b><span>Each tap draws one random number from 1 to 64. The same number can appear again.</span></button>
+ <button class="modecard" id="drawManual"><b>Draw by hand</b><span>Draw a physical hexagram, then type its number or select it from the grid. The app uses that exact number.</span></button>
+ </div></section><section id="sessionScreen" class="screen">
     <div class="topbar"><h2 id="modeTitle">7 draws</h2><button class="secondary" id="changeModeBtn">Change spread</button></div>
     <div class="section" id="spreadSection">
       <div class="section-title">
@@ -313,7 +317,7 @@ body{
         <small>Follow the numbered badges in order.</small>
       </div>
       <div class="progress-line"><div class="progress"><i id="progressBar"></i></div><div id="progressText" class="progress-text">0 / 7</div></div>
-      <div id="nextNote" class="next-note"></div>
+      <div id="lastDraw" hidden aria-live="polite"></div><div id="nextNote" class="next-note"></div>
       <div class="board-scroll">
         <div class="spread-board">
           <div class="branch-line"></div>
@@ -361,7 +365,7 @@ const TRIGRAM = {
   '000':{name:'坤',reading:'곤',meaning:'땅·순응·받아들임'}
 };
 const state={mode:null,inputs:{},result:null,activeKey:null};
-const screens={start:document.querySelector('#startScreen'),mode:document.querySelector('#modeScreen'),session:document.querySelector('#sessionScreen')};
+const screens={draw:document.querySelector('#drawScreen'),start:document.querySelector('#startScreen'),mode:document.querySelector('#modeScreen'),session:document.querySelector('#sessionScreen')};
 const $=s=>document.querySelector(s);
 function showScreen(name){Object.values(screens).forEach(x=>x.classList.remove('active'));screens[name].classList.add('active');window.scrollTo(0,0)}
 function roleFor(key){return (directSpec().find(x=>x[0]===key)||[key,key])[1]}
@@ -373,15 +377,26 @@ function bandnot(a,b){return a.split('').map((x,i)=>String(Number(x)&(1-Number(b
 function hFromBits(bits){return byBits.get(bits)}
 function changedLines(a,b){const out=[];for(let i=0;i<6;i++)if(a.bits[i]!==b.bits[i])out.push(i+1);return out}
 function hexLines(bits,count=6){const chars=bits.slice(0,count).split('').reverse();return `<div class="hexlines">${chars.map(x=>`<div class="hexline ${x==='1'?'yang':'yin'}"></div>`).join('')}</div>`}
-function resetSession(mode){state.mode=mode;state.inputs={};state.result=null;state.activeKey=null;$('#modeTitle').textContent=mode+' draws';configureInterventionButtons();$('#results').classList.add('hidden');renderAll();showScreen('session');$('.board-scroll').scrollLeft=0}
+function resetSession(mode,random=false){
+ state.random=random;state.last=null;document.querySelectorAll('[data-input]').forEach(el=>el.disabled=false)
+ $('.l-direct').textContent=random?'Brown · Draw now':'Brown · Draw by hand'
+ $('#spreadSection small').textContent=random?'Tap Draw now or an empty brown position to draw a random hexagram.':'Enter your physical draws in order. Tap a filled position to edit its number.'
+ state.mode=mode;state.inputs={};state.result=null;state.activeKey=null;$('#modeTitle').textContent=mode+' draws';configureInterventionButtons();$('#results').classList.add('hidden');renderAll();showScreen('session');$('.board-scroll').scrollLeft=0}
 function configureInterventionButtons(){const u=$('#intU'),l=$('#intL');if(state.mode===7){u.dataset.input='I';l.dataset.input='I';}else{u.dataset.input='IA';l.dataset.input='IB';}}
 function inputButtons(key){return [...document.querySelectorAll(`[data-input="${key}"]`)]}
 function nextMissing(){return directSpec().find(([k])=>!state.inputs[k])}
-function openSheet(key,role){state.activeKey=key;$('#sheetTitle').textContent=`${role} · ${key}`;$('#manualInput').value=state.inputs[key]||'';$('#sheetBackdrop').classList.add('open');$('#sheetBackdrop').setAttribute('aria-hidden','false');$('.sheet').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('#manualInput').focus()}
+function openSheet(key,role){
+ if(state.random){
+   if(state.inputs[key])return
+   state.last=key;state.activeKey=key
+   setActiveNumber(1+Math.floor(Math.random()*64))
+   return
+ }
+ state.activeKey=key;$('#sheetTitle').textContent=`${role} · ${key}`;$('#manualInput').value=state.inputs[key]||'';$('#sheetBackdrop').classList.add('open');$('#sheetBackdrop').setAttribute('aria-hidden','false');$('.sheet').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('#manualInput').focus()}
 function closeSheet(){state.activeKey=null;$('#sheetBackdrop').classList.remove('open');$('#sheetBackdrop').setAttribute('aria-hidden','true')}
 function setActiveNumber(n){n=Number(n);if(!Number.isInteger(n)||n<1||n>64){toast('Enter a number from 1 to 64.');return}const key=state.activeKey;if(!key)return;state.inputs[key]=n;state.activeKey=null;$('#sheetBackdrop').classList.remove('open');$('#sheetBackdrop').setAttribute('aria-hidden','true');if(directSpec().every(([k])=>state.inputs[k]))calculate();else{state.result=null;$('#results').classList.add('hidden');renderAll()}}
 function calculate(){const get=k=>byNo.get(state.inputs[k]).bits;const C=get('C'),Mp=get('Mp'),Mn=get('Mn'),Mf=get('Mf'),Mk=get('Mk');const r={};r['01']=hFromBits(xor(C,Mp));r['02']=byNo.get(state.inputs.C);r['03']=TRIGRAM[C.slice(0,3)];r['04']=TRIGRAM[C.slice(3,6)];r['05']=hFromBits(xor(C,Mn));r['06']=hFromBits(xor(r['05'].bits,Mf));r['07']=hFromBits(xor(r['06'].bits,Mk));if(state.mode===7){const I=get('I');r['08']=hFromBits(bor(r['05'].bits,I));r['11']=hFromBits(bandnot(r['05'].bits,I))}else{r['08']=hFromBits(xor(r['05'].bits,get('IA')));r['11']=hFromBits(xor(r['05'].bits,get('IB')))}r['09']=hFromBits(xor(r['08'].bits,Mf));r['10']=hFromBits(xor(r['09'].bits,Mk));r['12']=hFromBits(xor(r['11'].bits,Mf));r['13']=hFromBits(xor(r['12'].bits,Mk));r['14']=byNo.get(state.inputs.H);state.result=r;renderAll();renderResults()}
-function renderAll(){renderInputs();['01','03','04','05','06','07','08','09','10','11','12','13'].forEach(p=>renderComputed(p,state.result?state.result[p]:null));if(state.result){renderDirectSlot('02','C');renderDirectSlot('14','H')}}
+function renderAll(){renderInputs();showDrawStatus();['01','03','04','05','06','07','08','09','10','11','12','13'].forEach(p=>renderComputed(p,state.result?state.result[p]:null));if(state.result){renderDirectSlot('02','C');renderDirectSlot('14','H')}}
 function saveLast(){try{localStorage.setItem('branchIchingLast',JSON.stringify({mode:state.mode,inputs:state.inputs,ts:Date.now()}))}catch(e){}}
 async function share(){const text=makeShareText();try{if(navigator.share){await navigator.share({title:`Rup.L’s I Ching ${state.mode} draws`,text})}else if(navigator.clipboard){await navigator.clipboard.writeText(text);toast('Reading copied.')}else fallbackCopy(text)}catch(e){if(e&&e.name!=='AbortError')fallbackCopy(text)}}
 function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Reading copied.')}
@@ -542,7 +557,7 @@ function makeShareText(){
  return ['Rup.L’s I Ching · '+state.mode+' draws','Past '+hlabel('01')+' → Present '+hlabel('02')+' → Near term '+hlabel('05'),'No intervention · '+hlabel('06')+' → '+hlabel('07'),u+' · '+hlabel('08')+' → '+hlabel('09')+' → '+hlabel('10'),l+' · '+hlabel('11')+' → '+hlabel('12')+' → '+hlabel('13'),'Atmosphere · '+hlabel('14')].join('\n')
 }
 
-$('#startBtn').onclick=()=>showScreen('mode');document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>resetSession(Number(b.dataset.mode)));$('#changeModeBtn').onclick=()=>showScreen('mode');
+$('#startBtn').onclick=()=>showScreen('mode');document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>chooseDraw(Number(b.dataset.mode)));$('#changeModeBtn').onclick=()=>showScreen('mode');
 $('#sheetClose').onclick=closeSheet;$('#sheetBackdrop').onclick=e=>{if(e.target===$('#sheetBackdrop'))closeSheet()};$('#manualSave').onclick=()=>setActiveNumber($('#manualInput').value);$('#manualInput').addEventListener('keydown',e=>{if(e.key==='Enter')setActiveNumber(e.target.value)});
 const ng=$('#numberGrid');for(let i=1;i<=64;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>setActiveNumber(i);ng.appendChild(b)}
 $('#reviewBtn').onclick=()=>$('#spreadSection').scrollIntoView({behavior:'smooth',block:'start'});$('#shareBtn').onclick=share;
@@ -748,4 +763,30 @@ $('#saveImage').onclick=$('#saveAll').onclick=async function(){
  finally{$("#saveImage").disabled=$("#saveAll").disabled=false;this.textContent=before}
 }
 
+
+let chosenMode
+function chooseDraw(mode){
+ chosenMode=mode
+ $('#drawTitle').textContent=mode+' draws · Draw method'
+ showScreen('draw')
+}
+$('#drawBack').onclick=()=>showScreen('mode')
+$('#drawRandom').onclick=()=>resetSession(chosenMode,true)
+$('#drawManual').onclick=()=>resetSession(chosenMode,false)
+function showDrawStatus(){
+ const nx=nextMissing()
+ const last=$('#lastDraw')
+ last.hidden=!state.random||!state.last
+ if(!last.hidden){
+   const h=byNo.get(state.inputs[state.last])
+   last.textContent=roleFor(state.last)+'   ·   '+h.no+' '+hexName(h)
+ }
+ if(!state.random)return
+ for(const el of document.querySelectorAll('[data-input]')){
+   el.disabled=Boolean(state.inputs[el.dataset.input])
+   const msg=el.querySelector('.name,.mv')
+   if(!el.disabled&&msg)msg.textContent='Draw'
+ }
+ note.textContent=nx?'Draw now  ·  '+drawOrder(nx[0])+' / '+state.mode+'  ·  '+nx[1]:'Complete · View reading'
+}
 </script></body></html>

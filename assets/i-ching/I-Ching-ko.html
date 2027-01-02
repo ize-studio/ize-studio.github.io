@@ -284,7 +284,7 @@ body{
 #sessionScreen{min-width:0}
 .hero h1{font-size:clamp(28px,6vw,47px);letter-spacing:-.03em}
 @media(max-width:650px){.result-head,.interpret-top{align-items:flex-start;flex-direction:column}.compare-grid{grid-template-columns:1fr}.sheet{padding-inline:9px}.trend-verdict{padding:10px}.topbar h2{font-size:19px}.interpret-card{padding:12px}.hero{padding-inline:21px}.yao-row{display:block}.yao-paren{display:block}.result-head .badge{white-space:normal}}
-@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(4,1fr)}}</style>
+@media(min-width:651px){.bottom-actions{grid-template-columns:repeat(4,1fr)}}#lastDraw{text-align:center;padding:12px 4px;color:#ffe4a0;font-weight:700}#drawScreen .modecard span{display:block;line-height:1.65;word-break:keep-all}#drawScreen h2{overflow-wrap:anywhere}#sessionScreen [data-input]:disabled{cursor:default;opacity:1}#nextNote{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px}</style>
 </head>
 <body>
 <div class="app">
@@ -292,8 +292,7 @@ body{
     <div class="hero">
       <div class="mark">BRANCH I CHING</div>
       <h1>Rup.L’s I Ching</h1>
-      <p>뽑는 순서대로 괘 번호를 넣으면 7회형·8회형의 분기 스프레드와 변효·효사·전체 해석까지 계산합니다.</p>
-      <button id="startBtn" class="primary">시작</button>
+      <p>7회형이나 8회형을 선택하고 앱에서 바로 뽑거나 직접 뽑은 괘 번호를 입력하세요.</p><button id="startBtn" class="primary">시작</button>
     </div>
   </section>
 
@@ -305,7 +304,12 @@ body{
     </div>
   </section>
 
-  <section id="sessionScreen" class="screen">
+  <section id="drawScreen" class="screen">
+ <div class="topbar"><h2 id="drawTitle"></h2><button id="drawBack" class="secondary">뒤로</button></div>
+ <div class="modegrid">
+ <button class="modecard" id="drawRandom"><b>바로 뽑기</b><span>버튼을 누를 때마다 1~64 중 한 번호를 무작위로 뽑습니다. 같은 번호가 다시 나올 수 있습니다.</span></button>
+ <button class="modecard" id="drawManual"><b>뽑아서 선택하기</b><span>실제로 괘를 뽑은 뒤 나온 번호를 입력하거나 목록에서 선택하세요. 선택한 번호가 그대로 들어갑니다.</span></button>
+ </div></section><section id="sessionScreen" class="screen">
     <div class="topbar"><h2 id="modeTitle">7회형</h2><button class="secondary" id="changeModeBtn">방식 변경</button></div>
     <div class="section" id="spreadSection">
       <div class="section-title">
@@ -313,7 +317,7 @@ body{
         <small>갈색의 ①~⑧은 실제로 뽑는 순서 · 남색은 계산 결과</small>
       </div>
       <div class="progress-line"><div class="progress"><i id="progressBar"></i></div><div id="progressText" class="progress-text">0 / 7</div></div>
-      <div id="nextNote" class="next-note"></div>
+      <div id="lastDraw" hidden aria-live="polite"></div><div id="nextNote" class="next-note"></div>
       <div class="board-scroll">
         <div class="spread-board">
           <div class="branch-line"></div>
@@ -382,7 +386,7 @@ const POS_BASE = {
 };
 
 const state={mode:null,inputs:{},result:null,activeKey:null};
-const screens={start:document.querySelector('#startScreen'),mode:document.querySelector('#modeScreen'),session:document.querySelector('#sessionScreen')};
+const screens={draw:document.querySelector('#drawScreen'),start:document.querySelector('#startScreen'),mode:document.querySelector('#modeScreen'),session:document.querySelector('#sessionScreen')};
 const $=s=>document.querySelector(s);
 function showScreen(name){Object.values(screens).forEach(x=>x.classList.remove('active'));screens[name].classList.add('active');window.scrollTo(0,0)}
 function directSpec(){return state.mode===7?[['C','현재'],['Mp','과거 마스크'],['Mn','곧 마스크'],['Mf','미래 마스크'],['Mk','결론 마스크'],['I','개입축'],['H','분위기']]:[['C','현재'],['Mp','과거 마스크'],['Mn','곧 마스크'],['Mf','미래 마스크'],['Mk','결론 마스크'],['IA','행동 A 마스크'],['IB','행동 B 마스크'],['H','분위기']]}
@@ -396,7 +400,11 @@ function bandnot(a,b){return a.split('').map((x,i)=>String(Number(x)&(1-Number(b
 function hFromBits(bits){return byBits.get(bits)}
 function changedLines(a,b){const out=[];for(let i=0;i<6;i++)if(a.bits[i]!==b.bits[i])out.push(i+1);return out}
 function hexLines(bits,count=6){const chars=bits.slice(0,count).split('').reverse();return `<div class="hexlines">${chars.map(x=>`<div class="hexline ${x==='1'?'yang':'yin'}"></div>`).join('')}</div>`}
-function resetSession(mode){state.mode=mode;state.inputs={};state.result=null;state.activeKey=null;$('#modeTitle').textContent=mode+'회형';configureInterventionButtons();$('#results').classList.add('hidden');renderAll();showScreen('session');$('.board-scroll').scrollLeft=0}
+function resetSession(mode,random=false){
+ state.random=random;state.last=null;document.querySelectorAll('[data-input]').forEach(el=>el.disabled=false)
+ $('.l-direct').textContent=random?'갈색 · 바로 뽑기':'갈색 · 뽑아서 선택하기'
+ $('#spreadSection small').textContent=random?'바로 뽑기 또는 빈 갈색 자리를 누르면 그 자리에 무작위로 괘가 들어갑니다.':'직접 뽑은 번호를 순서대로 입력하세요. 입력한 자리를 누르면 수정할 수 있습니다.'
+ state.mode=mode;state.inputs={};state.result=null;state.activeKey=null;$('#modeTitle').textContent=mode+'회형';configureInterventionButtons();$('#results').classList.add('hidden');renderAll();showScreen('session');$('.board-scroll').scrollLeft=0}
 function configureInterventionButtons(){const u=$('#intU'),l=$('#intL');if(state.mode===7){u.dataset.input='I';l.dataset.input='I';}else{u.dataset.input='IA';l.dataset.input='IB';}}
 function inputButtons(key){return [...document.querySelectorAll(`[data-input="${key}"]`)]}
 function nextMissing(){return directSpec().find(([k])=>!state.inputs[k])}
@@ -410,12 +418,19 @@ function renderInputs(){
   document.querySelectorAll('.active-input').forEach(x=>x.classList.remove('active-input'));const nx=nextMissing();if(nx){inputButtons(nx[0]).forEach(x=>x.classList.add('active-input'));$('#nextNote').innerHTML=`다음 입력: <b>${escapeHtml(nx[1])} · ${nx[0]}</b>`}else{$('#nextNote').innerHTML='<b>입력 완료 · 계산 결과가 표시되었습니다.</b>'}
 }
 function renderDirectSlot(pos,key){const el=$('#p'+pos),n=state.inputs[key],h=n?byNo.get(n):null,meta=modePos()[pos];el.classList.toggle('empty',!h);el.innerHTML=h?`<div class="pos">${pos} ${meta[0]}</div><div class="num">${h.no}</div><div class="name">${h.name} ${h.reading}</div>${hexLines(h.bits)}<div class="bits">${h.bits}</div>`:`<div class="pos">${pos} ${meta[0]}</div><div class="num">＋</div><div class="name">번호 입력</div><div class="tag">${key}</div>`;el.onclick=()=>openSheet(key,roleFor(key))}
-function openSheet(key,role){state.activeKey=key;$('#sheetTitle').textContent=`${role} · ${key}`;$('#manualInput').value=state.inputs[key]||'';$('#sheetBackdrop').classList.add('open');$('#sheetBackdrop').setAttribute('aria-hidden','false');$('.sheet').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('#manualInput').focus()}
+function openSheet(key,role){
+ if(state.random){
+   if(state.inputs[key])return
+   state.last=key;state.activeKey=key
+   setActiveNumber(1+Math.floor(Math.random()*64))
+   return
+ }
+ state.activeKey=key;$('#sheetTitle').textContent=`${role} · ${key}`;$('#manualInput').value=state.inputs[key]||'';$('#sheetBackdrop').classList.add('open');$('#sheetBackdrop').setAttribute('aria-hidden','false');$('.sheet').scrollTop=0;if(matchMedia('(pointer:fine)').matches)$('#manualInput').focus()}
 function closeSheet(){state.activeKey=null;$('#sheetBackdrop').classList.remove('open');$('#sheetBackdrop').setAttribute('aria-hidden','true')}
 function setActiveNumber(n){n=Number(n);if(!Number.isInteger(n)||n<1||n>64){toast('1부터 64 사이의 번호를 입력하세요.');return}const key=state.activeKey;if(!key)return;state.inputs[key]=n;state.activeKey=null;$('#sheetBackdrop').classList.remove('open');$('#sheetBackdrop').setAttribute('aria-hidden','true');if(directSpec().every(([k])=>state.inputs[k]))calculate();else{state.result=null;$('#results').classList.add('hidden');renderAll()}}
 function calculate(){const get=k=>byNo.get(state.inputs[k]).bits;const C=get('C'),Mp=get('Mp'),Mn=get('Mn'),Mf=get('Mf'),Mk=get('Mk');const r={};r['01']=hFromBits(xor(C,Mp));r['02']=byNo.get(state.inputs.C);r['03']=TRIGRAM[C.slice(0,3)];r['04']=TRIGRAM[C.slice(3,6)];r['05']=hFromBits(xor(C,Mn));r['06']=hFromBits(xor(r['05'].bits,Mf));r['07']=hFromBits(xor(r['06'].bits,Mk));if(state.mode===7){const I=get('I');r['08']=hFromBits(bor(r['05'].bits,I));r['11']=hFromBits(bandnot(r['05'].bits,I))}else{r['08']=hFromBits(xor(r['05'].bits,get('IA')));r['11']=hFromBits(xor(r['05'].bits,get('IB')))}r['09']=hFromBits(xor(r['08'].bits,Mf));r['10']=hFromBits(xor(r['09'].bits,Mk));r['12']=hFromBits(xor(r['11'].bits,Mf));r['13']=hFromBits(xor(r['12'].bits,Mk));r['14']=byNo.get(state.inputs.H);state.result=r;renderAll();renderResults()}
 function renderComputed(pos,obj){const el=$('#p'+pos),meta=modePos()[pos];if(!obj){el.classList.add('empty');el.innerHTML=`<div class="pos">${pos} ${meta[0]}</div><div class="num">—</div><div class="name">계산 대기</div>`;return}el.classList.remove('empty');if(pos==='03'||pos==='04'){const bits=pos==='03'?state.result['02'].bits.slice(0,3):state.result['02'].bits.slice(3,6);el.innerHTML=`<div class="pos">${pos} ${meta[0]}</div><div class="num">${obj.name}</div><div class="name">${obj.reading}</div>${hexLines(bits,3)}<div class="tag">${obj.meaning}</div>`}else{el.innerHTML=`<div class="pos">${pos} ${meta[0]}</div><div class="num">${obj.no}</div><div class="name">${obj.name} ${obj.reading}</div>${hexLines(obj.bits)}<div class="bits">${obj.bits}</div>`}}
-function renderAll(){renderInputs();['01','03','04','05','06','07','08','09','10','11','12','13'].forEach(p=>renderComputed(p,state.result?state.result[p]:null));if(state.result){renderDirectSlot('02','C');renderDirectSlot('14','H')}}
+function renderAll(){renderInputs();showDrawStatus();['01','03','04','05','06','07','08','09','10','11','12','13'].forEach(p=>renderComputed(p,state.result?state.result[p]:null));if(state.result){renderDirectSlot('02','C');renderDirectSlot('14','H')}}
 function trigramExplain(obj,role){const d=TRIGRAM_DETAIL[obj.name];if(!d)return obj.meaning;return role==='inner'?`${obj.name} ${obj.reading}는 ${d.image}의 상입니다. 내면 자리에서는 ${d.inner}으로 읽습니다. ${d.core}이 안쪽 동력으로 작용하므로, 겉으로 보이는 행동보다 실제 동기·자원·준비 상태가 이 성질을 띠는지 살펴보는 자리입니다.`:`${obj.name} ${obj.reading}는 ${d.image}의 상입니다. 외면 자리에서는 ${d.outer}으로 읽습니다. ${d.core}이 바깥 조건으로 나타나는 셈이므로, 주변 사람·환경·시장·표면 반응이 이 방식으로 움직이는지 봅니다.`}
 function hexStory(h){const base=HEX_STORY[h.no]||`${h.keywords}의 흐름을 가진 괘입니다.`;const lo=TRIGRAM_DETAIL[h.lower],up=TRIGRAM_DETAIL[h.upper];const image=(lo&&up)?`하괘는 ${h.lower}(${lo.image})이며 안쪽에서 ‘${lo.core}’의 성질을 만들고, 상괘는 ${h.upper}(${up.image})이며 바깥에서 ‘${up.core}’의 성질을 드러냅니다.`:'';return `${base} ${image}`}
 function positionVoice(pos,h){const name=modePos()[pos][0];const k=h.keywords;const map={
@@ -520,7 +535,7 @@ function atmosphereStory(){const h=state.result['14'];return `<p>${escapeHtml(`�
 function finalSynthesis(){const r=state.result,upper=state.mode===7?'상향':'행동 A',lower=state.mode===7?'하향':'행동 B';return `<p><b>현재의 핵심.</b> ${escapeHtml(`현재 ${hexName(r['02'])}은 ${r['02'].keywords}의 상태입니다. ${storyText(r['02'])} 가까운 ${hexName(r['05'])}으로 넘어가므로 첫 변화의 핵심은 ${themeAxis(r['02'])}에서 ${themeAxis(r['05'])}으로 옮겨가는 것입니다. ${storyText(r['05'])}`)}</p><p><b>아무것도 새로 하지 않을 때.</b> ${escapeHtml(`무개입 경로의 끝은 ${hexName(r['07'])}입니다. ${storyText(r['07'])} 따라서 무개입은 ${conclusionType(r['07'])}으로 읽습니다.`)}</p><p><b>${escapeHtml(upper)}을 택할 때.</b> ${escapeHtml(`이 경로의 끝은 ${hexName(r['10'])}입니다. ${storyText(r['10'])} 따라서 ${upper}은 ${conclusionType(r['10'])}으로 읽습니다.`)}</p><p><b>${escapeHtml(lower)}을 택할 때.</b> ${escapeHtml(`이 경로의 끝은 ${hexName(r['13'])}입니다. ${storyText(r['13'])} 따라서 ${lower}은 ${conclusionType(r['13'])}으로 읽습니다.`)}</p><p><b>세 갈래를 함께 보면.</b> ${escapeHtml(contrastSentence())}</p><p><b>마지막 배경.</b> ${escapeHtml(`전체 분위기는 ${hexName(r['14'])}입니다. ${storyText(r['14'])} 어느 경로를 읽더라도 이 배경의 조건을 빼고 결론만 따로 떼어 읽지 않습니다.`)}</p>`}
 function makeShareText(){if(!state.result)return'';const upper=state.mode===7?'상향':'행동 A',lower=state.mode===7?'하향':'행동 B';return `[Rup.L’s I Ching ${state.mode}회형]\n과거 ${hlabel('01')} → 현재 ${hlabel('02')} → 곧 ${hlabel('05')}\n무개입: ${hlabel('06')} → ${hlabel('07')}\n${upper}: ${hlabel('08')} → ${hlabel('09')} → ${hlabel('10')}\n${lower}: ${hlabel('11')} → ${hlabel('12')} → ${hlabel('13')}\n분위기: ${hlabel('14')}`}
 
-$('#startBtn').onclick=()=>showScreen('mode');document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>resetSession(Number(b.dataset.mode)));$('#changeModeBtn').onclick=()=>showScreen('mode');
+$('#startBtn').onclick=()=>showScreen('mode');document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>chooseDraw(Number(b.dataset.mode)));$('#changeModeBtn').onclick=()=>showScreen('mode');
 $('#sheetClose').onclick=closeSheet;$('#sheetBackdrop').onclick=e=>{if(e.target===$('#sheetBackdrop'))closeSheet()};$('#manualSave').onclick=()=>setActiveNumber($('#manualInput').value);$('#manualInput').addEventListener('keydown',e=>{if(e.key==='Enter')setActiveNumber(e.target.value)});
 const ng=$('#numberGrid');for(let i=1;i<=64;i++){const b=document.createElement('button');b.textContent=i;b.onclick=()=>setActiveNumber(i);ng.appendChild(b)}
 $('#reviewBtn').onclick=()=>$('#spreadSection').scrollIntoView({behavior:'smooth',block:'start'});$('#shareBtn').onclick=share;
@@ -877,6 +892,32 @@ $('#saveImage').onclick=$('#saveAll').onclick=async function(){
  finally{$("#saveImage").disabled=$("#saveAll").disabled=false;this.textContent=before}
 }
 
+
+let chosenMode
+function chooseDraw(mode){
+ chosenMode=mode
+ $('#drawTitle').textContent=mode+'회형 · 뽑는 방법'
+ showScreen('draw')
+}
+$('#drawBack').onclick=()=>showScreen('mode')
+$('#drawRandom').onclick=()=>resetSession(chosenMode,true)
+$('#drawManual').onclick=()=>resetSession(chosenMode,false)
+function showDrawStatus(){
+ const nx=nextMissing()
+ const last=$('#lastDraw')
+ last.hidden=!state.random||!state.last
+ if(!last.hidden){
+   const h=byNo.get(state.inputs[state.last])
+   last.textContent=roleFor(state.last)+'   ·   '+h.no+' '+hexName(h)
+ }
+ if(!state.random)return
+ for(const el of document.querySelectorAll('[data-input]')){
+   el.disabled=Boolean(state.inputs[el.dataset.input])
+   const msg=el.querySelector('.name,.mv')
+   if(!el.disabled&&msg)msg.textContent='뽑기'
+ }
+ note.textContent=nx?'바로 뽑기  ·  '+drawOrder(nx[0])+' / '+state.mode+'  ·  '+nx[1]:'뽑기 완료 · 해석 보기'
+}
 </script>
 </body>
 </html>
