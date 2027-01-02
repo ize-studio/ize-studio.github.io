@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:4px}
 .row i{width:var(--w);box-shadow:inset 1px 0 #dfbb75,-1px 1px 2px #00141499;pointer-events:none;transition:translate .1s}
 .row button:is(.lift,:focus-visible):enabled{z-index:2}
 .row button:is(.lift,:focus-visible):enabled i{translate:0 -24%;filter:brightness(1.25)}
-.row button:disabled{visibility:hidden}
+
 #chosen{display:flex;justify-content:center;gap:min(1.2vw,14px);min-height:8vh;align-items:center}
 .face{width:100%;border-radius:5%;display:block;box-shadow:0 4px 12px #0006;aspect-ratio:.59}
 #chosen button{width:min(8vw,9vh)}.face:hover{filter:brightness(1.1)}
@@ -356,12 +356,12 @@ function chosen(){
  hint()
 }
 function fan(){
- const root=$('fan'),n=78
+ const root=$('fan'),n=order.length
  const w=Math.min(choice?$('pick').clientHeight*.20:145,$('pick').clientHeight*.28,root.clientWidth*.19)
  root.style.setProperty('--w',w+'px')
  root.innerHTML='<div class="row">'+seq(n,j=>{
  const k=j,t=j/(n-1)*2-1
- return '<button aria-label="'+(ui?ui[40]+' '+(k+1):tr((k+1)+'번째 카드 뽑기','Draw card '+(k+1)))+'" data-k="'+k+'" '+(picked.includes(order[k])?'disabled':'')+' style="--y:'+t*t*9+'%"><i class="back"></i></button>'
+ return '<button aria-label="'+(ui?ui[40]+' '+(k+1):tr((k+1)+'번째 카드 뽑기','Draw card '+(k+1)))+'" data-k="'+k+'" style="--y:'+t*t*9+'%"><i class="back"></i></button>'
  })+'</div>'
  activePointer=null;lift(null)
  chosen()
@@ -403,7 +403,21 @@ strip.onpointerup=e=>{
 strip.onclick=e=>{if(e.detail===0)selectCard(e.target.closest('button'))}
 function selectCard(b){
  if(mode!=='pick'||!b||b.disabled||picked.length===count())return
- b.disabled=true;picked.push(order[b.dataset.k]);chosen()
+ if(!strip.contains(b))return
+ const index=Number(b.dataset.k),focused=document.activeElement===b
+ const [id]=order.splice(index,1)
+ picked.push(id)
+ lift(null)
+ b.remove()
+ const remaining=strip.firstElementChild.children
+ for(let i=0;i<remaining.length;i++){
+  const card=remaining[i],t=i/(remaining.length-1)*2-1
+  card.dataset.k=i
+  card.style.setProperty('--y',t*t*9+'%')
+  card.setAttribute('aria-label',ui?ui[40]+' '+(i+1):tr((i+1)+'번째 카드 뽑기','Draw card '+(i+1)))
+ }
+ if(focused&&picked.length<count())remaining[Math.min(index,remaining.length-1)].focus({preventScroll:true})
+ chosen()
  motion($('chosen').lastChild,[{translate:'0 -80%',opacity:0},{translate:'0',opacity:1}],250)
  if(picked.length===count()){$('fan').hidden=true;$('spread').focus()}
 }
